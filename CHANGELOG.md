@@ -6,6 +6,17 @@ first `v*` tag is what publishes the image (`.github/workflows/release.yml`).
 
 ## [Unreleased]
 
+### 2026-12-09, the horizon protocol is declared first
+
+* `docs/horizon-protocol.json` declares a study of the three step last
+  observation outlook that the ledger publishes, on first releases, beside the
+  same month last year and the one step results already merged. It fixes the
+  origins, both horizons, the forecasters (Ridge at one step only), the three
+  merged range methods at 90 percent, the rule that a miss calibrates a range
+  only once its target's first release was published, both outcomes, the
+  metrics and the tests. No three step number or range on first releases has
+  been computed. No forecast, model, record or published error changes.
+
 ### 2026-11-27, the API tests move to HTTPX2
 
 * The development pin `httpx==0.29.0` is replaced by `httpx2==2.16.2`, because

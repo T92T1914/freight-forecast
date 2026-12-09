@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "id": "bts-freight-tsi-horizon-v1",
+  "declared_utc": "2026-12-09T07:40:00Z",
+  "question": "How far does the three step last observation outlook that the ledger publishes miss on first releases, and do the three merged range methods, fed only misses that were published at each origin, hold their nominal 90 percent at one step and at three steps?",
+  "series": "TSIFRGHT",
+  "input": "data/public/tsifrght-alfred-vintages.csv, checked against its manifest hash by src/vintages.py. No vintage is fetched for this study.",
+  "origins": {
+    "first_target": "2020-01",
+    "last_target": "2025-12",
+    "count_per_horizon": 72,
+    "rule": "At horizon h the origin for target month m is the first vintage that contains month m minus h. It holds every month through m minus h as published on that vintage date, and nothing later.",
+    "horizons": [1, 3],
+    "horizon_unit": "observation steps. The ledger's three step outlook is the same unit, so a three step origin is the first vintage that holds the month three before the target, not a calendar date."
+  },
+  "forecasters": {
+    "horizon_1": [
+      "monthly_refit_ridge",
+      "last_observation",
+      "seasonal_naive"
+    ],
+    "horizon_3": [
+      "last_observation",
+      "seasonal_naive"
+    ],
+    "rules": {
+      "monthly_refit_ridge": "The estimator, features and refit rule of docs/real-time-protocol.json, at one step only. No three step Ridge policy exists in the ledger, and writing one would change the forecasting logic, so none is written here.",
+      "last_observation": "The value of month m minus h on the origin's vintage. At three steps this is the ledger policy last_observation_h3.",
+      "seasonal_naive": "The value of month m minus 12 on the origin's vintage."
+    }
+  },
+  "nothing_is_tuned": "No forecaster, window, step, level, offset or test is selected on any result of this study. Every setting below is copied from a merged protocol, and no result is read before this file is merged.",
+  "outcome_policies": [
+    "first_release",
+    "latest_available"
+  ],
+  "outcome_rules": {
+    "first_release": "The value of the target month on the first vintage that contains it.",
+    "latest_available": "The value of the target month on the latest retained vintage, with its date recorded."
+  },
+  "range_methods": {
+    "names": [
+      "fixed",
+      "rolling",
+      "adaptive"
+    ],
+    "source": "docs/interval-protocol.json and src/intervals.py. The quantile rule, the exact rational alpha updates, the unbounded handling and the Winkler interval score at nominal alpha 0.1 are unchanged.",
+    "level": "0.9, so target_miscoverage is 0.1",
+    "window": 60,
+    "adaptive_step": "0.005",
+    "fixed": "Keep the first 60 misses known at the first scored origin of that horizon and forecaster, and alpha 0.1, for every later origin.",
+    "rolling": "Use the 60 most recent misses known at the origin, ordered by target month, and alpha 0.1.",
+    "adaptive": "Use the 60 most recent misses known at the origin and alpha_t equal to 0.1 plus 0.005 times the sum, over every known miss in target order, of 0.1 minus that miss, where a miss is 1 if the interval issued for that target did not cover its first release and 0 otherwise. No clipping."
+  },
+  "miss_rule": {
+    "definition": "The absolute error of a forecast against the first release of its target month, for the same forecaster and horizon, as that forecast was issued at its own origin.",
+    "known_at_an_origin": "A miss is known at an origin only if its target's first release vintage is dated on or before that origin's vintage. A target whose first release appears on the origin vintage itself counts, since that vintage is the one read. Nothing dated later is used, and a target at or after the one being forecast is never used.",
+    "calibration_uses": "Only first releases. The outcome policy changes how coverage is scored and never what calibrates a range.",
+    "warm_up": "Warm up targets begin at 2014-09, the first month whose first release is dated after the earliest retained vintage, and are forecast under the same origin rule for the same horizon. A scored origin needs 60 known misses. If any origin has fewer, that step stops, is reported, and the window does not change.",
+    "unbounded": "An unbounded interval counts as covered. Its width and score are infinite, represented as in docs/interval-protocol.json. Finite only summaries are labeled."
+  },
+  "metrics": {
+    "point": [
+      "mean absolute error for each forecaster, horizon and outcome",
+      "each calendar year"
+    ],
+    "range": [
+      "coverage count and proportion",
+      "Wilson 95 percent range for the coverage proportion, with z equal to 1.959964",
+      "mean width",
+      "mean Winkler interval score at nominal alpha 0.1",
+      "unbounded count",
+      "each calendar year"
+    ],
+    "tests": {
+      "kupiec": "Unconditional coverage likelihood ratio against a miss probability of 0.1, one degree of freedom, at both horizons on all 72 origins and, at three steps, on each non overlapping offset.",
+      "christoffersen": "Independence likelihood ratio on the 2 by 2 transition counts of the hit sequence, one degree of freedom, with the conditional coverage statistic equal to the Kupiec statistic plus the independence statistic, two degrees of freedom. At one step it runs on all 72 origins. At three steps it runs only on non overlapping origins, in each of the three offsets: targets 2020-01, 2020-04 and so on; 2020-02, 2020-05 and so on; 2020-03, 2020-06 and so on, 24 origins each.",
+      "p_values": "Chi square survival function from the standard library, math.erfc(sqrt(x/2)) for one degree of freedom and exp(-x/2) for two, with no package added. A term with a zero count contributes zero. A test whose sequence leaves a conditioning state empty is reported as undefined, never as a pass.",
+      "no_adjustment": "No multiplicity adjustment, no pooling across offsets, and no method named a winner. Every cell is reported, including the ones that fail."
+    }
+  },
+  "leak_rule": "A test fails if any range at an origin uses a miss whose first release came after that origin, and fails when one such miss is planted. A second test fails if the adaptive method updates on an outcome that was not yet published at that origin, and fails when one unpublished outcome is planted. The coverage test code is compared with a named worked reference on a fixed fixture to the precision the test states.",
+  "comparison": "The report sets each cell beside docs/interval-methods.md and docs/real-time-evaluation.md. It says which of those numbers rest on revised values: every interval in docs/interval-methods.md calibrates on residuals of the latest vintage, so its coverage is not a real time result.",
+  "data_access_disclosure": "As of this declaration no three step real time error and no range on first release misses has been computed. The one step real time errors are already merged in docs/real-time-evaluation.md, and years 2020 to 2025 were inspected in the earlier studies. The ledger's single record, issued under the same three step policy for 2026-12, is not scored here.",
+  "limits": [
+    "Seventy two dependent months of one national index, and 24 non overlapping origins per offset at three steps, are not a general result. A three step test with 24 origins has little power and cannot confirm coverage.",
+    "ALFRED vintage dates trail the BTS release by days or weeks, so a replay keyed on them is slightly kinder than the real wait.",
+    "One observation step is not a calendar date. The three step origin here is when the vintage holding the month three before the target first appeared.",
+    "Warm up misses are replayed and were never issued as records. The ranges describe how the methods would have behaved, not how any record behaved.",
+    "No record and no API response gains a range from this study. That changes a public format and needs a separate decision.",
+    "The estimator, its features, the gate, the ledger policies and the three range methods do not change."
+  ]
+}
