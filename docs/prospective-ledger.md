@@ -112,6 +112,15 @@ publication lag using a separate policy identity. It still requires actual
 source availability and a target that has not begun. No polling service or
 schedule is installed.
 
+The [three step report](horizon-evaluation.md) replays that outlook on the values
+published at each origin. Last observation carried three steps missed first
+releases by 2.282 index points on average over 2020 to 2025, against 1.551 at one
+step and 3.149 for the same month last year at three steps. The ranges built
+around it held in 62, 65 and 66 of 72 months under the fixed, rolling and adaptive
+methods, and none of the three Kupiec tests on first releases rejects 90 percent.
+Those ranges are a replay of how the methods would have behaved. No record in the
+ledger carries a range, and the report leaves that format unchanged.
+
 The [historical BTS evaluation](real-data-evaluation.md) remains unchanged.
 Last observation beat the fitted model on that latest vintage retrospective
 comparison. The [BTS revision policy](https://www.bts.gov/browse-statistical-products-and-data/transportation-economic-trends/revision-policy-tsi)

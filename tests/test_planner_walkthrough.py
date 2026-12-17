@@ -10,6 +10,7 @@ SOURCES = (
     "README.md",
     "docs/backtesting.md",
     "docs/forecast-comparison.md",
+    "docs/horizon-evaluation.md",
     "docs/interval-methods.md",
     "docs/prospective-ledger.md",
     "docs/real-data-evaluation.md",

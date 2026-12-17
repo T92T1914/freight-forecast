@@ -6,6 +6,15 @@ first `v*` tag is what publishes the image (`.github/workflows/release.yml`).
 
 ## [Unreleased]
 
+### 2026-12-17, the walkthrough and the ledger page quote the three step report
+
+* `docs/planner-walkthrough.md` says what the three step outlook missed by on first
+  releases (2.282 index points against 1.551 at one step) and how often each range
+  held (62, 65 and 66 of 72 months), and `docs/prospective-ledger.md` links the
+  same result. Both still say that the ledger records and the service carry no
+  range. Every figure is quoted from `docs/horizon-evaluation.md`. No code, forecast,
+  record or API response changes.
+
 ### 2026-12-09, the three step outlook on first releases
 
 * `docs/horizon-evaluation.md` reports the ledger's three step last observation
