@@ -6,6 +6,19 @@ first `v*` tag is what publishes the image (`.github/workflows/release.yml`).
 
 ## [Unreleased]
 
+### 2026-12-09, the three step outlook on first releases
+
+* `docs/horizon-evaluation.md` reports the ledger's three step last observation
+  outlook and the one step forecasts on first releases, with the fixed, rolling
+  and adaptive ranges fed only misses published at each origin. The code is
+  `src/horizon_backtest.py`, the saved results are `docs/horizon-results.json`,
+  and the tables are printed by `tools/render_horizon_tables.py`. The protocol
+  was merged first. A test fails if a range uses a miss whose first release came
+  after its origin, or if the adaptive level updates on an unpublished outcome,
+  and the coverage tests are checked against a worked reference. The report
+  states what 24 non overlapping origins cannot show. No new dependency, no
+  forecast, record or API response changes, and no published number changes.
+
 ### 2026-12-09, the horizon protocol is declared first
 
 * `docs/horizon-protocol.json` declares a study of the three step last
