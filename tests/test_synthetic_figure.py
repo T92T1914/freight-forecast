@@ -127,8 +127,14 @@ class SyntheticFigureTests(unittest.TestCase):
         page = (ROOT / "site/index.html").read_text(encoding="utf-8")
         for mode in ("clair", "obscur"):
             self.assertIn(f'src="synthetic-{mode}.png"', page)
-            self.assertIn(f'href="synthetic-{mode}.svg"', page)
-        self.assertIn('href="example.svg"', page)
+        self.assertIn("blob/main/docs/visual-example.md", page)
+        for note in (
+            "Wide SVG",
+            "Stacked SVG",
+            "Rendering evidence",
+            "rendered into the image",
+        ):
+            self.assertNotIn(note, page)
 
 
 if __name__ == "__main__":
