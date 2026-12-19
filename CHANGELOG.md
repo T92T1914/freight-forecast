@@ -1,10 +1,22 @@
 # Changelog
 
 What changed and when, newest first. [Project notes](docs/project-notes.md)
-explain how the pieces fit together. Dates below are commit dates. No version has been tagged yet. The
-first `v*` tag is what publishes the image (`.github/workflows/release.yml`).
+explain how the pieces fit together. Dates below are commit dates. A `v*` tag is what publishes the image
+(`.github/workflows/release.yml`). The tag v0.1.0 was pushed at 00:58 UTC on November 28, 2026
+and its release run stopped at the consumer check. The entry of December 19 has the details.
 
 ## [Unreleased]
+
+### 2026-12-19, the release check passes against the published image
+
+* The consumer check of `tools/container_origin.py` failed on the first tag for
+  two reasons. It passed `--signer-workflow` with `--cert-identity`, which `gh
+  attestation verify` refuses to combine, and it asked for the SPDX predicate type
+  `https://spdx.dev/Document`, where the signed inventory carries
+  `https://spdx.dev/Document/v2.3`. The `--signer-workflow` argument is removed, the type is
+  corrected and a test fails if `--signer-workflow` returns. The fixed command
+  verified both attestations of the v0.1.0 image by hand. The image and its
+  attestations were not changed, and no release was moved.
 
 ### 2026-12-19, the README links the three step report
 

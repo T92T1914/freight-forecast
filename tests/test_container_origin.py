@@ -142,7 +142,6 @@ def test_consumer_checks_both_types_with_complete_certificate_policy():
             return downloaded_image()
         for flag, expected in {
             "--repo": origin.REPOSITORY,
-            "--signer-workflow": origin.WORKFLOW,
             "--cert-identity": f"https://github.com/{origin.WORKFLOW}@refs/tags/{TAG}",
             "--cert-oidc-issuer": "https://token.actions.githubusercontent.com",
             "--source-ref": f"refs/tags/{TAG}",
@@ -155,6 +154,13 @@ def test_consumer_checks_both_types_with_complete_certificate_policy():
             "verify",
             f"oci://{origin.IMAGE}@{DIGEST}",
         ]
+        # gh refuses --cert-identity together with --signer-workflow, which is
+        # what stopped the release of v0.1.0 at this step.
+        assert "--signer-workflow" not in argv
+        assert argv[argv.index("--predicate-type") + 1] in {
+            origin.PROVENANCE,
+            origin.SBOM,
+        }
         assert "--deny-self-hosted-runners" in argv
         assert "--bundle-from-oci" in argv
         assert argv[argv.index("--limit") + 1] == "2"
@@ -398,3 +404,7 @@ def test_verify_cli_failure_writes_no_success_receipt(tmp_path, monkeypatch):
         == 1
     )
     assert not target.exists()
+
+
+def test_sbom_predicate_type_is_the_one_the_attestation_carries():
+    assert origin.SBOM == "https://spdx.dev/Document/v2.3"

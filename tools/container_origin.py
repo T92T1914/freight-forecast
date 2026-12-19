@@ -16,7 +16,7 @@ REPOSITORY = "T92T1914/freight-forecast"
 IMAGE = "ghcr.io/t92t1914/freight-forecast"
 WORKFLOW = f"{REPOSITORY}/.github/workflows/release.yml"
 PROVENANCE = "https://slsa.dev/provenance/v1"
-SBOM = "https://spdx.dev/Document"
+SBOM = "https://spdx.dev/Document/v2.3"
 MAX_JSON_BYTES = 64 * 1024 * 1024
 MAX_SUBPROCESS_SECONDS = 120
 
@@ -101,8 +101,6 @@ def verification_command(digest, commit, tag, predicate_type):
         f"oci://{IMAGE}@{digest}",
         "--repo",
         REPOSITORY,
-        "--signer-workflow",
-        WORKFLOW,
         "--cert-identity",
         f"https://github.com/{WORKFLOW}@refs/tags/{tag}",
         "--cert-oidc-issuer",
