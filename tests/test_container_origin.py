@@ -142,7 +142,6 @@ def test_consumer_checks_both_types_with_complete_certificate_policy():
             return downloaded_image()
         for flag, expected in {
             "--repo": origin.REPOSITORY,
-            "--signer-workflow": origin.WORKFLOW,
             "--cert-identity": f"https://github.com/{origin.WORKFLOW}@refs/tags/{TAG}",
             "--cert-oidc-issuer": "https://token.actions.githubusercontent.com",
             "--source-ref": f"refs/tags/{TAG}",
@@ -155,6 +154,9 @@ def test_consumer_checks_both_types_with_complete_certificate_policy():
             "verify",
             f"oci://{origin.IMAGE}@{DIGEST}",
         ]
+        # gh refuses --cert-identity together with --signer-workflow, which is
+        # what stopped the release of v0.1.0 at this step.
+        assert "--signer-workflow" not in argv
         assert "--deny-self-hosted-runners" in argv
         assert "--bundle-from-oci" in argv
         assert argv[argv.index("--limit") + 1] == "2"
