@@ -7,6 +7,13 @@ and its release run stopped at the consumer check. The entry of December 19 has 
 
 ## [Unreleased]
 
+### 2026-12-19, the documents say what the first release did
+
+* `docs/container-origin.md` and the README no longer say the publication and
+  attestation path has never run. They say that v0.1.0 pushed its image and signed
+  both attestations, stopped at the consumer check, and that the next version tag
+  is the first run of the whole path. No code or release changes.
+
 ### 2026-12-19, the release check passes against the published image
 
 * The consumer check of `tools/container_origin.py` failed on the first tag for

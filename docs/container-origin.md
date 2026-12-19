@@ -52,8 +52,8 @@ sign in to GHCR, push, take an inventory or attest, and the publication job is
 skipped even when the manual run names a tag.
 
 A passing dry run shows that the image built from that commit. It says nothing
-about publication, inventory, attestation or verification, which have still not
-run.
+about publication, inventory, attestation or verification. Those ran once, for
+the tag v0.1.0, and are described under the last heading.
 
 ## Verify a release before using it
 
@@ -111,9 +111,17 @@ containers, log credentials or change account settings.
 The bounded local fixtures exercise the consumer call path, exact identity
 arguments, downloaded image checks and rejection behavior with inert tool
 outputs. They are not signatures, real registry attestations or a published
-release. The producer and real consumer path require the next separately
-authorized version tag release. Existing releases are not republished and
-are not retrospectively described as attested.
+release. The tag v0.1.0 was pushed at 00:58 UTC on November 28, 2026 and the publication job ran. It
+pushed the image, took the inventory and signed both attestations, then stopped
+at the consumer check, so the workflow never recorded a success for that release.
+Two arguments were wrong. The helper passed `--signer-workflow` together with
+`--cert-identity`, which `gh` refuses to combine, and it asked for the SPDX
+predicate type `https://spdx.dev/Document`, while the signed inventory carries
+`https://spdx.dev/Document/v2.3`. Both are fixed, and a test fails if the first
+returns. On December 19, 2026 the fixed command verified both attestations of the
+v0.1.0 image by hand against the registry. That is a manual check and not a
+consumer receipt from the workflow. The release is not republished, and the next
+version tag is the first run of the whole path.
 
 A valid attestation establishes that the identified workflow made the signed
 claim about that digest. It does not establish that the workflow was free of
