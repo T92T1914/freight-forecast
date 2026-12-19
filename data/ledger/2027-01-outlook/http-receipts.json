@@ -1,0 +1,148 @@
+[
+  {
+    "kind": "source",
+    "source_url": "https://data.transportation.gov/resource/bw6n-ddqk.csv?$select=obs_date,tsi_freight&$order=obs_date&$limit=50000",
+    "started_at": "2026-12-16T07:10:09.096640+00:00",
+    "timeout_seconds": 30,
+    "maximum_body_bytes": 2097152,
+    "body_complete": true,
+    "request_headers": {
+      "User-agent": "FreightForecastSourceCapture/1.0",
+      "Accept-encoding": "identity"
+    },
+    "http_status": 200,
+    "resolved_source_url": "https://data.bts.gov/api/id/bw6n-ddqk.csv?$select=obs_date,tsi_freight&$order=obs_date&$limit=50000",
+    "response_headers": [
+      [
+        "Server",
+        "nginx"
+      ],
+      [
+        "Date",
+        "Wed, 16 Dec 2026 07:10:10 GMT"
+      ],
+      [
+        "Content-Type",
+        "text/csv; charset=UTF-8"
+      ],
+      [
+        "Transfer-Encoding",
+        "chunked"
+      ],
+      [
+        "Connection",
+        "close"
+      ],
+      [
+        "Access-Control-Allow-Origin",
+        "*"
+      ],
+      [
+        "ETag",
+        "W/\"Z29sZi45MTU5XzVfMzU4dThMSC1lR3JKXzVDaUZTcEZXV1FfM0lDaHBB---gzipoF_fMees5pSColv063CvI0PDbDo--gzip--gzip\""
+      ],
+      [
+        "X-SODA2-Fields",
+        "[\"obs_date\",\"tsi_freight\"]"
+      ],
+      [
+        "X-SODA2-Types",
+        "[\"floating_timestamp\",\"number\"]"
+      ],
+      [
+        "X-SODA2-Data-Out-Of-Date",
+        "false"
+      ],
+      [
+        "X-SODA2-Truth-Last-Modified",
+        "Thu, 10 Dec 2026 14:23:42 GMT"
+      ],
+      [
+        "X-SODA2-Secondary-Last-Modified",
+        "Thu, 10 Dec 2026 14:23:42 GMT"
+      ],
+      [
+        "Last-Modified",
+        "Thu, 10 Dec 2026 14:23:42 GMT"
+      ],
+      [
+        "Vary",
+        "Accept-Encoding"
+      ],
+      [
+        "X-Socrata-Region",
+        "aws-us-east-1-fedramp-prod"
+      ],
+      [
+        "X-Socrata-RequestId",
+        "f611965d66e67f7503c77f1108d32d55"
+      ],
+      [
+        "Strict-Transport-Security",
+        "max-age=31536000; includeSubDomains"
+      ]
+    ],
+    "retrieved_at": "2026-12-16T07:10:10.850517+00:00",
+    "bytes": 10885,
+    "sha256": "5a308d604c660d211f8659801cb7b18be52d6f6d9d157b2cdefdffef87244545"
+  },
+  {
+    "kind": "metadata",
+    "source_url": "https://data.transportation.gov/api/views/bw6n-ddqk.json",
+    "started_at": "2026-12-16T07:10:10.850517+00:00",
+    "timeout_seconds": 30,
+    "maximum_body_bytes": 2097152,
+    "body_complete": true,
+    "request_headers": {
+      "User-agent": "FreightForecastSourceCapture/1.0",
+      "Accept-encoding": "identity"
+    },
+    "http_status": 200,
+    "resolved_source_url": "https://data.bts.gov/api/views/bw6n-ddqk.json",
+    "response_headers": [
+      [
+        "Server",
+        "nginx"
+      ],
+      [
+        "Date",
+        "Wed, 16 Dec 2026 07:10:10 GMT"
+      ],
+      [
+        "Content-Type",
+        "application/json; charset=utf-8"
+      ],
+      [
+        "Transfer-Encoding",
+        "chunked"
+      ],
+      [
+        "Connection",
+        "close"
+      ],
+      [
+        "Access-Control-Allow-Origin",
+        "*"
+      ],
+      [
+        "Vary",
+        "Accept-Encoding"
+      ],
+      [
+        "X-Socrata-Region",
+        "aws-us-east-1-fedramp-prod"
+      ],
+      [
+        "X-Socrata-RequestId",
+        "672933ff08a96035a20f0b46ab6f40e3"
+      ],
+      [
+        "Strict-Transport-Security",
+        "max-age=31536000; includeSubDomains"
+      ]
+    ],
+    "retrieved_at": "2026-12-16T07:10:11.571512+00:00",
+    "bytes": 126322,
+    "sha256": "86c38e970d22676756d1c2fa3870c0252e3dbabf5339b59f276c6b5253fb2c72"
+  }
+]

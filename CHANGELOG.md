@@ -6,6 +6,7 @@ first `v*` tag is what publishes the image (`.github/workflows/release.yml`).
 
 ## [Unreleased]
 
+
 ### 2026-12-17, the project site opens on its summary
 
 * The first screen of the project site names the project and says in one sentence
@@ -25,6 +26,20 @@ first `v*` tag is what publishes the image (`.github/workflows/release.yml`).
   same result. Both still say that the ledger records and the service carry no
   range. Every figure is quoted from `docs/horizon-evaluation.md`. No code, forecast,
   record or API response changes.
+
+### 2026-12-16, the second monthly ledger record
+
+* `data/ledger/2027-01-outlook/` holds the second real issuance under the
+  declared three step outlook. The snapshot runs through October 2026, the
+  target is January 2027, and the prediction is the last observation, 136.4
+  index points, against 135.6 for the same month last year. It was issued at
+  07:10 UTC on this date, before the target month began and before any outcome exists.
+* The folder has the same contents as the first: captured bytes, manifest,
+  availability receipt, database file and JSON export. The receipt shows
+  availability by capture, not first publication. The January value is not due
+  until the March 2027 release.
+* The capture shows September 2026 revised from 135.8 to 138.1. The first
+  record, which used 135.8, is unchanged.
 
 ### 2026-12-09, the three step outlook on first releases
 

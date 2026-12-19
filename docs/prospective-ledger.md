@@ -38,6 +38,18 @@ February 2027 release, so the record is unscored today. A commit date and a
 database file are still my own record, so this is evidence of issue order, not an
 independent timestamp.
 
+The second is [January 2027](../data/ledger/2027-01-outlook/ledger.json). It
+used the BTS data through October 2026, captured on December 16, 2026 at 07:10
+UTC and issued five seconds later, and predicts 136.4 index points under the
+three step policy, which is the October 2026 value, the last observed. The same
+month last year was 135.6.
+That capture also shows September 2026 revised from the 135.8 held in the first
+record to 138.1. The first record keeps its own bytes and is not rewritten. I committed
+and pushed this record on December 19, 2026, three days after the capture, so
+the commit date is later than the issue time it states. The
+receipt shows availability by capture, not first publication, and the outcome is
+due with the March 2027 release.
+
 ## Record and identity boundaries
 
 `src.ledger.Ledger` uses a local SQLite database. Each append contains a caller

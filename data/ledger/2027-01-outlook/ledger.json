@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "outcome_policy": "first_release",
+  "issuance_policy": "earliest non-excluded per series, units, target, product and policy",
+  "events": [
+    {
+      "seq": 1,
+      "event_id": "e8ba81887b361f7454f62152576a18c4db9f1028f74f6802ad6f4bab900b6604",
+      "idempotency_key": "monthly-outlook-2027-01",
+      "kind": "issuance",
+      "issuance_id": "e8ba81887b361f7454f62152576a18c4db9f1028f74f6802ad6f4bab900b6604",
+      "payload": {
+        "artifact": {
+          "family": "last_observation_h3",
+          "feature_schema": "bts-last-observation-h3-v1",
+          "horizon": 3,
+          "model_id": "afce856733409ffc2891dc92c428fa47785acb0a0c98a61cbb3a23dbc6941273",
+          "policy": {
+            "family": "last_observation_h3",
+            "feature_schema": "bts-last-observation-h3-v1",
+            "horizon": 3,
+            "model_id": "afce856733409ffc2891dc92c428fa47785acb0a0c98a61cbb3a23dbc6941273",
+            "series": "bts_freight_tsi",
+            "units": "index_points_2000_average_100"
+          },
+          "policy_id": "e44e0fbfac40e4e76cbd3c97599928cd29a2fcbf1389c22fd67ccc5078eac157",
+          "series": "bts_freight_tsi",
+          "training_cutoff": "2026-10",
+          "units": "index_points_2000_average_100"
+        },
+        "classification": "forecast",
+        "evidence_kind": "real_issuance",
+        "horizon": 3,
+        "issue_timezone": "UTC",
+        "issued_at": "2026-12-16T07:10:15.509596+00:00",
+        "last_observation": 136.4,
+        "prediction": 136.4,
+        "schema_version": 1,
+        "seasonal_naive": 135.6,
+        "series": "bts_freight_tsi",
+        "source": {
+          "availability_receipt": {
+            "available_by": "2026-12-16T07:10:10.850517+00:00",
+            "dataset_id": "bw6n-ddqk",
+            "field": "tsi_freight",
+            "history_id": "837aab83d29d0801e69c8d482e403984c1cac98c3a95d185b03f0759fd0d9c2b",
+            "http_status": 200,
+            "kind": "available_by_capture",
+            "last_month": "2026-10",
+            "resolved_source_url": "https://data.bts.gov/api/id/bw6n-ddqk.csv?$select=obs_date,tsi_freight&$order=obs_date&$limit=50000",
+            "retrieved_at": "2026-12-16T07:10:10.850517+00:00",
+            "schema_version": 1,
+            "sha256": "5a308d604c660d211f8659801cb7b18be52d6f6d9d157b2cdefdffef87244545",
+            "source_url": "https://data.transportation.gov/resource/bw6n-ddqk.csv?$select=obs_date,tsi_freight&$order=obs_date&$limit=50000"
+          },
+          "publication_basis": "Official response bytes were available by capture completion; exact first publication time is unknown",
+          "publication_verified": false,
+          "published_at": null,
+          "retrieved_at": "2026-12-16T07:10:10.850517+00:00",
+          "url": "https://data.transportation.gov/resource/bw6n-ddqk.csv?$select=obs_date,tsi_freight&$order=obs_date&$limit=50000"
+        },
+        "target_month": "2027-01",
+        "uncertainty": null,
+        "units": "index_points_2000_average_100",
+        "vintage": {
+          "available_through": "2026-10",
+          "history_id": "837aab83d29d0801e69c8d482e403984c1cac98c3a95d185b03f0759fd0d9c2b",
+          "kind": "latest_vintage_snapshot",
+          "sha256": "5a308d604c660d211f8659801cb7b18be52d6f6d9d157b2cdefdffef87244545"
+        }
+      },
+      "payload_id": "b2427dfebdd14b9b2d8828fe82919f277e3261e3acf243c80e738e3d2b134418",
+      "recorded_at": "2026-12-16T07:10:15.545314+00:00"
+    }
+  ],
+  "rows": [
+    {
+      "issuance_id": "e8ba81887b361f7454f62152576a18c4db9f1028f74f6802ad6f4bab900b6604",
+      "issuance": {
+        "artifact": {
+          "family": "last_observation_h3",
+          "feature_schema": "bts-last-observation-h3-v1",
+          "horizon": 3,
+          "model_id": "afce856733409ffc2891dc92c428fa47785acb0a0c98a61cbb3a23dbc6941273",
+          "policy": {
+            "family": "last_observation_h3",
+            "feature_schema": "bts-last-observation-h3-v1",
+            "horizon": 3,
+            "model_id": "afce856733409ffc2891dc92c428fa47785acb0a0c98a61cbb3a23dbc6941273",
+            "series": "bts_freight_tsi",
+            "units": "index_points_2000_average_100"
+          },
+          "policy_id": "e44e0fbfac40e4e76cbd3c97599928cd29a2fcbf1389c22fd67ccc5078eac157",
+          "series": "bts_freight_tsi",
+          "training_cutoff": "2026-10",
+          "units": "index_points_2000_average_100"
+        },
+        "classification": "forecast",
+        "evidence_kind": "real_issuance",
+        "horizon": 3,
+        "issue_timezone": "UTC",
+        "issued_at": "2026-12-16T07:10:15.509596+00:00",
+        "last_observation": 136.4,
+        "prediction": 136.4,
+        "schema_version": 1,
+        "seasonal_naive": 135.6,
+        "series": "bts_freight_tsi",
+        "source": {
+          "availability_receipt": {
+            "available_by": "2026-12-16T07:10:10.850517+00:00",
+            "dataset_id": "bw6n-ddqk",
+            "field": "tsi_freight",
+            "history_id": "837aab83d29d0801e69c8d482e403984c1cac98c3a95d185b03f0759fd0d9c2b",
+            "http_status": 200,
+            "kind": "available_by_capture",
+            "last_month": "2026-10",
+            "resolved_source_url": "https://data.bts.gov/api/id/bw6n-ddqk.csv?$select=obs_date,tsi_freight&$order=obs_date&$limit=50000",
+            "retrieved_at": "2026-12-16T07:10:10.850517+00:00",
+            "schema_version": 1,
+            "sha256": "5a308d604c660d211f8659801cb7b18be52d6f6d9d157b2cdefdffef87244545",
+            "source_url": "https://data.transportation.gov/resource/bw6n-ddqk.csv?$select=obs_date,tsi_freight&$order=obs_date&$limit=50000"
+          },
+          "publication_basis": "Official response bytes were available by capture completion; exact first publication time is unknown",
+          "publication_verified": false,
+          "published_at": null,
+          "retrieved_at": "2026-12-16T07:10:10.850517+00:00",
+          "url": "https://data.transportation.gov/resource/bw6n-ddqk.csv?$select=obs_date,tsi_freight&$order=obs_date&$limit=50000"
+        },
+        "target_month": "2027-01",
+        "uncertainty": null,
+        "units": "index_points_2000_average_100",
+        "vintage": {
+          "available_through": "2026-10",
+          "history_id": "837aab83d29d0801e69c8d482e403984c1cac98c3a95d185b03f0759fd0d9c2b",
+          "kind": "latest_vintage_snapshot",
+          "sha256": "5a308d604c660d211f8659801cb7b18be52d6f6d9d157b2cdefdffef87244545"
+        }
+      },
+      "status": "unobserved",
+      "outcome": null
+    }
+  ],
+  "summaries": {
+    "real_issuance": {
+      "issuances": 1,
+      "scored_targets": 0,
+      "unobserved": 1,
+      "excluded": 0,
+      "repeat_issuances": 0,
+      "target_months": [
+        "2027-01"
+      ]
+    },
+    "synthetic_fixture": {
+      "issuances": 0,
+      "scored_targets": 0,
+      "unobserved": 0,
+      "excluded": 0,
+      "repeat_issuances": 0,
+      "target_months": []
+    },
+    "retrospective_replay": {
+      "issuances": 0,
+      "scored_targets": 0,
+      "unobserved": 0,
+      "excluded": 0,
+      "repeat_issuances": 0,
+      "target_months": []
+    }
+  },
+  "cohorts": [
+    {
+      "evidence_kind": "real_issuance",
+      "classification": "forecast",
+      "policy_id": "e44e0fbfac40e4e76cbd3c97599928cd29a2fcbf1389c22fd67ccc5078eac157",
+      "scored_targets": 0,
+      "target_months": [
+        "2027-01"
+      ],
+      "mae": {
+        "prediction": null,
+        "last_observation": null,
+        "seasonal_naive": null
+      }
+    }
+  ]
+}
