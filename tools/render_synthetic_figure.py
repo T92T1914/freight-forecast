@@ -145,12 +145,19 @@ def draw(data, tokens, mode, files, output, layout="narrow"):
             )
 
         label(0.055, 0.96, "FREIGHT FORECAST", 13, "SemiBold", roles["accent"])
-        label(0.055, 0.90 if wide else 0.91, "24 test months", 26, "Bold")
+        label(
+            0.055,
+            0.90 if wide else 0.91,
+            f"{data['metrics']['model_mae']:.0f} against "
+            f"{data['metrics']['naive_mae']:.0f} moves a month",
+            26 if wide else 20,
+            "Bold",
+        )
         label(
             0.055,
             0.81 if wide else 0.855,
-            "Seeded synthetic shipments, 2023 to 2024",
-            14 if wide else 12.8,
+            "24 test months, seeded synthetic shipments, 2023 to 2024",
+            14 if wide else 11.2,
         )
         legend = [
             Line2D(
@@ -222,7 +229,7 @@ def draw(data, tokens, mode, files, output, layout="narrow"):
             label(0.72, 0.605, "moves / month", 13)
             for yy, key, name, token in [
                 (0.51, "model_mae", "Ridge model", "model"),
-                (0.37, "naive_mae", "Seasonal baseline", "seasonal_naive"),
+                (0.37, "naive_mae", "Same month last year", "seasonal_naive"),
             ]:
                 label(
                     0.72,
@@ -253,7 +260,7 @@ def draw(data, tokens, mode, files, output, layout="narrow"):
             label(0.085, 0.265, "Mean absolute error, moves / month", 12.6, "SemiBold")
             for xx, key, name, token in [
                 (0.085, "model_mae", "model", "model"),
-                (0.50, "naive_mae", "seasonal baseline", "seasonal_naive"),
+                (0.50, "naive_mae", "same month last year", "seasonal_naive"),
             ]:
                 label(
                     xx,
