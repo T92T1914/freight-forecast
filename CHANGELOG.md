@@ -7,6 +7,8 @@ and its release run stopped at the consumer check. The entry of December 19 has 
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-19
+
 ### 2026-12-19, the release check passes against the published image
 
 * The consumer check of `tools/container_origin.py` failed on the first tag for
@@ -82,6 +84,8 @@ and its release run stopped at the consumer check. The entry of December 19 has 
   only once its target's first release was published, both outcomes, the
   metrics and the tests. No three step number or range on first releases has
   been computed. No forecast, model, record or published error changes.
+
+## [0.1.0] - 2026-11-28
 
 ### 2026-11-27, the API tests move to HTTPX2
 
