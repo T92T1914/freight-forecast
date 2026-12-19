@@ -73,7 +73,7 @@ test('touch comparison selection survives reload, report Back and independent li
   await ready(page);
   await page.locator('#backtest-content:not([hidden])').waitFor();
   await page.locator('#choice').tap();
-  await page.locator('#choice').selectOption('9');
+  await page.locator('#choice').selectOption('10');
   await page.locator('#backtest-slice').tap();
   await page.locator('#backtest-slice').selectOption('2');
   const expected = await page.locator('#backtest-rows').innerText();
@@ -83,7 +83,7 @@ test('touch comparison selection survives reload, report Back and independent li
   assert.equal(await page.locator('#backtest-rows').innerText(), expected);
   await page.reload();
   await page.locator('#backtest-content:not([hidden])').waitFor();
-  assert.equal(await page.locator('#choice').inputValue(), '9');
+  assert.equal(await page.locator('#choice').inputValue(), '10');
   assert.equal(await page.locator('#backtest-slice').inputValue(), '2');
   assert.equal(await page.locator('#appearance').inputValue(), 'clair');
   assert.equal(await page.locator('#backtest-rows').innerText(), expected);
@@ -99,7 +99,7 @@ test('touch comparison selection survives reload, report Back and independent li
     await page.goBack();
     await page.locator('#backtest-content:not([hidden])').waitFor();
     assert.equal(await page.locator('#backtest-slice').inputValue(), '2');
-    assert.equal(await page.locator('#choice').inputValue(), '9');
+    assert.equal(await page.locator('#choice').inputValue(), '10');
   }
   await capture(page, `touch-${process.env.FREIGHT_TOUCH_ENGINE ?? 'chromium'}-selected-comparison`, '#backtest');
   await page.getByRole('link', {name:'BTS freight-index evaluation', exact:true}).tap();
@@ -108,20 +108,20 @@ test('touch comparison selection survives reload, report Back and independent li
   await page.goBack();
   await page.locator('#backtest-content:not([hidden])').waitFor();
   assert.equal(await page.locator('#backtest-slice').inputValue(), '2');
-  assert.equal(await page.locator('#choice').inputValue(), '9');
+  assert.equal(await page.locator('#choice').inputValue(), '10');
   assert.equal(await page.locator('#backtest-rows').innerText(), expected);
   await page.locator('#backtest-slice').selectOption('1');
   await page.goBack();
   assert.equal(await page.locator('#backtest-slice').inputValue(), '2');
   await page.goForward();
   assert.equal(await page.locator('#backtest-slice').inputValue(), '1');
-  await page.locator('#choice').selectOption('4');
+  await page.locator('#choice').selectOption('5');
   const share = new URL(await page.locator('#backtest-link').getAttribute('href'));
   assert.equal(share.searchParams.get('example'), '2023-05');
   assert.equal(share.searchParams.get('backtest'), '2023');
   await page.goto(share.href);
   await page.locator('#backtest-content:not([hidden])').waitFor();
-  assert.equal(await page.locator('#choice').inputValue(), '4');
+  assert.equal(await page.locator('#choice').inputValue(), '5');
   assert.equal(await page.locator('#backtest-slice').inputValue(), '1');
   for (const bad of ['9999', 'Unknown year', '<script>']) {
     share.searchParams.set('backtest', bad);
@@ -129,7 +129,7 @@ test('touch comparison selection survives reload, report Back and independent li
     await page.locator('#backtest-content:not([hidden])').waitFor();
     assert.equal(await page.locator('#backtest-slice').inputValue(), '0');
     assert.equal(await page.locator('#backtest-rows tr').count(), 24);
-    assert.equal(await page.locator('#choice').inputValue(), '4');
+    assert.equal(await page.locator('#choice').inputValue(), '5');
     assert.equal(await page.locator('#backtest-error').isVisible(), false);
     assert.equal(new URL(await page.locator('#backtest-link').getAttribute('href'))
       .searchParams.get('backtest'), 'All 24 months');
@@ -226,7 +226,7 @@ test('Auto follows system, override survives reload, and theme keeps evidence se
   assert.equal(await background(page), 'rgb(9, 9, 9)');
   await page.locator('#choice option').last().waitFor({state:'attached'});
   await page.locator('#backtest-slice option').last().waitFor({state:'attached'});
-  await page.locator('#choice').selectOption('9');
+  await page.locator('#choice').selectOption('10');
   await page.locator('#backtest-slice').selectOption('2');
   const before = await page.locator('#metrics').textContent();
   const beforeBacktest = await page.locator('#backtest-rows').textContent();
@@ -238,7 +238,7 @@ test('Auto follows system, override survives reload, and theme keeps evidence se
   assert.equal(page.url(), selectedURL);
   await page.reload();
   await page.locator('#interactive:visible').waitFor();
-  assert.equal(await page.locator('#choice').inputValue(), '9');
+  assert.equal(await page.locator('#choice').inputValue(), '10');
   assert.equal(await page.locator('#appearance').inputValue(), 'clair');
   await page.emulateMedia({colorScheme:'dark'});
   assert.equal(await background(page), 'rgb(248, 247, 243)');
@@ -251,9 +251,9 @@ test('Auto follows system, override survives reload, and theme keeps evidence se
   assert.equal(await page.evaluate(() => localStorage.getItem('freight-forecast.appearance.v1')), 'auto');
   assert.equal(await page.locator('#metrics').textContent(), before);
   assert.equal(await page.locator('#backtest-rows').textContent(), beforeBacktest);
-  await page.locator('#choice').selectOption('4');
+  await page.locator('#choice').selectOption('5');
   await page.goBack();
-  assert.equal(await page.locator('#choice').inputValue(), '9');
+  assert.equal(await page.locator('#choice').inputValue(), '10');
 });
 
 test('blocked storage leaves usable appearance controls', async t => {

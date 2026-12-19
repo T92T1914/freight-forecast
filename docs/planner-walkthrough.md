@@ -104,6 +104,20 @@ the one later snapshot of the data, not the values published at the time.
 * Ranges around "the latest month" scored better than ranges around the model on a
   measure that weighs width against misses, under all three ways of building them.
 
+A [later report](horizon-evaluation.md) repeats the exercise on the values as
+published at the time, and gives each range only the misses that were public when it
+was issued. Around the three step last observation outlook that the ledger
+publishes, the fixed, rolling and adaptive ranges held in 62, 65 and 66 of 72
+months on first releases. Rough ranges for those shares are 76.3 to 92.3, 81.3 to
+95.2 and 83.0 to 96.1 percent, and all three contain 90 percent. No Kupiec test, the
+test of whether a range held as often as intended, rejects 90 percent on first
+releases. Scored on the latest values, the fixed range held in 59 months and that
+test does reject it (p 0.038). At one step on first releases, the ranges around the
+latest month held in 66, 67 and 67 months. The report notes that a test on 24
+origins can only flag a range that is badly wrong and cannot confirm one that is
+right, and it chooses no method. The ledger records and the service still carry no
+range.
+
 Read a range as "this is how often ranges built this way held the outcome in that
 period", not as a promise about next month. A range can be made to cover more by
 making it wider, so look at both. The months depend on one another, and the report
@@ -123,7 +137,8 @@ index points, for the 72 months from 2020 to 2025.
 The rule "same as the latest month" had the lowest average miss all three ways, and
 it needs no model to run or maintain. Keep these points beside it.
 
-* Every comparison here is one step, from the latest published month to the next one.
+* Every comparison in this section is one step, from the latest published month to the
+  next one. The three step distance the ledger uses is covered under the ledger below.
 * It did not win every year. Scored on first releases, the model had a lower average
   miss than the latest month in 2023 and 2024. In 2024 the same month last year beat
   both, at 0.925 against 1.552 for the model and 1.617 for the latest month. It also
@@ -190,8 +205,14 @@ November 16, 2026 at 17:39 UTC. It says 135.8 index points, which is the latest
 value it had, from September. The same month last year was 137.0.
 
 This record reaches three steps ahead, from September to December. The comparisons
-above are all one step, so they do not show how well the latest value does at this
-distance.
+above are all one step, so I tested the three step outlook separately, on first
+releases and with nothing newer than each origin
+([three step report](horizon-evaluation.md)). Carrying the latest value forward
+missed first releases by 2.282 index points on average over 2020 to 2025, against
+1.551 at one step. It was a worse forecast at three steps than at one in every year
+except 2025, and the gap was widest in 2020 and 2021. The same month last year missed by 3.149 at three steps, so the
+latest value still had the lower miss. Those are 72 dependent months of one index,
+and the report picks no winner.
 
 What it shows:
 

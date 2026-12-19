@@ -33,8 +33,16 @@ try {
     $('model-id').textContent=data.model_id;
     $('history-id').textContent=data.history_id;
     $('model-cutoff').textContent=data.trained_through;
-    $('choice-label').textContent='Inspect a test month';options(data.rows.map(row=>row.month));
-    update=()=>{const row=data.rows[Number($('choice').value)];
+    $('choice-label').textContent='Inspect a test month';const all='All '+data.rows.length+' test months';options([all,...data.rows.map(row=>row.month)]);
+    update=()=>{const index=Number($('choice').value);
+      if(index===0){
+        const better=data.rows.filter(r=>Math.abs(r.model-r.actual)<Math.abs(r.baseline-r.actual)).length;
+        metrics([[number(data.metrics.model_mae,1),'model mean absolute error, moves'],[number(data.metrics.naive_mae,1),'seasonal baseline mean absolute error, moves'],[better+' of '+data.rows.length,'months the model has the smaller error']]);
+        $('finding').textContent='Over all '+data.rows.length+' test months the model misses by '+number(data.metrics.model_mae,1)+' moves on average, against '+number(data.metrics.naive_mae,1)+' for the same month last year. Pick one month to see where each forecast did better.';
+        table(['Forecast','Mean absolute error'],[['Model',number(data.metrics.model_mae,1)+' moves'],['Seasonal baseline',number(data.metrics.naive_mae,1)+' moves']],'Mean absolute error is the average distance from the recorded actual value.');
+        return;
+      }
+      const row=data.rows[index-1];
       metrics([[number(row.actual),'actual moves'],[number(row.model,1),'model forecast'],[number(row.baseline,1),'seasonal baseline']]);
       const modelError=Math.abs(row.model-row.actual),baseError=Math.abs(row.baseline-row.actual);
       $('finding').textContent=modelError<baseError?'The model has the smaller absolute error in this month.':modelError>baseError?'The seasonal baseline has the smaller absolute error in this month.':'Both forecasts have the same absolute error in this month.';
