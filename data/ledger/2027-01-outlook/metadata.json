@@ -1,0 +1,5596 @@
+{
+  "id" : "bw6n-ddqk",
+  "name" : "Transportation Services Index and Seasonally-Adjusted Transportation Data",
+  "assetType" : "dataset",
+  "attribution" : "Bureau of Transportation Statistics",
+  "attributionLink" : "https://www.bts.gov/",
+  "averageRating" : 0,
+  "category" : "Research and Statistics",
+  "createdAt" : 1490105508,
+  "description" : "About Transportation Services Index\r\n\r\nThe Transportation Services Index (TSI), created by the U.S. Department of Transportation (DOT), Bureau of Transportation Statistics (BTS), measures the movement of freight and passengers. The index, which is seasonally adjusted, combines available data on freight traffic, as well as passenger travel, that have been weighted to yield a monthly measure of transportation services output.\r\n\r\nFor charts and discussion on the relationship of the TSI to the economy, see our Transportation as an Economic Indicator: Transportation Services Index page  (https://data.bts.gov/stories/s/TET-indicator-1/9czv-tjte)\r\n\r\nFor release schedule see: https://www.bts.gov/newsroom/transportation-services-index-release-schedule\r\n\r\nAbout seasonally-adjusted data\r\n\r\nStatisticians use the process of seasonal-adjustment to uncover trends in data. Monthly data, for instance, are influenced by the number of days and the number of weekends in a month as well as by the timing of holidays and seasonal activity. These influences make it difficult to see underlying changes in the data. Statisticians use seasonal adjustment to control for these influences.\r\n\r\nControlling of seasonal influences allows measurement of real monthly changes; short and long term patterns of growth or decline; and turning points. Data for one month can be compared to data for any other month in the series and the data series can be ranked to find high and low points. Any observed differences are “real” differences; that is, they are differences brought about by changes in the data and not brought about by a change in the number of days or weekends in the month, the occurrence or non-occurrence of a holiday, or seasonal activity.",
+  "diciBackend" : false,
+  "displayType" : "table",
+  "downloadCount" : 187191,
+  "hideFromCatalog" : false,
+  "hideFromDataJson" : false,
+  "licenseId" : "USGOV_WORKS",
+  "locked" : false,
+  "newBackend" : true,
+  "numberOfComments" : 0,
+  "oid" : 41977938,
+  "provenance" : "official",
+  "publicationAppendEnabled" : false,
+  "publicationDate" : 1772230432,
+  "publicationGroup" : 14102059,
+  "publicationStage" : "published",
+  "resourceName" : "ID",
+  "rowIdentifierColumnId" : 627639377,
+  "rowsUpdatedAt" : 1796912623,
+  "rowsUpdatedBy" : "iugb-aqy2",
+  "tableId" : 20293092,
+  "totalTimesRated" : 0,
+  "viewCount" : 849801,
+  "viewLastModified" : 1796912621,
+  "viewType" : "tabular",
+  "approvals" : [ {
+    "reviewedAt" : 1581521971,
+    "reviewedAutomatically" : false,
+    "state" : "approved",
+    "submissionId" : 7372639,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1581519098,
+    "targetAudience" : "public",
+    "workflowId" : 2520,
+    "reviewer" : {
+      "id" : "49zd-krpu",
+      "displayName" : "Mindy Liu"
+    },
+    "submissionDetails" : {
+      "permissionType" : "read"
+    },
+    "submissionOutcomeApplication" : {
+      "endedAt" : 1581521971,
+      "failureCount" : 0,
+      "startedAt" : 1581521971,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "7cqb-ye3q",
+      "displayName" : "Bernetta Crutcher"
+    }
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ {
+    "id" : 627639377,
+    "name" : "ID",
+    "dataTypeName" : "text",
+    "description" : "Unique row identifier",
+    "fieldName" : "id",
+    "position" : 1,
+    "renderTypeName" : "text",
+    "tableColumnId" : 45072760,
+    "width" : 88,
+    "cachedContents" : {
+      "non_null" : "322",
+      "largest" : "SATD202610",
+      "null" : "0",
+      "top" : [ {
+        "item" : "SATD200407",
+        "count" : "1"
+      }, {
+        "item" : "SATD200003",
+        "count" : "1"
+      }, {
+        "item" : "SATD200203",
+        "count" : "1"
+      }, {
+        "item" : "SATD201504",
+        "count" : "1"
+      }, {
+        "item" : "SATD201803",
+        "count" : "1"
+      }, {
+        "item" : "SATD201001",
+        "count" : "1"
+      }, {
+        "item" : "SATD201409",
+        "count" : "1"
+      }, {
+        "item" : "SATD201703",
+        "count" : "1"
+      }, {
+        "item" : "SATD201811",
+        "count" : "1"
+      }, {
+        "item" : "SATD200304",
+        "count" : "1"
+      }, {
+        "item" : "SATD201905",
+        "count" : "1"
+      }, {
+        "item" : "SATD200408",
+        "count" : "1"
+      }, {
+        "item" : "SATD201005",
+        "count" : "1"
+      }, {
+        "item" : "SATD202108",
+        "count" : "1"
+      }, {
+        "item" : "SATD200412",
+        "count" : "1"
+      }, {
+        "item" : "SATD201301",
+        "count" : "1"
+      }, {
+        "item" : "SATD201309",
+        "count" : "1"
+      }, {
+        "item" : "SATD202303",
+        "count" : "1"
+      }, {
+        "item" : "SATD201805",
+        "count" : "1"
+      }, {
+        "item" : "SATD200612",
+        "count" : "1"
+      } ],
+      "smallest" : "SATD200001",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "displayStyle" : "plain",
+      "align" : "left"
+    }
+  }, {
+    "id" : 627639378,
+    "name" : "OBS_DATE",
+    "dataTypeName" : "calendar_date",
+    "description" : "Observation Date ( Month and Year)",
+    "fieldName" : "obs_date",
+    "position" : 2,
+    "renderTypeName" : "calendar_date",
+    "tableColumnId" : 45072761,
+    "width" : 757,
+    "cachedContents" : {
+      "non_null" : "322",
+      "largest" : "2026-10-01T00:00:00.000",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2006-03-01T00:00:00.000",
+        "count" : "1"
+      }, {
+        "item" : "2007-10-01T00:00:00.000",
+        "count" : "1"
+      }, {
+        "item" : "2014-04-01T00:00:00.000",
+        "count" : "1"
+      }, {
+        "item" : "2024-06-01T00:00:00.000",
+        "count" : "1"
+      }, {
+        "item" : "2014-11-01T00:00:00.000",
+        "count" : "1"
+      }, {
+        "item" : "2023-05-01T00:00:00.000",
+        "count" : "1"
+      }, {
+        "item" : "2009-02-01T00:00:00.000",
+        "count" : "1"
+      }, {
+        "item" : "2007-08-01T00:00:00.000",
+        "count" : "1"
+      }, {
+        "item" : "2014-07-01T00:00:00.000",
+        "count" : "1"
+      }, {
+        "item" : "2005-03-01T00:00:00.000",
+        "count" : "1"
+      }, {
+        "item" : "2016-06-01T00:00:00.000",
+        "count" : "1"
+      }, {
+        "item" : "2005-07-01T00:00:00.000",
+        "count" : "1"
+      }, {
+        "item" : "2016-03-01T00:00:00.000",
+        "count" : "1"
+      }, {
+        "item" : "2006-10-01T00:00:00.000",
+        "count" : "1"
+      }, {
+        "item" : "2002-12-01T00:00:00.000",
+        "count" : "1"
+      }, {
+        "item" : "2025-04-01T00:00:00.000",
+        "count" : "1"
+      }, {
+        "item" : "2017-02-01T00:00:00.000",
+        "count" : "1"
+      }, {
+        "item" : "2015-06-01T00:00:00.000",
+        "count" : "1"
+      }, {
+        "item" : "2023-08-01T00:00:00.000",
+        "count" : "1"
+      }, {
+        "item" : "2020-05-01T00:00:00.000",
+        "count" : "1"
+      } ],
+      "smallest" : "2000-01-01T00:00:00.000",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "view" : "date",
+      "align" : "left"
+    }
+  }, {
+    "id" : 627639379,
+    "name" : "ASM",
+    "dataTypeName" : "number",
+    "description" : "Available Seat Miles (ASMs) for U.S. Air Carrier Domestic and International, Scheduled Passenger Flights (Thousands)",
+    "fieldName" : "asm",
+    "position" : 3,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072762,
+    "width" : 310,
+    "cachedContents" : {
+      "non_null" : "321",
+      "largest" : "127702170",
+      "null" : "1",
+      "top" : [ {
+        "item" : "98096193",
+        "count" : "1"
+      }, {
+        "item" : "79912506",
+        "count" : "1"
+      }, {
+        "item" : "114681423",
+        "count" : "1"
+      }, {
+        "item" : "96987157",
+        "count" : "1"
+      }, {
+        "item" : "87561518",
+        "count" : "1"
+      }, {
+        "item" : "115620154",
+        "count" : "1"
+      }, {
+        "item" : "84375737",
+        "count" : "1"
+      }, {
+        "item" : "68934612",
+        "count" : "1"
+      }, {
+        "item" : "77124746",
+        "count" : "1"
+      }, {
+        "item" : "81546815",
+        "count" : "1"
+      }, {
+        "item" : "90033029",
+        "count" : "1"
+      }, {
+        "item" : "93813172",
+        "count" : "1"
+      }, {
+        "item" : "80678778",
+        "count" : "1"
+      }, {
+        "item" : "73849591",
+        "count" : "1"
+      }, {
+        "item" : "82318032",
+        "count" : "1"
+      }, {
+        "item" : "94893142",
+        "count" : "1"
+      }, {
+        "item" : "120564161",
+        "count" : "1"
+      }, {
+        "item" : "81651877",
+        "count" : "1"
+      }, {
+        "item" : "84747977",
+        "count" : "1"
+      }, {
+        "item" : "126378872",
+        "count" : "1"
+      } ],
+      "smallest" : "21032453",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639380,
+    "name" : "ASM_D11",
+    "dataTypeName" : "number",
+    "description" : "Seasonally-Adjusted Available Seat Miles (ASMs) for U.S. Air Carrier Domestic and International, Scheduled Passenger Flights (Thousands)",
+    "fieldName" : "asm_d11",
+    "position" : 4,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072763,
+    "width" : 250,
+    "cachedContents" : {
+      "non_null" : "321",
+      "largest" : "117205505",
+      "null" : "1",
+      "top" : [ {
+        "item" : "112263397",
+        "count" : "1"
+      }, {
+        "item" : "100844107",
+        "count" : "1"
+      }, {
+        "item" : "74502040",
+        "count" : "1"
+      }, {
+        "item" : "115280192",
+        "count" : "1"
+      }, {
+        "item" : "107150365",
+        "count" : "1"
+      }, {
+        "item" : "92149328",
+        "count" : "1"
+      }, {
+        "item" : "103336634",
+        "count" : "1"
+      }, {
+        "item" : "102623049",
+        "count" : "1"
+      }, {
+        "item" : "78724328",
+        "count" : "1"
+      }, {
+        "item" : "97867351",
+        "count" : "1"
+      }, {
+        "item" : "86858993",
+        "count" : "1"
+      }, {
+        "item" : "82051740",
+        "count" : "1"
+      }, {
+        "item" : "74900679",
+        "count" : "1"
+      }, {
+        "item" : "84793448",
+        "count" : "1"
+      }, {
+        "item" : "85985530",
+        "count" : "1"
+      }, {
+        "item" : "84286150",
+        "count" : "1"
+      }, {
+        "item" : "83856121",
+        "count" : "1"
+      }, {
+        "item" : "93471206",
+        "count" : "1"
+      }, {
+        "item" : "41725718",
+        "count" : "1"
+      }, {
+        "item" : "111568432",
+        "count" : "1"
+      } ],
+      "smallest" : "21326278",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639381,
+    "name" : "ASM_D",
+    "dataTypeName" : "number",
+    "description" : "Available Seat Miles (ASMs) for U.S. Air Carrier Domestic, Scheduled Passenger Flights (Thousands)",
+    "fieldName" : "asm_d",
+    "position" : 5,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072764,
+    "width" : 343,
+    "cachedContents" : {
+      "non_null" : "321",
+      "largest" : "88337537",
+      "null" : "1",
+      "top" : [ {
+        "item" : "58383462",
+        "count" : "1"
+      }, {
+        "item" : "53450486",
+        "count" : "1"
+      }, {
+        "item" : "42874072",
+        "count" : "1"
+      }, {
+        "item" : "59955636",
+        "count" : "1"
+      }, {
+        "item" : "56555517",
+        "count" : "1"
+      }, {
+        "item" : "56180696",
+        "count" : "1"
+      }, {
+        "item" : "65813398",
+        "count" : "1"
+      }, {
+        "item" : "83494220",
+        "count" : "1"
+      }, {
+        "item" : "54386944",
+        "count" : "1"
+      }, {
+        "item" : "70974287",
+        "count" : "1"
+      }, {
+        "item" : "54480417",
+        "count" : "1"
+      }, {
+        "item" : "68799372",
+        "count" : "1"
+      }, {
+        "item" : "55785892",
+        "count" : "1"
+      }, {
+        "item" : "50088434",
+        "count" : "1"
+      }, {
+        "item" : "82389910",
+        "count" : "1"
+      }, {
+        "item" : "54524168",
+        "count" : "1"
+      }, {
+        "item" : "62097351",
+        "count" : "1"
+      }, {
+        "item" : "83919284",
+        "count" : "1"
+      }, {
+        "item" : "73789035",
+        "count" : "1"
+      }, {
+        "item" : "76617273",
+        "count" : "1"
+      } ],
+      "smallest" : "19489079",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639382,
+    "name" : "ASM_D_D11",
+    "dataTypeName" : "number",
+    "description" : "Seasonally-Adjusted Available Seat Miles (ASMs) for U.S. Air Carrier Domestic, Scheduled Passenger Flights (Thousands)",
+    "fieldName" : "asm_d_d11",
+    "position" : 6,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072765,
+    "width" : 470,
+    "cachedContents" : {
+      "non_null" : "321",
+      "largest" : "83347997",
+      "null" : "1",
+      "top" : [ {
+        "item" : "81527509",
+        "count" : "1"
+      }, {
+        "item" : "73725664",
+        "count" : "1"
+      }, {
+        "item" : "57783945",
+        "count" : "1"
+      }, {
+        "item" : "81697535",
+        "count" : "1"
+      }, {
+        "item" : "65854881",
+        "count" : "1"
+      }, {
+        "item" : "60392060",
+        "count" : "1"
+      }, {
+        "item" : "63318122",
+        "count" : "1"
+      }, {
+        "item" : "63389984",
+        "count" : "1"
+      }, {
+        "item" : "74275378",
+        "count" : "1"
+      }, {
+        "item" : "61603305",
+        "count" : "1"
+      }, {
+        "item" : "75020809",
+        "count" : "1"
+      }, {
+        "item" : "74009988",
+        "count" : "1"
+      }, {
+        "item" : "66705861",
+        "count" : "1"
+      }, {
+        "item" : "55945888",
+        "count" : "1"
+      }, {
+        "item" : "56454703",
+        "count" : "1"
+      }, {
+        "item" : "56241491",
+        "count" : "1"
+      }, {
+        "item" : "59139928",
+        "count" : "1"
+      }, {
+        "item" : "59565101",
+        "count" : "1"
+      }, {
+        "item" : "60276521",
+        "count" : "1"
+      }, {
+        "item" : "71752732",
+        "count" : "1"
+      } ],
+      "smallest" : "19742034",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639383,
+    "name" : "ASM_I",
+    "dataTypeName" : "number",
+    "description" : "Available Seat Miles (ASMs) for U.S. Air Carrier International, Scheduled Passenger Flights (Thousands)",
+    "fieldName" : "asm_i",
+    "position" : 7,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072766,
+    "width" : 76,
+    "cachedContents" : {
+      "non_null" : "321",
+      "largest" : "39364633",
+      "null" : "1",
+      "top" : [ {
+        "item" : "27091059",
+        "count" : "1"
+      }, {
+        "item" : "17405077",
+        "count" : "1"
+      }, {
+        "item" : "18127333",
+        "count" : "1"
+      }, {
+        "item" : "24010854",
+        "count" : "1"
+      }, {
+        "item" : "29162731",
+        "count" : "1"
+      }, {
+        "item" : "21504278",
+        "count" : "1"
+      }, {
+        "item" : "17699563",
+        "count" : "1"
+      }, {
+        "item" : "28701683",
+        "count" : "1"
+      }, {
+        "item" : "27595337",
+        "count" : "1"
+      }, {
+        "item" : "31239896",
+        "count" : "1"
+      }, {
+        "item" : "27455253",
+        "count" : "1"
+      }, {
+        "item" : "25188438",
+        "count" : "1"
+      }, {
+        "item" : "17699224",
+        "count" : "1"
+      }, {
+        "item" : "31434209",
+        "count" : "1"
+      }, {
+        "item" : "29164529",
+        "count" : "1"
+      }, {
+        "item" : "34270223",
+        "count" : "1"
+      }, {
+        "item" : "27463780",
+        "count" : "1"
+      }, {
+        "item" : "25984532",
+        "count" : "1"
+      }, {
+        "item" : "28232476",
+        "count" : "1"
+      }, {
+        "item" : "26873307",
+        "count" : "1"
+      } ],
+      "smallest" : "1543374",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639384,
+    "name" : "ASM_I_D11",
+    "dataTypeName" : "number",
+    "description" : "Seasonally-Adjusted Available Seat Miles (ASMs) for U.S. Air Carrier International, Scheduled Passenger Flights (Thousands)",
+    "fieldName" : "asm_i_d11",
+    "position" : 8,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072767,
+    "width" : 76,
+    "cachedContents" : {
+      "non_null" : "321",
+      "largest" : "35372589",
+      "null" : "1",
+      "top" : [ {
+        "item" : "25765231",
+        "count" : "1"
+      }, {
+        "item" : "20493732",
+        "count" : "1"
+      }, {
+        "item" : "26843589",
+        "count" : "1"
+      }, {
+        "item" : "22276466",
+        "count" : "1"
+      }, {
+        "item" : "18799510",
+        "count" : "1"
+      }, {
+        "item" : "33120616",
+        "count" : "1"
+      }, {
+        "item" : "27395959",
+        "count" : "1"
+      }, {
+        "item" : "18999848",
+        "count" : "1"
+      }, {
+        "item" : "27571527",
+        "count" : "1"
+      }, {
+        "item" : "25923325",
+        "count" : "1"
+      }, {
+        "item" : "25819916",
+        "count" : "1"
+      }, {
+        "item" : "28171223",
+        "count" : "1"
+      }, {
+        "item" : "23886380",
+        "count" : "1"
+      }, {
+        "item" : "28975231",
+        "count" : "1"
+      }, {
+        "item" : "33554587",
+        "count" : "1"
+      }, {
+        "item" : "25247501",
+        "count" : "1"
+      }, {
+        "item" : "25957960",
+        "count" : "1"
+      }, {
+        "item" : "29490216",
+        "count" : "1"
+      }, {
+        "item" : "28309586",
+        "count" : "1"
+      }, {
+        "item" : "27930517",
+        "count" : "1"
+      } ],
+      "smallest" : "1584244",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639385,
+    "name" : "RPM",
+    "dataTypeName" : "number",
+    "description" : "Revenue Passenger Miles (RPMs) for U.S. Air Carrier Domestic and International, Scheduled Passenger Flights (Thousands)",
+    "fieldName" : "rpm",
+    "position" : 9,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072768,
+    "width" : 76,
+    "cachedContents" : {
+      "non_null" : "321",
+      "largest" : "109835239",
+      "null" : "1",
+      "top" : [ {
+        "item" : "55549640",
+        "count" : "1"
+      }, {
+        "item" : "76193082",
+        "count" : "1"
+      }, {
+        "item" : "48731119",
+        "count" : "1"
+      }, {
+        "item" : "93562863",
+        "count" : "1"
+      }, {
+        "item" : "70715384",
+        "count" : "1"
+      }, {
+        "item" : "67956166",
+        "count" : "1"
+      }, {
+        "item" : "78192819",
+        "count" : "1"
+      }, {
+        "item" : "54233804",
+        "count" : "1"
+      }, {
+        "item" : "68542276",
+        "count" : "1"
+      }, {
+        "item" : "70799480",
+        "count" : "1"
+      }, {
+        "item" : "55302968",
+        "count" : "1"
+      }, {
+        "item" : "59784666",
+        "count" : "1"
+      }, {
+        "item" : "96770546",
+        "count" : "1"
+      }, {
+        "item" : "108583779",
+        "count" : "1"
+      }, {
+        "item" : "71745477",
+        "count" : "1"
+      }, {
+        "item" : "86170253",
+        "count" : "1"
+      }, {
+        "item" : "67300832",
+        "count" : "1"
+      }, {
+        "item" : "73076758",
+        "count" : "1"
+      }, {
+        "item" : "73591283",
+        "count" : "1"
+      }, {
+        "item" : "67827983",
+        "count" : "1"
+      } ],
+      "smallest" : "2908236",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639386,
+    "name" : "RPM_D11",
+    "dataTypeName" : "number",
+    "description" : "Seasonally-Adjusted Revenue Passenger Miles (RPMs) for U.S. Air Carrier Domestic and International, Scheduled Passenger Flights (Thousands)",
+    "fieldName" : "rpm_d11",
+    "position" : 10,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072769,
+    "width" : 76,
+    "cachedContents" : {
+      "non_null" : "321",
+      "largest" : "96608630",
+      "null" : "1",
+      "top" : [ {
+        "item" : "73840104",
+        "count" : "1"
+      }, {
+        "item" : "65581014",
+        "count" : "1"
+      }, {
+        "item" : "89437958",
+        "count" : "1"
+      }, {
+        "item" : "87289415",
+        "count" : "1"
+      }, {
+        "item" : "41797047",
+        "count" : "1"
+      }, {
+        "item" : "66660588",
+        "count" : "1"
+      }, {
+        "item" : "8113320",
+        "count" : "1"
+      }, {
+        "item" : "93559411",
+        "count" : "1"
+      }, {
+        "item" : "94028032",
+        "count" : "1"
+      }, {
+        "item" : "96470021",
+        "count" : "1"
+      }, {
+        "item" : "96608630",
+        "count" : "1"
+      }, {
+        "item" : "68802634",
+        "count" : "1"
+      }, {
+        "item" : "69559810",
+        "count" : "1"
+      }, {
+        "item" : "65660842",
+        "count" : "1"
+      }, {
+        "item" : "64998069",
+        "count" : "1"
+      }, {
+        "item" : "55864006",
+        "count" : "1"
+      }, {
+        "item" : "75912222",
+        "count" : "1"
+      }, {
+        "item" : "64826229",
+        "count" : "1"
+      }, {
+        "item" : "70079588",
+        "count" : "1"
+      }, {
+        "item" : "73174844",
+        "count" : "1"
+      } ],
+      "smallest" : "2915369",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639387,
+    "name" : "RPM_D",
+    "dataTypeName" : "number",
+    "description" : "Revenue Passenger Miles (RPMs) for U.S. Air Carrier Domestic, Scheduled Passenger Flights (Thousands)",
+    "fieldName" : "rpm_d",
+    "position" : 11,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072770,
+    "width" : 76,
+    "cachedContents" : {
+      "non_null" : "321",
+      "largest" : "75596077",
+      "null" : "1",
+      "top" : [ {
+        "item" : "2551127",
+        "count" : "1"
+      }, {
+        "item" : "41001934",
+        "count" : "1"
+      }, {
+        "item" : "45270461",
+        "count" : "1"
+      }, {
+        "item" : "65633792",
+        "count" : "1"
+      }, {
+        "item" : "52016986",
+        "count" : "1"
+      }, {
+        "item" : "73080795",
+        "count" : "1"
+      }, {
+        "item" : "50303173",
+        "count" : "1"
+      }, {
+        "item" : "68605738",
+        "count" : "1"
+      }, {
+        "item" : "50123963",
+        "count" : "1"
+      }, {
+        "item" : "36819820",
+        "count" : "1"
+      }, {
+        "item" : "70613270",
+        "count" : "1"
+      }, {
+        "item" : "45415533",
+        "count" : "1"
+      }, {
+        "item" : "43108587",
+        "count" : "1"
+      }, {
+        "item" : "66095834",
+        "count" : "1"
+      }, {
+        "item" : "23711619",
+        "count" : "1"
+      }, {
+        "item" : "46460173",
+        "count" : "1"
+      }, {
+        "item" : "47070645",
+        "count" : "1"
+      }, {
+        "item" : "45304289",
+        "count" : "1"
+      }, {
+        "item" : "32526486",
+        "count" : "1"
+      }, {
+        "item" : "46835639",
+        "count" : "1"
+      } ],
+      "smallest" : "2551127",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639388,
+    "name" : "RPM_D_D11",
+    "dataTypeName" : "number",
+    "description" : "Seasonally-Adjusted Revenue Passenger Miles (RPMs) for U.S. Air Carrier Domestic, Scheduled Passenger Flights (Thousands)",
+    "fieldName" : "rpm_d_d11",
+    "position" : 12,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072771,
+    "width" : 76,
+    "cachedContents" : {
+      "non_null" : "321",
+      "largest" : "67752215",
+      "null" : "1",
+      "top" : [ {
+        "item" : "47340625",
+        "count" : "1"
+      }, {
+        "item" : "42577239",
+        "count" : "1"
+      }, {
+        "item" : "44358092",
+        "count" : "1"
+      }, {
+        "item" : "47808208",
+        "count" : "1"
+      }, {
+        "item" : "41655281",
+        "count" : "1"
+      }, {
+        "item" : "41930129",
+        "count" : "1"
+      }, {
+        "item" : "66129239",
+        "count" : "1"
+      }, {
+        "item" : "64260196",
+        "count" : "1"
+      }, {
+        "item" : "41781364",
+        "count" : "1"
+      }, {
+        "item" : "50626711",
+        "count" : "1"
+      }, {
+        "item" : "47859184",
+        "count" : "1"
+      }, {
+        "item" : "44111034",
+        "count" : "1"
+      }, {
+        "item" : "48175491",
+        "count" : "1"
+      }, {
+        "item" : "49101482",
+        "count" : "1"
+      }, {
+        "item" : "58384038",
+        "count" : "1"
+      }, {
+        "item" : "48347634",
+        "count" : "1"
+      }, {
+        "item" : "17484022",
+        "count" : "1"
+      }, {
+        "item" : "48715883",
+        "count" : "1"
+      }, {
+        "item" : "48004538",
+        "count" : "1"
+      }, {
+        "item" : "40834774",
+        "count" : "1"
+      } ],
+      "smallest" : "2546972",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639389,
+    "name" : "RPM_I",
+    "dataTypeName" : "number",
+    "description" : "Revenue Passenger Miles (RPMs) for U.S. Air Carrier International, Scheduled Passenger Flights (Thousands)",
+    "fieldName" : "rpm_i",
+    "position" : 13,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072772,
+    "width" : 76,
+    "cachedContents" : {
+      "non_null" : "321",
+      "largest" : "34239162",
+      "null" : "1",
+      "top" : [ {
+        "item" : "31373340",
+        "count" : "1"
+      }, {
+        "item" : "22625232",
+        "count" : "1"
+      }, {
+        "item" : "24289510",
+        "count" : "1"
+      }, {
+        "item" : "13517448",
+        "count" : "1"
+      }, {
+        "item" : "25463755",
+        "count" : "1"
+      }, {
+        "item" : "25401136",
+        "count" : "1"
+      }, {
+        "item" : "18124360",
+        "count" : "1"
+      }, {
+        "item" : "12209055",
+        "count" : "1"
+      }, {
+        "item" : "23195875",
+        "count" : "1"
+      }, {
+        "item" : "24322593",
+        "count" : "1"
+      }, {
+        "item" : "25132183",
+        "count" : "1"
+      }, {
+        "item" : "12506976",
+        "count" : "1"
+      }, {
+        "item" : "5756612",
+        "count" : "1"
+      }, {
+        "item" : "19716776",
+        "count" : "1"
+      }, {
+        "item" : "32859040",
+        "count" : "1"
+      }, {
+        "item" : "18425685",
+        "count" : "1"
+      }, {
+        "item" : "21410199",
+        "count" : "1"
+      }, {
+        "item" : "20112090",
+        "count" : "1"
+      }, {
+        "item" : "22204773",
+        "count" : "1"
+      }, {
+        "item" : "24274596",
+        "count" : "1"
+      } ],
+      "smallest" : "357109",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639390,
+    "name" : "RPM_I_D11",
+    "dataTypeName" : "number",
+    "description" : "Seasonally-Adjusted Revenue Passenger Miles (RPMs) for U.S. Air Carrier International, Scheduled Passenger Flights (Thousands)",
+    "fieldName" : "rpm_i_d11",
+    "position" : 14,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072773,
+    "width" : 76,
+    "cachedContents" : {
+      "non_null" : "321",
+      "largest" : "29683738",
+      "null" : "1",
+      "top" : [ {
+        "item" : "14405828",
+        "count" : "1"
+      }, {
+        "item" : "24517960",
+        "count" : "1"
+      }, {
+        "item" : "16364161",
+        "count" : "1"
+      }, {
+        "item" : "22025457",
+        "count" : "1"
+      }, {
+        "item" : "18230422",
+        "count" : "1"
+      }, {
+        "item" : "21040418",
+        "count" : "1"
+      }, {
+        "item" : "21032725",
+        "count" : "1"
+      }, {
+        "item" : "25917312",
+        "count" : "1"
+      }, {
+        "item" : "18697878",
+        "count" : "1"
+      }, {
+        "item" : "24946582",
+        "count" : "1"
+      }, {
+        "item" : "16353311",
+        "count" : "1"
+      }, {
+        "item" : "17497266",
+        "count" : "1"
+      }, {
+        "item" : "14607116",
+        "count" : "1"
+      }, {
+        "item" : "22574291",
+        "count" : "1"
+      }, {
+        "item" : "17921941",
+        "count" : "1"
+      }, {
+        "item" : "21328132",
+        "count" : "1"
+      }, {
+        "item" : "2670772",
+        "count" : "1"
+      }, {
+        "item" : "20975063",
+        "count" : "1"
+      }, {
+        "item" : "20783648",
+        "count" : "1"
+      }, {
+        "item" : "22257691",
+        "count" : "1"
+      } ],
+      "smallest" : "368397",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639391,
+    "name" : "LOAD_FACTOR",
+    "dataTypeName" : "number",
+    "description" : "Load Factor for U.S. Air Carrier Domestic and International, Scheduled Passenger Flights (Thousands)",
+    "fieldName" : "load_factor",
+    "position" : 15,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072774,
+    "width" : 76,
+    "cachedContents" : {
+      "non_null" : "321",
+      "largest" : "89.1",
+      "null" : "1",
+      "top" : [ {
+        "item" : "83.9",
+        "count" : "5"
+      }, {
+        "item" : "81.7",
+        "count" : "5"
+      }, {
+        "item" : "83.4",
+        "count" : "5"
+      }, {
+        "item" : "78.9",
+        "count" : "5"
+      }, {
+        "item" : "82.9",
+        "count" : "4"
+      }, {
+        "item" : "82.5",
+        "count" : "4"
+      }, {
+        "item" : "81.2",
+        "count" : "4"
+      }, {
+        "item" : "79.3",
+        "count" : "4"
+      }, {
+        "item" : "81.9",
+        "count" : "4"
+      }, {
+        "item" : "82.7",
+        "count" : "4"
+      }, {
+        "item" : "86.5",
+        "count" : "4"
+      }, {
+        "item" : "84.2",
+        "count" : "4"
+      }, {
+        "item" : "79.2",
+        "count" : "4"
+      }, {
+        "item" : "86.6",
+        "count" : "4"
+      }, {
+        "item" : "76.8",
+        "count" : "4"
+      }, {
+        "item" : "83.5",
+        "count" : "4"
+      }, {
+        "item" : "79.8",
+        "count" : "4"
+      }, {
+        "item" : "86.4",
+        "count" : "4"
+      }, {
+        "item" : "83.8",
+        "count" : "4"
+      }, {
+        "item" : "84.6",
+        "count" : "4"
+      } ],
+      "smallest" : "13.8",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639392,
+    "name" : "LOAD_FACTOR_D11",
+    "dataTypeName" : "number",
+    "description" : "Seasonally-Adjusted Load Factor for U.S. Air Carrier Domestic and International, Scheduled Passenger Flights (Thousands)",
+    "fieldName" : "load_factor_d11",
+    "position" : 16,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072775,
+    "width" : 76,
+    "cachedContents" : {
+      "non_null" : "321",
+      "largest" : "86.7",
+      "null" : "1",
+      "top" : [ {
+        "item" : "83",
+        "count" : "10"
+      }, {
+        "item" : "83.3",
+        "count" : "9"
+      }, {
+        "item" : "82.7",
+        "count" : "9"
+      }, {
+        "item" : "82.8",
+        "count" : "8"
+      }, {
+        "item" : "83.9",
+        "count" : "8"
+      }, {
+        "item" : "83.7",
+        "count" : "8"
+      }, {
+        "item" : "82.6",
+        "count" : "7"
+      }, {
+        "item" : "83.4",
+        "count" : "7"
+      }, {
+        "item" : "82.9",
+        "count" : "7"
+      }, {
+        "item" : "83.5",
+        "count" : "7"
+      }, {
+        "item" : "82.5",
+        "count" : "6"
+      }, {
+        "item" : "84.7",
+        "count" : "6"
+      }, {
+        "item" : "83.8",
+        "count" : "5"
+      }, {
+        "item" : "83.6",
+        "count" : "5"
+      }, {
+        "item" : "83.2",
+        "count" : "5"
+      }, {
+        "item" : "79.7",
+        "count" : "5"
+      }, {
+        "item" : "80.2",
+        "count" : "5"
+      }, {
+        "item" : "79.3",
+        "count" : "5"
+      }, {
+        "item" : "81.8",
+        "count" : "5"
+      }, {
+        "item" : "81.9",
+        "count" : "4"
+      } ],
+      "smallest" : "13.7",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639393,
+    "name" : "LOAD_FACTOR_D",
+    "dataTypeName" : "number",
+    "description" : "Load Factor for U.S. Air Carrier Domestic, Scheduled Passenger Flights (Percent)",
+    "fieldName" : "load_factor_d",
+    "position" : 17,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072776,
+    "width" : 76,
+    "cachedContents" : {
+      "non_null" : "321",
+      "largest" : "90",
+      "null" : "1",
+      "top" : [ {
+        "item" : "81.4",
+        "count" : "7"
+      }, {
+        "item" : "80.9",
+        "count" : "6"
+      }, {
+        "item" : "80.8",
+        "count" : "6"
+      }, {
+        "item" : "86.3",
+        "count" : "5"
+      }, {
+        "item" : "82.2",
+        "count" : "5"
+      }, {
+        "item" : "84.9",
+        "count" : "5"
+      }, {
+        "item" : "85.5",
+        "count" : "5"
+      }, {
+        "item" : "85.6",
+        "count" : "5"
+      }, {
+        "item" : "82.8",
+        "count" : "4"
+      }, {
+        "item" : "85.7",
+        "count" : "4"
+      }, {
+        "item" : "85.8",
+        "count" : "4"
+      }, {
+        "item" : "88.1",
+        "count" : "4"
+      }, {
+        "item" : "85.4",
+        "count" : "4"
+      }, {
+        "item" : "84.7",
+        "count" : "4"
+      }, {
+        "item" : "82.4",
+        "count" : "4"
+      }, {
+        "item" : "84.3",
+        "count" : "4"
+      }, {
+        "item" : "75.7",
+        "count" : "4"
+      }, {
+        "item" : "84.2",
+        "count" : "4"
+      }, {
+        "item" : "85",
+        "count" : "4"
+      }, {
+        "item" : "78",
+        "count" : "4"
+      } ],
+      "smallest" : "13.1",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639394,
+    "name" : "LOAD_FACTOR_D_D11",
+    "dataTypeName" : "number",
+    "description" : "Seasonally-Adjusted Load Factor for U.S. Air Carrier Domestic, Scheduled Passenger Flights (Percent)",
+    "fieldName" : "load_factor_d_d11",
+    "position" : 18,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072777,
+    "width" : 76,
+    "cachedContents" : {
+      "non_null" : "321",
+      "largest" : "87.8",
+      "null" : "1",
+      "top" : [ {
+        "item" : "84.5",
+        "count" : "9"
+      }, {
+        "item" : "84",
+        "count" : "7"
+      }, {
+        "item" : "85.2",
+        "count" : "7"
+      }, {
+        "item" : "83.4",
+        "count" : "6"
+      }, {
+        "item" : "84.3",
+        "count" : "6"
+      }, {
+        "item" : "84.7",
+        "count" : "6"
+      }, {
+        "item" : "83.6",
+        "count" : "6"
+      }, {
+        "item" : "82.9",
+        "count" : "6"
+      }, {
+        "item" : "83.3",
+        "count" : "6"
+      }, {
+        "item" : "84.4",
+        "count" : "6"
+      }, {
+        "item" : "81.4",
+        "count" : "5"
+      }, {
+        "item" : "84.2",
+        "count" : "5"
+      }, {
+        "item" : "85.3",
+        "count" : "5"
+      }, {
+        "item" : "85",
+        "count" : "5"
+      }, {
+        "item" : "84.6",
+        "count" : "5"
+      }, {
+        "item" : "83.1",
+        "count" : "5"
+      }, {
+        "item" : "83.2",
+        "count" : "4"
+      }, {
+        "item" : "80",
+        "count" : "4"
+      }, {
+        "item" : "81.8",
+        "count" : "4"
+      }, {
+        "item" : "79.5",
+        "count" : "4"
+      } ],
+      "smallest" : "12.9",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639395,
+    "name" : "LOAD_FACTOR_I",
+    "dataTypeName" : "number",
+    "description" : "Load Factor for U.S. Air Carrier International, Scheduled Passenger Flights (Percent)",
+    "fieldName" : "load_factor_i",
+    "position" : 19,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072778,
+    "width" : 76,
+    "cachedContents" : {
+      "non_null" : "321",
+      "largest" : "89.4",
+      "null" : "1",
+      "top" : [ {
+        "item" : "83",
+        "count" : "6"
+      }, {
+        "item" : "80.8",
+        "count" : "6"
+      }, {
+        "item" : "81.5",
+        "count" : "5"
+      }, {
+        "item" : "85.8",
+        "count" : "5"
+      }, {
+        "item" : "82.3",
+        "count" : "5"
+      }, {
+        "item" : "80.1",
+        "count" : "5"
+      }, {
+        "item" : "81.4",
+        "count" : "5"
+      }, {
+        "item" : "79.5",
+        "count" : "4"
+      }, {
+        "item" : "81.7",
+        "count" : "4"
+      }, {
+        "item" : "82.4",
+        "count" : "4"
+      }, {
+        "item" : "77.3",
+        "count" : "4"
+      }, {
+        "item" : "78.8",
+        "count" : "4"
+      }, {
+        "item" : "80",
+        "count" : "4"
+      }, {
+        "item" : "77.1",
+        "count" : "4"
+      }, {
+        "item" : "76.2",
+        "count" : "4"
+      }, {
+        "item" : "80.3",
+        "count" : "4"
+      }, {
+        "item" : "85.5",
+        "count" : "3"
+      }, {
+        "item" : "79.8",
+        "count" : "3"
+      }, {
+        "item" : "84.4",
+        "count" : "3"
+      }, {
+        "item" : "82.7",
+        "count" : "3"
+      } ],
+      "smallest" : "23.1",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639396,
+    "name" : "LOAD_FACTOR_I_D11",
+    "dataTypeName" : "number",
+    "description" : "Seasonally-Adjusted Load Factor for U.S. Air Carrier International, Scheduled Passenger Flights (Percent)",
+    "fieldName" : "load_factor_i_d11",
+    "position" : 20,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072779,
+    "width" : 76,
+    "cachedContents" : {
+      "non_null" : "321",
+      "largest" : "86.2",
+      "null" : "1",
+      "top" : [ {
+        "item" : "82.5",
+        "count" : "10"
+      }, {
+        "item" : "80.9",
+        "count" : "9"
+      }, {
+        "item" : "81.3",
+        "count" : "8"
+      }, {
+        "item" : "81.4",
+        "count" : "8"
+      }, {
+        "item" : "81.2",
+        "count" : "7"
+      }, {
+        "item" : "81.7",
+        "count" : "7"
+      }, {
+        "item" : "80.5",
+        "count" : "7"
+      }, {
+        "item" : "82",
+        "count" : "7"
+      }, {
+        "item" : "80.8",
+        "count" : "6"
+      }, {
+        "item" : "82.2",
+        "count" : "6"
+      }, {
+        "item" : "79",
+        "count" : "6"
+      }, {
+        "item" : "82.7",
+        "count" : "5"
+      }, {
+        "item" : "80.7",
+        "count" : "5"
+      }, {
+        "item" : "81.5",
+        "count" : "5"
+      }, {
+        "item" : "80",
+        "count" : "5"
+      }, {
+        "item" : "78.3",
+        "count" : "5"
+      }, {
+        "item" : "78.4",
+        "count" : "5"
+      }, {
+        "item" : "83.4",
+        "count" : "5"
+      }, {
+        "item" : "81.6",
+        "count" : "5"
+      }, {
+        "item" : "80.4",
+        "count" : "5"
+      } ],
+      "smallest" : "23.3",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639397,
+    "name" : "ENPLANE_I",
+    "dataTypeName" : "number",
+    "description" : "Enplanements for U.S. Air Carrier International, Scheduled Passenger Flights (Thousands)",
+    "fieldName" : "enplane_i",
+    "position" : 21,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072780,
+    "width" : 76,
+    "cachedContents" : {
+      "non_null" : "321",
+      "largest" : "13300",
+      "null" : "1",
+      "top" : [ {
+        "item" : "5635",
+        "count" : "2"
+      }, {
+        "item" : "5100",
+        "count" : "2"
+      }, {
+        "item" : "7295",
+        "count" : "2"
+      }, {
+        "item" : "7386",
+        "count" : "2"
+      }, {
+        "item" : "6862",
+        "count" : "2"
+      }, {
+        "item" : "8512",
+        "count" : "2"
+      }, {
+        "item" : "8291",
+        "count" : "2"
+      }, {
+        "item" : "8221",
+        "count" : "2"
+      }, {
+        "item" : "8079",
+        "count" : "2"
+      }, {
+        "item" : "9072",
+        "count" : "2"
+      }, {
+        "item" : "6050",
+        "count" : "2"
+      }, {
+        "item" : "9291",
+        "count" : "1"
+      }, {
+        "item" : "8262",
+        "count" : "1"
+      }, {
+        "item" : "12442",
+        "count" : "1"
+      }, {
+        "item" : "8397",
+        "count" : "1"
+      }, {
+        "item" : "7637",
+        "count" : "1"
+      }, {
+        "item" : "10092",
+        "count" : "1"
+      }, {
+        "item" : "8643",
+        "count" : "1"
+      }, {
+        "item" : "6037",
+        "count" : "1"
+      }, {
+        "item" : "7773",
+        "count" : "1"
+      } ],
+      "smallest" : "137",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639398,
+    "name" : "ENPLANE_I_D11",
+    "dataTypeName" : "number",
+    "description" : "Seasonally-Adjusted Enplanements for U.S. Air Carrier International, Scheduled Passenger Flights (Thousands)",
+    "fieldName" : "enplane_i_d11",
+    "position" : 22,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072781,
+    "width" : 76,
+    "cachedContents" : {
+      "non_null" : "321",
+      "largest" : "11076",
+      "null" : "1",
+      "top" : [ {
+        "item" : "8436",
+        "count" : "2"
+      }, {
+        "item" : "7138",
+        "count" : "2"
+      }, {
+        "item" : "8455",
+        "count" : "2"
+      }, {
+        "item" : "7862",
+        "count" : "2"
+      }, {
+        "item" : "9276",
+        "count" : "2"
+      }, {
+        "item" : "8657",
+        "count" : "2"
+      }, {
+        "item" : "9048",
+        "count" : "2"
+      }, {
+        "item" : "5273",
+        "count" : "2"
+      }, {
+        "item" : "8693",
+        "count" : "2"
+      }, {
+        "item" : "8891",
+        "count" : "2"
+      }, {
+        "item" : "6906",
+        "count" : "1"
+      }, {
+        "item" : "10897",
+        "count" : "1"
+      }, {
+        "item" : "8363",
+        "count" : "1"
+      }, {
+        "item" : "8707",
+        "count" : "1"
+      }, {
+        "item" : "10946",
+        "count" : "1"
+      }, {
+        "item" : "10829",
+        "count" : "1"
+      }, {
+        "item" : "4642",
+        "count" : "1"
+      }, {
+        "item" : "10853",
+        "count" : "1"
+      }, {
+        "item" : "8348",
+        "count" : "1"
+      }, {
+        "item" : "7840",
+        "count" : "1"
+      } ],
+      "smallest" : "137",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639399,
+    "name" : "ENPLANE_D",
+    "dataTypeName" : "number",
+    "description" : "Enplanements for U.S. Air Carrier Domestic, Scheduled Passenger Flights (Thousands)",
+    "fieldName" : "enplane_d",
+    "position" : 23,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072782,
+    "width" : 76,
+    "cachedContents" : {
+      "non_null" : "321",
+      "largest" : "78880",
+      "null" : "1",
+      "top" : [ {
+        "item" : "57145",
+        "count" : "2"
+      }, {
+        "item" : "57991",
+        "count" : "1"
+      }, {
+        "item" : "57762",
+        "count" : "1"
+      }, {
+        "item" : "75830",
+        "count" : "1"
+      }, {
+        "item" : "48055",
+        "count" : "1"
+      }, {
+        "item" : "67082",
+        "count" : "1"
+      }, {
+        "item" : "60631",
+        "count" : "1"
+      }, {
+        "item" : "59178",
+        "count" : "1"
+      }, {
+        "item" : "58646",
+        "count" : "1"
+      }, {
+        "item" : "49793",
+        "count" : "1"
+      }, {
+        "item" : "63457",
+        "count" : "1"
+      }, {
+        "item" : "57206",
+        "count" : "1"
+      }, {
+        "item" : "65130",
+        "count" : "1"
+      }, {
+        "item" : "59311",
+        "count" : "1"
+      }, {
+        "item" : "44213",
+        "count" : "1"
+      }, {
+        "item" : "51065",
+        "count" : "1"
+      }, {
+        "item" : "50344",
+        "count" : "1"
+      }, {
+        "item" : "61402",
+        "count" : "1"
+      }, {
+        "item" : "64817",
+        "count" : "1"
+      }, {
+        "item" : "66746",
+        "count" : "1"
+      } ],
+      "smallest" : "2877",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639400,
+    "name" : "ENPLANE_D_D11",
+    "dataTypeName" : "number",
+    "description" : "Seasonally-Adjusted Enplanements for U.S. Air Carrier Domestic, Scheduled Passenger Flights (Thousands)",
+    "fieldName" : "enplane_d_d11",
+    "position" : 24,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072783,
+    "width" : 76,
+    "cachedContents" : {
+      "non_null" : "321",
+      "largest" : "72243",
+      "null" : "1",
+      "top" : [ {
+        "item" : "53892",
+        "count" : "2"
+      }, {
+        "item" : "53538",
+        "count" : "2"
+      }, {
+        "item" : "42937",
+        "count" : "1"
+      }, {
+        "item" : "43606",
+        "count" : "1"
+      }, {
+        "item" : "49329",
+        "count" : "1"
+      }, {
+        "item" : "53559",
+        "count" : "1"
+      }, {
+        "item" : "55128",
+        "count" : "1"
+      }, {
+        "item" : "55985",
+        "count" : "1"
+      }, {
+        "item" : "52426",
+        "count" : "1"
+      }, {
+        "item" : "70260",
+        "count" : "1"
+      }, {
+        "item" : "55669",
+        "count" : "1"
+      }, {
+        "item" : "51600",
+        "count" : "1"
+      }, {
+        "item" : "60872",
+        "count" : "1"
+      }, {
+        "item" : "55001",
+        "count" : "1"
+      }, {
+        "item" : "56453",
+        "count" : "1"
+      }, {
+        "item" : "50031",
+        "count" : "1"
+      }, {
+        "item" : "51394",
+        "count" : "1"
+      }, {
+        "item" : "66023",
+        "count" : "1"
+      }, {
+        "item" : "61055",
+        "count" : "1"
+      }, {
+        "item" : "52263",
+        "count" : "1"
+      } ],
+      "smallest" : "2871",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639401,
+    "name" : "ENPLANE",
+    "dataTypeName" : "number",
+    "description" : "Enplanements for U.S. Air Carrier Domestic and International, Scheduled Passenger Flights (Thousands)",
+    "fieldName" : "enplane",
+    "position" : 25,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072784,
+    "width" : 76,
+    "cachedContents" : {
+      "non_null" : "321",
+      "largest" : "92180",
+      "null" : "1",
+      "top" : [ {
+        "item" : "68599",
+        "count" : "1"
+      }, {
+        "item" : "69492",
+        "count" : "1"
+      }, {
+        "item" : "84032",
+        "count" : "1"
+      }, {
+        "item" : "60734",
+        "count" : "1"
+      }, {
+        "item" : "80988",
+        "count" : "1"
+      }, {
+        "item" : "86821",
+        "count" : "1"
+      }, {
+        "item" : "80379",
+        "count" : "1"
+      }, {
+        "item" : "87086",
+        "count" : "1"
+      }, {
+        "item" : "81241",
+        "count" : "1"
+      }, {
+        "item" : "71267",
+        "count" : "1"
+      }, {
+        "item" : "44678",
+        "count" : "1"
+      }, {
+        "item" : "54093",
+        "count" : "1"
+      }, {
+        "item" : "56963",
+        "count" : "1"
+      }, {
+        "item" : "78699",
+        "count" : "1"
+      }, {
+        "item" : "71901",
+        "count" : "1"
+      }, {
+        "item" : "67830",
+        "count" : "1"
+      }, {
+        "item" : "67236",
+        "count" : "1"
+      }, {
+        "item" : "66477",
+        "count" : "1"
+      }, {
+        "item" : "68200",
+        "count" : "1"
+      }, {
+        "item" : "55407",
+        "count" : "1"
+      } ],
+      "smallest" : "3014",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639402,
+    "name" : "ENPLANE_D11",
+    "dataTypeName" : "number",
+    "description" : "Seasonally-Adjusted Enplanements for U.S. Air Carrier Domestic and International, Scheduled Passenger Flights (Thousands)",
+    "fieldName" : "enplane_d11",
+    "position" : 26,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072785,
+    "width" : 76,
+    "cachedContents" : {
+      "non_null" : "321",
+      "largest" : "83159",
+      "null" : "1",
+      "top" : [ {
+        "item" : "60687",
+        "count" : "2"
+      }, {
+        "item" : "81549",
+        "count" : "1"
+      }, {
+        "item" : "76368",
+        "count" : "1"
+      }, {
+        "item" : "66317",
+        "count" : "1"
+      }, {
+        "item" : "57877",
+        "count" : "1"
+      }, {
+        "item" : "75109",
+        "count" : "1"
+      }, {
+        "item" : "59160",
+        "count" : "1"
+      }, {
+        "item" : "59626",
+        "count" : "1"
+      }, {
+        "item" : "58646",
+        "count" : "1"
+      }, {
+        "item" : "61356",
+        "count" : "1"
+      }, {
+        "item" : "54680",
+        "count" : "1"
+      }, {
+        "item" : "78360",
+        "count" : "1"
+      }, {
+        "item" : "74656",
+        "count" : "1"
+      }, {
+        "item" : "72486",
+        "count" : "1"
+      }, {
+        "item" : "66110",
+        "count" : "1"
+      }, {
+        "item" : "80413",
+        "count" : "1"
+      }, {
+        "item" : "68889",
+        "count" : "1"
+      }, {
+        "item" : "61805",
+        "count" : "1"
+      }, {
+        "item" : "61300",
+        "count" : "1"
+      }, {
+        "item" : "61174",
+        "count" : "1"
+      } ],
+      "smallest" : "3009",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639403,
+    "name" : "AIR_RPM_TSI",
+    "dataTypeName" : "number",
+    "description" : "Air Revenue Passenger Miles (RPMs) (Thousands)",
+    "fieldName" : "air_rpm_tsi",
+    "position" : 27,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072786,
+    "width" : 76,
+    "cachedContents" : {
+      "non_null" : "321",
+      "largest" : "110272196",
+      "null" : "1",
+      "top" : [ {
+        "item" : "62046798",
+        "count" : "1"
+      }, {
+        "item" : "98411628",
+        "count" : "1"
+      }, {
+        "item" : "75712694",
+        "count" : "1"
+      }, {
+        "item" : "76057910",
+        "count" : "1"
+      }, {
+        "item" : "83253406",
+        "count" : "1"
+      }, {
+        "item" : "96895920",
+        "count" : "1"
+      }, {
+        "item" : "81974582",
+        "count" : "1"
+      }, {
+        "item" : "69028870",
+        "count" : "1"
+      }, {
+        "item" : "53240066",
+        "count" : "1"
+      }, {
+        "item" : "92515166",
+        "count" : "1"
+      }, {
+        "item" : "58373786",
+        "count" : "1"
+      }, {
+        "item" : "57881041",
+        "count" : "1"
+      }, {
+        "item" : "79210800",
+        "count" : "1"
+      }, {
+        "item" : "28292818",
+        "count" : "1"
+      }, {
+        "item" : "66345318",
+        "count" : "1"
+      }, {
+        "item" : "71696205",
+        "count" : "1"
+      }, {
+        "item" : "81168258",
+        "count" : "1"
+      }, {
+        "item" : "58474896",
+        "count" : "1"
+      }, {
+        "item" : "85855967",
+        "count" : "1"
+      }, {
+        "item" : "95268900",
+        "count" : "1"
+      } ],
+      "smallest" : "3086801",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639404,
+    "name" : "AIR_RPM_TSI_D11",
+    "dataTypeName" : "number",
+    "description" : "Seasonally-Adjusted Air Revenue Passenger Miles (RPMs) (Thousands)",
+    "fieldName" : "air_rpm_tsi_d11",
+    "position" : 28,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072787,
+    "width" : 76,
+    "cachedContents" : {
+      "non_null" : "321",
+      "largest" : "96482958",
+      "null" : "1",
+      "top" : [ {
+        "item" : "59802452",
+        "count" : "1"
+      }, {
+        "item" : "4056314",
+        "count" : "1"
+      }, {
+        "item" : "88461145",
+        "count" : "1"
+      }, {
+        "item" : "88632299",
+        "count" : "1"
+      }, {
+        "item" : "53633464",
+        "count" : "1"
+      }, {
+        "item" : "69331255",
+        "count" : "1"
+      }, {
+        "item" : "43309432",
+        "count" : "1"
+      }, {
+        "item" : "73172610",
+        "count" : "1"
+      }, {
+        "item" : "78792589",
+        "count" : "1"
+      }, {
+        "item" : "63343791",
+        "count" : "1"
+      }, {
+        "item" : "77845528",
+        "count" : "1"
+      }, {
+        "item" : "16366108",
+        "count" : "1"
+      }, {
+        "item" : "74089849",
+        "count" : "1"
+      }, {
+        "item" : "75998860",
+        "count" : "1"
+      }, {
+        "item" : "58993156",
+        "count" : "1"
+      }, {
+        "item" : "96160017",
+        "count" : "1"
+      }, {
+        "item" : "72218912",
+        "count" : "1"
+      }, {
+        "item" : "63228710",
+        "count" : "1"
+      }, {
+        "item" : "60104810",
+        "count" : "1"
+      }, {
+        "item" : "82232517",
+        "count" : "1"
+      } ],
+      "smallest" : "2887241",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639405,
+    "name" : "AIR_RTMFM",
+    "dataTypeName" : "number",
+    "description" : "Air Revenue Ton Miles Of Freight And Mail (RTMFM) (Ton Miles)",
+    "fieldName" : "air_rtmfm",
+    "position" : 29,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072788,
+    "width" : 76,
+    "cachedContents" : {
+      "non_null" : "322",
+      "largest" : "4788386",
+      "null" : "0",
+      "top" : [ {
+        "item" : "3081705",
+        "count" : "1"
+      }, {
+        "item" : "2825337",
+        "count" : "1"
+      }, {
+        "item" : "3283361",
+        "count" : "1"
+      }, {
+        "item" : "3068925",
+        "count" : "1"
+      }, {
+        "item" : "3188225",
+        "count" : "1"
+      }, {
+        "item" : "3729077",
+        "count" : "1"
+      }, {
+        "item" : "4449632",
+        "count" : "1"
+      }, {
+        "item" : "3142112",
+        "count" : "1"
+      }, {
+        "item" : "4323388",
+        "count" : "1"
+      }, {
+        "item" : "3414759",
+        "count" : "1"
+      }, {
+        "item" : "3059306",
+        "count" : "1"
+      }, {
+        "item" : "3261313",
+        "count" : "1"
+      }, {
+        "item" : "3043654",
+        "count" : "1"
+      }, {
+        "item" : "3174452",
+        "count" : "1"
+      }, {
+        "item" : "3357180",
+        "count" : "1"
+      }, {
+        "item" : "3312249",
+        "count" : "1"
+      }, {
+        "item" : "2356106",
+        "count" : "1"
+      }, {
+        "item" : "4426507",
+        "count" : "1"
+      }, {
+        "item" : "3782260",
+        "count" : "1"
+      }, {
+        "item" : "3103666",
+        "count" : "1"
+      } ],
+      "smallest" : "1998724",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639406,
+    "name" : "AIR_RTMFM_D11",
+    "dataTypeName" : "number",
+    "description" : "Seasonally-Adjusted Air Revenue Ton Miles Of Freight And Mail (RTMFM) (Ton Miles)",
+    "fieldName" : "air_rtmfm_d11",
+    "position" : 30,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072789,
+    "width" : 76,
+    "cachedContents" : {
+      "non_null" : "321",
+      "largest" : "4718511",
+      "null" : "1",
+      "top" : [ {
+        "item" : "4018841",
+        "count" : "1"
+      }, {
+        "item" : "4042248",
+        "count" : "1"
+      }, {
+        "item" : "3107889",
+        "count" : "1"
+      }, {
+        "item" : "2975164",
+        "count" : "1"
+      }, {
+        "item" : "3637621",
+        "count" : "1"
+      }, {
+        "item" : "4049240",
+        "count" : "1"
+      }, {
+        "item" : "2640787",
+        "count" : "1"
+      }, {
+        "item" : "4153843",
+        "count" : "1"
+      }, {
+        "item" : "4012298",
+        "count" : "1"
+      }, {
+        "item" : "3995925",
+        "count" : "1"
+      }, {
+        "item" : "2782830",
+        "count" : "1"
+      }, {
+        "item" : "4009518",
+        "count" : "1"
+      }, {
+        "item" : "3009983",
+        "count" : "1"
+      }, {
+        "item" : "2763050",
+        "count" : "1"
+      }, {
+        "item" : "2611436",
+        "count" : "1"
+      }, {
+        "item" : "2929937",
+        "count" : "1"
+      }, {
+        "item" : "2926223",
+        "count" : "1"
+      }, {
+        "item" : "2894011",
+        "count" : "1"
+      }, {
+        "item" : "3388669",
+        "count" : "1"
+      }, {
+        "item" : "3726088",
+        "count" : "1"
+      } ],
+      "smallest" : "2043066",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639407,
+    "name" : "RAIL_FRT_CARLOADS",
+    "dataTypeName" : "number",
+    "description" : "Rail Freight Carloads",
+    "fieldName" : "rail_frt_carloads",
+    "position" : 31,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072790,
+    "width" : 76,
+    "cachedContents" : {
+      "non_null" : "322",
+      "largest" : "1473473",
+      "null" : "0",
+      "top" : [ {
+        "item" : "1192493",
+        "count" : "1"
+      }, {
+        "item" : "1320275",
+        "count" : "1"
+      }, {
+        "item" : "980425",
+        "count" : "1"
+      }, {
+        "item" : "1366578",
+        "count" : "1"
+      }, {
+        "item" : "1280718",
+        "count" : "1"
+      }, {
+        "item" : "1404578",
+        "count" : "1"
+      }, {
+        "item" : "1084559",
+        "count" : "1"
+      }, {
+        "item" : "1182389",
+        "count" : "1"
+      }, {
+        "item" : "1168766",
+        "count" : "1"
+      }, {
+        "item" : "1338575",
+        "count" : "1"
+      }, {
+        "item" : "1330919",
+        "count" : "1"
+      }, {
+        "item" : "1348256",
+        "count" : "1"
+      }, {
+        "item" : "1065052",
+        "count" : "1"
+      }, {
+        "item" : "1177312",
+        "count" : "1"
+      }, {
+        "item" : "1354273",
+        "count" : "1"
+      }, {
+        "item" : "1443340",
+        "count" : "1"
+      }, {
+        "item" : "1456353",
+        "count" : "1"
+      }, {
+        "item" : "961279",
+        "count" : "1"
+      }, {
+        "item" : "1060960",
+        "count" : "1"
+      }, {
+        "item" : "951240",
+        "count" : "1"
+      } ],
+      "smallest" : "790239",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639408,
+    "name" : "RAIL_FRT_CARLOADS_D11",
+    "dataTypeName" : "number",
+    "description" : "Seasonally-Adjusted Rail Freight Carloads",
+    "fieldName" : "rail_frt_carloads_d11",
+    "position" : 32,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072791,
+    "width" : 76,
+    "cachedContents" : {
+      "non_null" : "322",
+      "largest" : "1444999",
+      "null" : "0",
+      "top" : [ {
+        "item" : "1185174",
+        "count" : "1"
+      }, {
+        "item" : "994189",
+        "count" : "1"
+      }, {
+        "item" : "1253978",
+        "count" : "1"
+      }, {
+        "item" : "1254898",
+        "count" : "1"
+      }, {
+        "item" : "1356713",
+        "count" : "1"
+      }, {
+        "item" : "1257671",
+        "count" : "1"
+      }, {
+        "item" : "1147576",
+        "count" : "1"
+      }, {
+        "item" : "1189754",
+        "count" : "1"
+      }, {
+        "item" : "1207250",
+        "count" : "1"
+      }, {
+        "item" : "1089484",
+        "count" : "1"
+      }, {
+        "item" : "1378988",
+        "count" : "1"
+      }, {
+        "item" : "1182730",
+        "count" : "1"
+      }, {
+        "item" : "1342298",
+        "count" : "1"
+      }, {
+        "item" : "1105625",
+        "count" : "1"
+      }, {
+        "item" : "1060832",
+        "count" : "1"
+      }, {
+        "item" : "1391776",
+        "count" : "1"
+      }, {
+        "item" : "1397948",
+        "count" : "1"
+      }, {
+        "item" : "1325440",
+        "count" : "1"
+      }, {
+        "item" : "1179960",
+        "count" : "1"
+      }, {
+        "item" : "1234596",
+        "count" : "1"
+      } ],
+      "smallest" : "763393",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639409,
+    "name" : "RAIL_FRT_INTERMODAL",
+    "dataTypeName" : "number",
+    "description" : "Rail Freight Intermodal Traffic",
+    "fieldName" : "rail_frt_intermodal",
+    "position" : 33,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072792,
+    "width" : 76,
+    "cachedContents" : {
+      "non_null" : "322",
+      "largest" : "1322351",
+      "null" : "0",
+      "top" : [ {
+        "item" : "1166243",
+        "count" : "1"
+      }, {
+        "item" : "1041722",
+        "count" : "1"
+      }, {
+        "item" : "1154783",
+        "count" : "1"
+      }, {
+        "item" : "1174197",
+        "count" : "1"
+      }, {
+        "item" : "1009960",
+        "count" : "1"
+      }, {
+        "item" : "1281426",
+        "count" : "1"
+      }, {
+        "item" : "1062744",
+        "count" : "1"
+      }, {
+        "item" : "955886",
+        "count" : "1"
+      }, {
+        "item" : "1036485",
+        "count" : "1"
+      }, {
+        "item" : "781508",
+        "count" : "1"
+      }, {
+        "item" : "1211475",
+        "count" : "1"
+      }, {
+        "item" : "918664",
+        "count" : "1"
+      }, {
+        "item" : "1132621",
+        "count" : "1"
+      }, {
+        "item" : "1245099",
+        "count" : "1"
+      }, {
+        "item" : "936366",
+        "count" : "1"
+      }, {
+        "item" : "897150",
+        "count" : "1"
+      }, {
+        "item" : "870168",
+        "count" : "1"
+      }, {
+        "item" : "1253518",
+        "count" : "1"
+      }, {
+        "item" : "791984",
+        "count" : "1"
+      }, {
+        "item" : "1009892",
+        "count" : "1"
+      } ],
+      "smallest" : "647069",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639410,
+    "name" : "RAIL_FRT_INTERMODAL_D11",
+    "dataTypeName" : "number",
+    "description" : "Seasonally-Adjusted Rail Freight Intermodal Traffic",
+    "fieldName" : "rail_frt_intermodal_d11",
+    "position" : 34,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072793,
+    "width" : 76,
+    "cachedContents" : {
+      "non_null" : "322",
+      "largest" : "1276335",
+      "null" : "0",
+      "top" : [ {
+        "item" : "988327",
+        "count" : "1"
+      }, {
+        "item" : "971734",
+        "count" : "1"
+      }, {
+        "item" : "1173364",
+        "count" : "1"
+      }, {
+        "item" : "1120726",
+        "count" : "1"
+      }, {
+        "item" : "736338",
+        "count" : "1"
+      }, {
+        "item" : "1199959",
+        "count" : "1"
+      }, {
+        "item" : "737643",
+        "count" : "1"
+      }, {
+        "item" : "1169166",
+        "count" : "1"
+      }, {
+        "item" : "737534",
+        "count" : "1"
+      }, {
+        "item" : "1110558",
+        "count" : "1"
+      }, {
+        "item" : "1153940",
+        "count" : "1"
+      }, {
+        "item" : "1242943",
+        "count" : "1"
+      }, {
+        "item" : "1185667",
+        "count" : "1"
+      }, {
+        "item" : "1128686",
+        "count" : "1"
+      }, {
+        "item" : "1194335",
+        "count" : "1"
+      }, {
+        "item" : "1198490",
+        "count" : "1"
+      }, {
+        "item" : "945454",
+        "count" : "1"
+      }, {
+        "item" : "1215323",
+        "count" : "1"
+      }, {
+        "item" : "964681",
+        "count" : "1"
+      }, {
+        "item" : "1194082",
+        "count" : "1"
+      } ],
+      "smallest" : "702428",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639411,
+    "name" : "RAIL_PM",
+    "dataTypeName" : "number",
+    "description" : "Rail Passenger Miles",
+    "fieldName" : "rail_pm",
+    "position" : 35,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072794,
+    "width" : 76,
+    "cachedContents" : {
+      "non_null" : "321",
+      "largest" : "720751157",
+      "null" : "1",
+      "top" : [ {
+        "item" : "647976589",
+        "count" : "1"
+      }, {
+        "item" : "364161398",
+        "count" : "1"
+      }, {
+        "item" : "543403112",
+        "count" : "1"
+      }, {
+        "item" : "497091526",
+        "count" : "1"
+      }, {
+        "item" : "544408276",
+        "count" : "1"
+      }, {
+        "item" : "634064486",
+        "count" : "1"
+      }, {
+        "item" : "572508869",
+        "count" : "1"
+      }, {
+        "item" : "484046021",
+        "count" : "1"
+      }, {
+        "item" : "400433113",
+        "count" : "1"
+      }, {
+        "item" : "620954019",
+        "count" : "1"
+      }, {
+        "item" : "451772968",
+        "count" : "1"
+      }, {
+        "item" : "347575222",
+        "count" : "1"
+      }, {
+        "item" : "530942270",
+        "count" : "1"
+      }, {
+        "item" : "448181812",
+        "count" : "1"
+      }, {
+        "item" : "461622928",
+        "count" : "1"
+      }, {
+        "item" : "622713540",
+        "count" : "1"
+      }, {
+        "item" : "436908280",
+        "count" : "1"
+      }, {
+        "item" : "470429231",
+        "count" : "1"
+      }, {
+        "item" : "600475156",
+        "count" : "1"
+      }, {
+        "item" : "531138943",
+        "count" : "1"
+      } ],
+      "smallest" : "36018048",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639412,
+    "name" : "RAIL_PM_D11",
+    "dataTypeName" : "number",
+    "description" : "Seasonally-Adjusted Rail Passenger Miles",
+    "fieldName" : "rail_pm_d11",
+    "position" : 36,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072795,
+    "width" : 76,
+    "cachedContents" : {
+      "non_null" : "321",
+      "largest" : "640513186",
+      "null" : "1",
+      "top" : [ {
+        "item" : "563067991",
+        "count" : "1"
+      }, {
+        "item" : "539573258",
+        "count" : "1"
+      }, {
+        "item" : "458604380",
+        "count" : "1"
+      }, {
+        "item" : "539384200",
+        "count" : "1"
+      }, {
+        "item" : "509978352",
+        "count" : "1"
+      }, {
+        "item" : "451847127",
+        "count" : "1"
+      }, {
+        "item" : "453665097",
+        "count" : "1"
+      }, {
+        "item" : "635462242",
+        "count" : "1"
+      }, {
+        "item" : "450309839",
+        "count" : "1"
+      }, {
+        "item" : "531840413",
+        "count" : "1"
+      }, {
+        "item" : "525006566",
+        "count" : "1"
+      }, {
+        "item" : "545089233",
+        "count" : "1"
+      }, {
+        "item" : "572730984",
+        "count" : "1"
+      }, {
+        "item" : "571298347",
+        "count" : "1"
+      }, {
+        "item" : "448217137",
+        "count" : "1"
+      }, {
+        "item" : "430431590",
+        "count" : "1"
+      }, {
+        "item" : "549993590",
+        "count" : "1"
+      }, {
+        "item" : "554773589",
+        "count" : "1"
+      }, {
+        "item" : "571340359",
+        "count" : "1"
+      }, {
+        "item" : "396082124",
+        "count" : "1"
+      } ],
+      "smallest" : "43470644",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639413,
+    "name" : "TRANSIT",
+    "dataTypeName" : "number",
+    "description" : "Public Transit Ridership (Thousands Of Unlinked Trips)",
+    "fieldName" : "transit",
+    "position" : 37,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072796,
+    "width" : 76,
+    "cachedContents" : {
+      "non_null" : "321",
+      "largest" : "989965",
+      "null" : "1",
+      "top" : [ {
+        "item" : "903863",
+        "count" : "1"
+      }, {
+        "item" : "911061",
+        "count" : "1"
+      }, {
+        "item" : "834429",
+        "count" : "1"
+      }, {
+        "item" : "587067",
+        "count" : "1"
+      }, {
+        "item" : "805500",
+        "count" : "1"
+      }, {
+        "item" : "648083",
+        "count" : "1"
+      }, {
+        "item" : "866365",
+        "count" : "1"
+      }, {
+        "item" : "711381",
+        "count" : "1"
+      }, {
+        "item" : "800801",
+        "count" : "1"
+      }, {
+        "item" : "843730",
+        "count" : "1"
+      }, {
+        "item" : "590484",
+        "count" : "1"
+      }, {
+        "item" : "275227",
+        "count" : "1"
+      }, {
+        "item" : "844162",
+        "count" : "1"
+      }, {
+        "item" : "696283",
+        "count" : "1"
+      }, {
+        "item" : "863434",
+        "count" : "1"
+      }, {
+        "item" : "870018",
+        "count" : "1"
+      }, {
+        "item" : "880560",
+        "count" : "1"
+      }, {
+        "item" : "814395",
+        "count" : "1"
+      }, {
+        "item" : "877459",
+        "count" : "1"
+      }, {
+        "item" : "904060",
+        "count" : "1"
+      } ],
+      "smallest" : "172152",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639414,
+    "name" : "TRANSIT_D11",
+    "dataTypeName" : "number",
+    "description" : "Seasonally-Adjusted Public Transit Ridership (Thousands Of Unlinked Trips)",
+    "fieldName" : "transit_d11",
+    "position" : 38,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072797,
+    "width" : 76,
+    "cachedContents" : {
+      "non_null" : "321",
+      "largest" : "906912",
+      "null" : "1",
+      "top" : [ {
+        "item" : "772537",
+        "count" : "2"
+      }, {
+        "item" : "600804",
+        "count" : "1"
+      }, {
+        "item" : "562236",
+        "count" : "1"
+      }, {
+        "item" : "871066",
+        "count" : "1"
+      }, {
+        "item" : "828624",
+        "count" : "1"
+      }, {
+        "item" : "900919",
+        "count" : "1"
+      }, {
+        "item" : "799586",
+        "count" : "1"
+      }, {
+        "item" : "805483",
+        "count" : "1"
+      }, {
+        "item" : "634697",
+        "count" : "1"
+      }, {
+        "item" : "886665",
+        "count" : "1"
+      }, {
+        "item" : "668762",
+        "count" : "1"
+      }, {
+        "item" : "881025",
+        "count" : "1"
+      }, {
+        "item" : "748205",
+        "count" : "1"
+      }, {
+        "item" : "642518",
+        "count" : "1"
+      }, {
+        "item" : "401984",
+        "count" : "1"
+      }, {
+        "item" : "878010",
+        "count" : "1"
+      }, {
+        "item" : "669662",
+        "count" : "1"
+      }, {
+        "item" : "735923",
+        "count" : "1"
+      }, {
+        "item" : "839200",
+        "count" : "1"
+      }, {
+        "item" : "494672",
+        "count" : "1"
+      } ],
+      "smallest" : "147047",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639415,
+    "name" : "PETROLEUM",
+    "dataTypeName" : "number",
+    "description" : "Pipeline Movement (Thousands Of Barrels)",
+    "fieldName" : "petroleum",
+    "position" : 39,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072798,
+    "width" : 76,
+    "cachedContents" : {
+      "non_null" : "321",
+      "largest" : "379220",
+      "null" : "1",
+      "top" : [ {
+        "item" : "270123",
+        "count" : "2"
+      }, {
+        "item" : "201630",
+        "count" : "1"
+      }, {
+        "item" : "209033",
+        "count" : "1"
+      }, {
+        "item" : "220313",
+        "count" : "1"
+      }, {
+        "item" : "331865",
+        "count" : "1"
+      }, {
+        "item" : "216054",
+        "count" : "1"
+      }, {
+        "item" : "199587",
+        "count" : "1"
+      }, {
+        "item" : "257922",
+        "count" : "1"
+      }, {
+        "item" : "222634",
+        "count" : "1"
+      }, {
+        "item" : "209210",
+        "count" : "1"
+      }, {
+        "item" : "188100",
+        "count" : "1"
+      }, {
+        "item" : "341004",
+        "count" : "1"
+      }, {
+        "item" : "251164",
+        "count" : "1"
+      }, {
+        "item" : "220610",
+        "count" : "1"
+      }, {
+        "item" : "296027",
+        "count" : "1"
+      }, {
+        "item" : "214007",
+        "count" : "1"
+      }, {
+        "item" : "224843",
+        "count" : "1"
+      }, {
+        "item" : "231542",
+        "count" : "1"
+      }, {
+        "item" : "256884",
+        "count" : "1"
+      }, {
+        "item" : "284041",
+        "count" : "1"
+      } ],
+      "smallest" : "171319",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639416,
+    "name" : "PETROLEUM_D11",
+    "dataTypeName" : "number",
+    "description" : "Seasonally-Adjusted Pipeline Movement (Thousands Of Barrels)",
+    "fieldName" : "petroleum_d11",
+    "position" : 40,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072799,
+    "width" : 76,
+    "cachedContents" : {
+      "non_null" : "321",
+      "largest" : "377496",
+      "null" : "1",
+      "top" : [ {
+        "item" : "317858",
+        "count" : "1"
+      }, {
+        "item" : "218097",
+        "count" : "1"
+      }, {
+        "item" : "226720",
+        "count" : "1"
+      }, {
+        "item" : "303121",
+        "count" : "1"
+      }, {
+        "item" : "354325",
+        "count" : "1"
+      }, {
+        "item" : "208613",
+        "count" : "1"
+      }, {
+        "item" : "313078",
+        "count" : "1"
+      }, {
+        "item" : "212382",
+        "count" : "1"
+      }, {
+        "item" : "222305",
+        "count" : "1"
+      }, {
+        "item" : "207382",
+        "count" : "1"
+      }, {
+        "item" : "228401",
+        "count" : "1"
+      }, {
+        "item" : "231623",
+        "count" : "1"
+      }, {
+        "item" : "271326",
+        "count" : "1"
+      }, {
+        "item" : "235030",
+        "count" : "1"
+      }, {
+        "item" : "207456",
+        "count" : "1"
+      }, {
+        "item" : "323714",
+        "count" : "1"
+      }, {
+        "item" : "202481",
+        "count" : "1"
+      }, {
+        "item" : "247216",
+        "count" : "1"
+      }, {
+        "item" : "251718",
+        "count" : "1"
+      }, {
+        "item" : "216444",
+        "count" : "1"
+      } ],
+      "smallest" : "172858",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639417,
+    "name" : "NATURAL_GAS",
+    "dataTypeName" : "number",
+    "description" : "Natural Gas Consumption (Billion Cubic Feet)",
+    "fieldName" : "natural_gas",
+    "position" : 41,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072800,
+    "width" : 76,
+    "cachedContents" : {
+      "non_null" : "322",
+      "largest" : "3952.5",
+      "null" : "0",
+      "top" : [ {
+        "item" : "1807.2",
+        "count" : "2"
+      }, {
+        "item" : "1881",
+        "count" : "2"
+      }, {
+        "item" : "2083.8",
+        "count" : "1"
+      }, {
+        "item" : "1513.1",
+        "count" : "1"
+      }, {
+        "item" : "2913.8",
+        "count" : "1"
+      }, {
+        "item" : "1776.2",
+        "count" : "1"
+      }, {
+        "item" : "1658",
+        "count" : "1"
+      }, {
+        "item" : "2818",
+        "count" : "1"
+      }, {
+        "item" : "2672.1",
+        "count" : "1"
+      }, {
+        "item" : "2126.4",
+        "count" : "1"
+      }, {
+        "item" : "1644.2",
+        "count" : "1"
+      }, {
+        "item" : "2969.7",
+        "count" : "1"
+      }, {
+        "item" : "2756.2",
+        "count" : "1"
+      }, {
+        "item" : "2685",
+        "count" : "1"
+      }, {
+        "item" : "1522.6",
+        "count" : "1"
+      }, {
+        "item" : "2652.3",
+        "count" : "1"
+      }, {
+        "item" : "2724.9",
+        "count" : "1"
+      }, {
+        "item" : "1567.8",
+        "count" : "1"
+      }, {
+        "item" : "1708.6",
+        "count" : "1"
+      }, {
+        "item" : "1896.1",
+        "count" : "1"
+      } ],
+      "smallest" : "1368.4",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639418,
+    "name" : "NATURAL_GAS_D11",
+    "dataTypeName" : "number",
+    "description" : "Seasonally-Adjusted Natural Gas Consumption (Billion Cubic Feet)",
+    "fieldName" : "natural_gas_d11",
+    "position" : 42,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072801,
+    "width" : 76,
+    "cachedContents" : {
+      "non_null" : "322",
+      "largest" : "2956.7",
+      "null" : "0",
+      "top" : [ {
+        "item" : "1824",
+        "count" : "2"
+      }, {
+        "item" : "1862.6",
+        "count" : "2"
+      }, {
+        "item" : "1838.2",
+        "count" : "2"
+      }, {
+        "item" : "2008.6",
+        "count" : "2"
+      }, {
+        "item" : "1823.6",
+        "count" : "2"
+      }, {
+        "item" : "2080.5",
+        "count" : "2"
+      }, {
+        "item" : "2012.1",
+        "count" : "2"
+      }, {
+        "item" : "1568.6",
+        "count" : "1"
+      }, {
+        "item" : "2038",
+        "count" : "1"
+      }, {
+        "item" : "1884.2",
+        "count" : "1"
+      }, {
+        "item" : "1934.6",
+        "count" : "1"
+      }, {
+        "item" : "2147.6",
+        "count" : "1"
+      }, {
+        "item" : "2810.8",
+        "count" : "1"
+      }, {
+        "item" : "2775.3",
+        "count" : "1"
+      }, {
+        "item" : "2286",
+        "count" : "1"
+      }, {
+        "item" : "1963.5",
+        "count" : "1"
+      }, {
+        "item" : "1952.6",
+        "count" : "1"
+      }, {
+        "item" : "2578.4",
+        "count" : "1"
+      }, {
+        "item" : "1851.3",
+        "count" : "1"
+      }, {
+        "item" : "2003.5",
+        "count" : "1"
+      } ],
+      "smallest" : "1568.6",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639419,
+    "name" : "WATERBORNE",
+    "dataTypeName" : "number",
+    "description" : "Tonnage for Internal U.S. Waterways (Millions Of Short Tons)",
+    "fieldName" : "waterborne",
+    "position" : 43,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072802,
+    "width" : 76,
+    "cachedContents" : {
+      "non_null" : "322",
+      "largest" : "56.2",
+      "null" : "0",
+      "top" : [ {
+        "item" : "44.9",
+        "count" : "8"
+      }, {
+        "item" : "37.1",
+        "count" : "7"
+      }, {
+        "item" : "47.1",
+        "count" : "7"
+      }, {
+        "item" : "47.9",
+        "count" : "5"
+      }, {
+        "item" : "50.3",
+        "count" : "5"
+      }, {
+        "item" : "46.6",
+        "count" : "5"
+      }, {
+        "item" : "39.8",
+        "count" : "5"
+      }, {
+        "item" : "47.4",
+        "count" : "5"
+      }, {
+        "item" : "51",
+        "count" : "4"
+      }, {
+        "item" : "50.9",
+        "count" : "4"
+      }, {
+        "item" : "49.9",
+        "count" : "4"
+      }, {
+        "item" : "48.4",
+        "count" : "4"
+      }, {
+        "item" : "45.7",
+        "count" : "4"
+      }, {
+        "item" : "42.9",
+        "count" : "4"
+      }, {
+        "item" : "47.5",
+        "count" : "4"
+      }, {
+        "item" : "47.7",
+        "count" : "4"
+      }, {
+        "item" : "43.2",
+        "count" : "3"
+      }, {
+        "item" : "45.9",
+        "count" : "3"
+      }, {
+        "item" : "43.6",
+        "count" : "3"
+      }, {
+        "item" : "39.2",
+        "count" : "3"
+      } ],
+      "smallest" : "31.1",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639420,
+    "name" : "WATERBORNE_D11",
+    "dataTypeName" : "number",
+    "description" : "Seasonally-Adjusted Tonnage for Internal U.S. Waterways (Millions Of Short Tons)",
+    "fieldName" : "waterborne_d11",
+    "position" : 44,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072803,
+    "width" : 223,
+    "cachedContents" : {
+      "non_null" : "322",
+      "largest" : "55.4",
+      "null" : "0",
+      "top" : [ {
+        "item" : "47",
+        "count" : "11"
+      }, {
+        "item" : "46.7",
+        "count" : "8"
+      }, {
+        "item" : "45.2",
+        "count" : "6"
+      }, {
+        "item" : "46",
+        "count" : "6"
+      }, {
+        "item" : "47.2",
+        "count" : "6"
+      }, {
+        "item" : "47.6",
+        "count" : "6"
+      }, {
+        "item" : "40.2",
+        "count" : "5"
+      }, {
+        "item" : "46.8",
+        "count" : "5"
+      }, {
+        "item" : "47.9",
+        "count" : "5"
+      }, {
+        "item" : "49",
+        "count" : "5"
+      }, {
+        "item" : "46.9",
+        "count" : "5"
+      }, {
+        "item" : "47.1",
+        "count" : "5"
+      }, {
+        "item" : "52.5",
+        "count" : "4"
+      }, {
+        "item" : "36.7",
+        "count" : "4"
+      }, {
+        "item" : "38.8",
+        "count" : "4"
+      }, {
+        "item" : "38.6",
+        "count" : "4"
+      }, {
+        "item" : "48.3",
+        "count" : "4"
+      }, {
+        "item" : "47.5",
+        "count" : "4"
+      }, {
+        "item" : "39.2",
+        "count" : "4"
+      }, {
+        "item" : "45",
+        "count" : "4"
+      } ],
+      "smallest" : "32.1",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639421,
+    "name" : "TRUCK_D11",
+    "dataTypeName" : "number",
+    "description" : "Seasonally-Adjusted Truck Tonnage (Truck Tonnage Index)",
+    "fieldName" : "truck_d11",
+    "position" : 45,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072804,
+    "width" : 121,
+    "cachedContents" : {
+      "non_null" : "322",
+      "largest" : "120.4",
+      "null" : "0",
+      "top" : [ {
+        "item" : "114",
+        "count" : "7"
+      }, {
+        "item" : "113.3",
+        "count" : "5"
+      }, {
+        "item" : "113",
+        "count" : "5"
+      }, {
+        "item" : "113.4",
+        "count" : "5"
+      }, {
+        "item" : "85.4",
+        "count" : "5"
+      }, {
+        "item" : "74.6",
+        "count" : "4"
+      }, {
+        "item" : "113.1",
+        "count" : "4"
+      }, {
+        "item" : "78.4",
+        "count" : "3"
+      }, {
+        "item" : "74.8",
+        "count" : "3"
+      }, {
+        "item" : "116.3",
+        "count" : "3"
+      }, {
+        "item" : "86.4",
+        "count" : "3"
+      }, {
+        "item" : "86.6",
+        "count" : "3"
+      }, {
+        "item" : "86.3",
+        "count" : "3"
+      }, {
+        "item" : "84.4",
+        "count" : "3"
+      }, {
+        "item" : "82",
+        "count" : "3"
+      }, {
+        "item" : "115.2",
+        "count" : "3"
+      }, {
+        "item" : "115.6",
+        "count" : "3"
+      }, {
+        "item" : "79.3",
+        "count" : "3"
+      }, {
+        "item" : "88.6",
+        "count" : "3"
+      }, {
+        "item" : "84.9",
+        "count" : "3"
+      } ],
+      "smallest" : "72.5",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639422,
+    "name" : "VMT",
+    "dataTypeName" : "number",
+    "description" : "Vehicle Miles Traveled (VMT)",
+    "fieldName" : "vmt",
+    "position" : 46,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072805,
+    "width" : 76,
+    "cachedContents" : {
+      "non_null" : "321",
+      "largest" : "297689",
+      "null" : "1",
+      "top" : [ {
+        "item" : "241451",
+        "count" : "2"
+      }, {
+        "item" : "245787",
+        "count" : "2"
+      }, {
+        "item" : "223011",
+        "count" : "1"
+      }, {
+        "item" : "263782",
+        "count" : "1"
+      }, {
+        "item" : "222819",
+        "count" : "1"
+      }, {
+        "item" : "265060",
+        "count" : "1"
+      }, {
+        "item" : "249578",
+        "count" : "1"
+      }, {
+        "item" : "282648",
+        "count" : "1"
+      }, {
+        "item" : "267958",
+        "count" : "1"
+      }, {
+        "item" : "261600",
+        "count" : "1"
+      }, {
+        "item" : "261028",
+        "count" : "1"
+      }, {
+        "item" : "280960",
+        "count" : "1"
+      }, {
+        "item" : "258680",
+        "count" : "1"
+      }, {
+        "item" : "284347",
+        "count" : "1"
+      }, {
+        "item" : "273125",
+        "count" : "1"
+      }, {
+        "item" : "282558",
+        "count" : "1"
+      }, {
+        "item" : "268831",
+        "count" : "1"
+      }, {
+        "item" : "275610",
+        "count" : "1"
+      }, {
+        "item" : "261466",
+        "count" : "1"
+      }, {
+        "item" : "220839",
+        "count" : "1"
+      } ],
+      "smallest" : "167617",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639423,
+    "name" : "VMT_D11",
+    "dataTypeName" : "number",
+    "description" : "Seasonally-Adjusted Vehicle Miles Traveled (VMT)",
+    "fieldName" : "vmt_d11",
+    "position" : 47,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072806,
+    "width" : 76,
+    "cachedContents" : {
+      "non_null" : "321",
+      "largest" : "285452",
+      "null" : "1",
+      "top" : [ {
+        "item" : "247614",
+        "count" : "2"
+      }, {
+        "item" : "245957",
+        "count" : "2"
+      }, {
+        "item" : "274417",
+        "count" : "1"
+      }, {
+        "item" : "258686",
+        "count" : "1"
+      }, {
+        "item" : "278063",
+        "count" : "1"
+      }, {
+        "item" : "278717",
+        "count" : "1"
+      }, {
+        "item" : "244074",
+        "count" : "1"
+      }, {
+        "item" : "250380",
+        "count" : "1"
+      }, {
+        "item" : "251531",
+        "count" : "1"
+      }, {
+        "item" : "229068",
+        "count" : "1"
+      }, {
+        "item" : "246986",
+        "count" : "1"
+      }, {
+        "item" : "246159",
+        "count" : "1"
+      }, {
+        "item" : "268528",
+        "count" : "1"
+      }, {
+        "item" : "245974",
+        "count" : "1"
+      }, {
+        "item" : "248685",
+        "count" : "1"
+      }, {
+        "item" : "244641",
+        "count" : "1"
+      }, {
+        "item" : "249024",
+        "count" : "1"
+      }, {
+        "item" : "248689",
+        "count" : "1"
+      }, {
+        "item" : "249737",
+        "count" : "1"
+      }, {
+        "item" : "233413",
+        "count" : "1"
+      } ],
+      "smallest" : "167174",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639424,
+    "name" : "TSI_Freight",
+    "dataTypeName" : "number",
+    "description" : "The Transportation Services Freight Index is a weighted average of monthly data for trucking, freight rail, waterborne, pipeline, and air freight. ",
+    "fieldName" : "tsi_freight",
+    "position" : 48,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072807,
+    "width" : 116,
+    "cachedContents" : {
+      "non_null" : "322",
+      "largest" : "140.7",
+      "null" : "0",
+      "top" : [ {
+        "item" : "135.6",
+        "count" : "5"
+      }, {
+        "item" : "111.8",
+        "count" : "5"
+      }, {
+        "item" : "134.9",
+        "count" : "5"
+      }, {
+        "item" : "134.6",
+        "count" : "5"
+      }, {
+        "item" : "99.7",
+        "count" : "5"
+      }, {
+        "item" : "135",
+        "count" : "5"
+      }, {
+        "item" : "136.2",
+        "count" : "4"
+      }, {
+        "item" : "135.2",
+        "count" : "4"
+      }, {
+        "item" : "111.7",
+        "count" : "4"
+      }, {
+        "item" : "136.1",
+        "count" : "4"
+      }, {
+        "item" : "110.3",
+        "count" : "3"
+      }, {
+        "item" : "110.6",
+        "count" : "3"
+      }, {
+        "item" : "111.5",
+        "count" : "3"
+      }, {
+        "item" : "109.6",
+        "count" : "3"
+      }, {
+        "item" : "111.2",
+        "count" : "3"
+      }, {
+        "item" : "137.2",
+        "count" : "3"
+      }, {
+        "item" : "98.6",
+        "count" : "3"
+      }, {
+        "item" : "135.4",
+        "count" : "3"
+      }, {
+        "item" : "99.2",
+        "count" : "3"
+      }, {
+        "item" : "111.1",
+        "count" : "3"
+      } ],
+      "smallest" : "94.9",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639425,
+    "name" : "TSI_Freight_C",
+    "dataTypeName" : "number",
+    "description" : "The monthly change in value of  the Transportation Services Freight Index. ",
+    "fieldName" : "tsi_freight_c",
+    "position" : 49,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072808,
+    "width" : 148,
+    "cachedContents" : {
+      "non_null" : "321",
+      "largest" : "3.1",
+      "null" : "1",
+      "top" : [ {
+        "item" : "-0.9",
+        "count" : "15"
+      }, {
+        "item" : "0.5",
+        "count" : "15"
+      }, {
+        "item" : "0.8",
+        "count" : "15"
+      }, {
+        "item" : "0.4",
+        "count" : "14"
+      }, {
+        "item" : "-0.1",
+        "count" : "13"
+      }, {
+        "item" : "0.2",
+        "count" : "12"
+      }, {
+        "item" : "0",
+        "count" : "12"
+      }, {
+        "item" : "-0.2",
+        "count" : "12"
+      }, {
+        "item" : "0.1",
+        "count" : "11"
+      }, {
+        "item" : "-0.3",
+        "count" : "11"
+      }, {
+        "item" : "-0.8",
+        "count" : "10"
+      }, {
+        "item" : "0.3",
+        "count" : "9"
+      }, {
+        "item" : "0.7",
+        "count" : "9"
+      }, {
+        "item" : "1.3",
+        "count" : "9"
+      }, {
+        "item" : "-0.7",
+        "count" : "8"
+      }, {
+        "item" : "1.2",
+        "count" : "8"
+      }, {
+        "item" : "-0.6",
+        "count" : "8"
+      }, {
+        "item" : "0.6",
+        "count" : "8"
+      }, {
+        "item" : "-0.4",
+        "count" : "8"
+      }, {
+        "item" : "1.5",
+        "count" : "8"
+      } ],
+      "smallest" : "-7.6",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639426,
+    "name" : "TSI_Passenger",
+    "dataTypeName" : "number",
+    "description" : "The Transportation Services Passenger Index is a weighted average of monthly data for passenger aviation, transit, and passenger rail.",
+    "fieldName" : "tsi_passenger",
+    "position" : 50,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072809,
+    "width" : 143,
+    "cachedContents" : {
+      "non_null" : "322",
+      "largest" : "137",
+      "null" : "0",
+      "top" : [ {
+        "item" : "113.8",
+        "count" : "5"
+      }, {
+        "item" : "127.2",
+        "count" : "4"
+      }, {
+        "item" : "110.3",
+        "count" : "4"
+      }, {
+        "item" : "115.6",
+        "count" : "4"
+      }, {
+        "item" : "126.8",
+        "count" : "4"
+      }, {
+        "item" : "115.4",
+        "count" : "4"
+      }, {
+        "item" : "95.3",
+        "count" : "3"
+      }, {
+        "item" : "110.2",
+        "count" : "3"
+      }, {
+        "item" : "116.4",
+        "count" : "3"
+      }, {
+        "item" : "125.3",
+        "count" : "3"
+      }, {
+        "item" : "126",
+        "count" : "3"
+      }, {
+        "item" : "115.9",
+        "count" : "3"
+      }, {
+        "item" : "124",
+        "count" : "3"
+      }, {
+        "item" : "93.6",
+        "count" : "3"
+      }, {
+        "item" : "115.5",
+        "count" : "3"
+      }, {
+        "item" : "109.8",
+        "count" : "3"
+      }, {
+        "item" : "115.7",
+        "count" : "3"
+      }, {
+        "item" : "109.5",
+        "count" : "3"
+      }, {
+        "item" : "126.9",
+        "count" : "2"
+      }, {
+        "item" : "101.8",
+        "count" : "2"
+      } ],
+      "smallest" : "13",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639427,
+    "name" : "TSI_Passenger_C",
+    "dataTypeName" : "number",
+    "description" : "The monthly change in value of  the Transportation Services Passenger Index.",
+    "fieldName" : "tsi_passenger_c",
+    "position" : 51,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072810,
+    "width" : 158,
+    "cachedContents" : {
+      "non_null" : "321",
+      "largest" : "36.4",
+      "null" : "1",
+      "top" : [ {
+        "item" : "-0.1",
+        "count" : "18"
+      }, {
+        "item" : "0.6",
+        "count" : "16"
+      }, {
+        "item" : "0.4",
+        "count" : "15"
+      }, {
+        "item" : "0.3",
+        "count" : "15"
+      }, {
+        "item" : "0.8",
+        "count" : "13"
+      }, {
+        "item" : "-0.2",
+        "count" : "12"
+      }, {
+        "item" : "-0.5",
+        "count" : "12"
+      }, {
+        "item" : "0.1",
+        "count" : "12"
+      }, {
+        "item" : "0.7",
+        "count" : "12"
+      }, {
+        "item" : "0",
+        "count" : "12"
+      }, {
+        "item" : "0.5",
+        "count" : "11"
+      }, {
+        "item" : "0.9",
+        "count" : "11"
+      }, {
+        "item" : "-0.3",
+        "count" : "10"
+      }, {
+        "item" : "0.2",
+        "count" : "10"
+      }, {
+        "item" : "1.3",
+        "count" : "9"
+      }, {
+        "item" : "-0.7",
+        "count" : "8"
+      }, {
+        "item" : "1.1",
+        "count" : "7"
+      }, {
+        "item" : "-1.6",
+        "count" : "7"
+      }, {
+        "item" : "-0.4",
+        "count" : "7"
+      }, {
+        "item" : "1",
+        "count" : "6"
+      } ],
+      "smallest" : "-81.4",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639428,
+    "name" : "TSI_Total",
+    "dataTypeName" : "number",
+    "description" : "The Transportation Services Combined Index is a weighted average of monthly data for passenger (passenger aviation, transit, and) passenger rail and freight (trucking, freight rail, waterborne, pipeline, and air freight) transportation modes.",
+    "fieldName" : "tsi_total",
+    "position" : 52,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072811,
+    "width" : 106,
+    "cachedContents" : {
+      "non_null" : "322",
+      "largest" : "138.8",
+      "null" : "0",
+      "top" : [ {
+        "item" : "111.5",
+        "count" : "7"
+      }, {
+        "item" : "111.3",
+        "count" : "5"
+      }, {
+        "item" : "129",
+        "count" : "5"
+      }, {
+        "item" : "111.1",
+        "count" : "5"
+      }, {
+        "item" : "99.8",
+        "count" : "4"
+      }, {
+        "item" : "112.5",
+        "count" : "4"
+      }, {
+        "item" : "100",
+        "count" : "3"
+      }, {
+        "item" : "116.5",
+        "count" : "3"
+      }, {
+        "item" : "112.3",
+        "count" : "3"
+      }, {
+        "item" : "112.8",
+        "count" : "3"
+      }, {
+        "item" : "99.5",
+        "count" : "3"
+      }, {
+        "item" : "121.4",
+        "count" : "3"
+      }, {
+        "item" : "101.1",
+        "count" : "3"
+      }, {
+        "item" : "111.2",
+        "count" : "3"
+      }, {
+        "item" : "98.7",
+        "count" : "3"
+      }, {
+        "item" : "100.1",
+        "count" : "3"
+      }, {
+        "item" : "108.8",
+        "count" : "3"
+      }, {
+        "item" : "101.8",
+        "count" : "3"
+      }, {
+        "item" : "111.8",
+        "count" : "3"
+      }, {
+        "item" : "112.7",
+        "count" : "3"
+      } ],
+      "smallest" : "81",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639429,
+    "name" : "TSI_Total_C",
+    "dataTypeName" : "number",
+    "description" : "The monthly change in value of  the Transportation Services Combined Index.",
+    "fieldName" : "tsi_total_c",
+    "position" : 53,
+    "renderTypeName" : "number",
+    "tableColumnId" : 45072812,
+    "width" : 124,
+    "cachedContents" : {
+      "non_null" : "321",
+      "largest" : "5.1",
+      "null" : "1",
+      "top" : [ {
+        "item" : "0",
+        "count" : "17"
+      }, {
+        "item" : "0.3",
+        "count" : "17"
+      }, {
+        "item" : "0.2",
+        "count" : "16"
+      }, {
+        "item" : "0.1",
+        "count" : "14"
+      }, {
+        "item" : "0.4",
+        "count" : "14"
+      }, {
+        "item" : "-0.3",
+        "count" : "13"
+      }, {
+        "item" : "-0.4",
+        "count" : "13"
+      }, {
+        "item" : "-0.2",
+        "count" : "13"
+      }, {
+        "item" : "0.7",
+        "count" : "13"
+      }, {
+        "item" : "-0.7",
+        "count" : "12"
+      }, {
+        "item" : "-0.6",
+        "count" : "12"
+      }, {
+        "item" : "1",
+        "count" : "10"
+      }, {
+        "item" : "-0.1",
+        "count" : "10"
+      }, {
+        "item" : "0.8",
+        "count" : "9"
+      }, {
+        "item" : "-1.1",
+        "count" : "9"
+      }, {
+        "item" : "0.9",
+        "count" : "9"
+      }, {
+        "item" : "1.1",
+        "count" : "9"
+      }, {
+        "item" : "1.5",
+        "count" : "9"
+      }, {
+        "item" : "0.6",
+        "count" : "8"
+      }, {
+        "item" : "0.5",
+        "count" : "8"
+      } ],
+      "smallest" : "-25.8",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "false",
+      "align" : "right"
+    }
+  }, {
+    "id" : 627639430,
+    "name" : "IND_PRO",
+    "dataTypeName" : "number",
+    "description" : "",
+    "fieldName" : "ind_pro",
+    "position" : 54,
+    "renderTypeName" : "number",
+    "tableColumnId" : 91122790,
+    "cachedContents" : {
+      "non_null" : "322",
+      "largest" : "106.8069002501505",
+      "null" : "0",
+      "top" : [ {
+        "item" : "103.969763672318",
+        "count" : "2"
+      }, {
+        "item" : "91.51733896233668",
+        "count" : "1"
+      }, {
+        "item" : "103.3394502478086",
+        "count" : "1"
+      }, {
+        "item" : "94.98997587567696",
+        "count" : "1"
+      }, {
+        "item" : "104.7645021754726",
+        "count" : "1"
+      }, {
+        "item" : "99.220835438744",
+        "count" : "1"
+      }, {
+        "item" : "101.6363798906373",
+        "count" : "1"
+      }, {
+        "item" : "103.3248231587934",
+        "count" : "1"
+      }, {
+        "item" : "104.0338738922566",
+        "count" : "1"
+      }, {
+        "item" : "102.7056097238202",
+        "count" : "1"
+      }, {
+        "item" : "100.8025320785558",
+        "count" : "1"
+      }, {
+        "item" : "102.6525994934179",
+        "count" : "1"
+      }, {
+        "item" : "93.9343357493095",
+        "count" : "1"
+      }, {
+        "item" : "100.8699619215333",
+        "count" : "1"
+      }, {
+        "item" : "104.574661232936",
+        "count" : "1"
+      }, {
+        "item" : "88.19418882396648",
+        "count" : "1"
+      }, {
+        "item" : "102.0721841527118",
+        "count" : "1"
+      }, {
+        "item" : "103.616535033336",
+        "count" : "1"
+      }, {
+        "item" : "102.8416105301948",
+        "count" : "1"
+      }, {
+        "item" : "103.2622690121543",
+        "count" : "1"
+      } ],
+      "smallest" : "86.76436493818399",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : { }
+  }, {
+    "id" : 627639431,
+    "name" : "MANUF",
+    "dataTypeName" : "number",
+    "description" : "",
+    "fieldName" : "manuf",
+    "position" : 55,
+    "renderTypeName" : "number",
+    "tableColumnId" : 91122789,
+    "cachedContents" : {
+      "non_null" : "321",
+      "largest" : "145.8640977593443",
+      "null" : "1",
+      "top" : [ {
+        "item" : "70.18826222385741",
+        "count" : "1"
+      }, {
+        "item" : "104.5927370827479",
+        "count" : "1"
+      }, {
+        "item" : "74.72770820770616",
+        "count" : "1"
+      }, {
+        "item" : "71.96057296177113",
+        "count" : "1"
+      }, {
+        "item" : "71.81851752094599",
+        "count" : "1"
+      }, {
+        "item" : "77.41606923837561",
+        "count" : "1"
+      }, {
+        "item" : "127.7909797395255",
+        "count" : "1"
+      }, {
+        "item" : "100.8899125430214",
+        "count" : "1"
+      }, {
+        "item" : "102.2371480140728",
+        "count" : "1"
+      }, {
+        "item" : "142.6020596873088",
+        "count" : "1"
+      }, {
+        "item" : "73.31217265527492",
+        "count" : "1"
+      }, {
+        "item" : "102.9393514066616",
+        "count" : "1"
+      }, {
+        "item" : "88.81694576186483",
+        "count" : "1"
+      }, {
+        "item" : "107.7026820023178",
+        "count" : "1"
+      }, {
+        "item" : "108.9098259326476",
+        "count" : "1"
+      }, {
+        "item" : "104.1203100022772",
+        "count" : "1"
+      }, {
+        "item" : "145.8640977593443",
+        "count" : "1"
+      }, {
+        "item" : "105.1642320128878",
+        "count" : "1"
+      }, {
+        "item" : "103.7956118518197",
+        "count" : "1"
+      }, {
+        "item" : "114.4825015820986",
+        "count" : "1"
+      } ],
+      "smallest" : "69.83192346062013",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : { }
+  }, {
+    "id" : 627639432,
+    "name" : "INV_TO_SALES",
+    "dataTypeName" : "number",
+    "description" : "",
+    "fieldName" : "inv_to_sales",
+    "position" : 56,
+    "renderTypeName" : "number",
+    "tableColumnId" : 91122791,
+    "cachedContents" : {
+      "non_null" : "321",
+      "largest" : "1.68",
+      "null" : "1",
+      "top" : [ {
+        "item" : "1.49",
+        "count" : "24"
+      }, {
+        "item" : "1.45",
+        "count" : "17"
+      }, {
+        "item" : "1.5",
+        "count" : "17"
+      }, {
+        "item" : "1.39",
+        "count" : "15"
+      }, {
+        "item" : "1.38",
+        "count" : "15"
+      }, {
+        "item" : "1.48",
+        "count" : "15"
+      }, {
+        "item" : "1.4",
+        "count" : "14"
+      }, {
+        "item" : "1.54",
+        "count" : "14"
+      }, {
+        "item" : "1.55",
+        "count" : "11"
+      }, {
+        "item" : "1.44",
+        "count" : "11"
+      }, {
+        "item" : "1.47",
+        "count" : "11"
+      }, {
+        "item" : "1.46",
+        "count" : "10"
+      }, {
+        "item" : "1.58",
+        "count" : "10"
+      }, {
+        "item" : "1.43",
+        "count" : "10"
+      }, {
+        "item" : "1.36",
+        "count" : "9"
+      }, {
+        "item" : "1.41",
+        "count" : "9"
+      }, {
+        "item" : "1.59",
+        "count" : "9"
+      }, {
+        "item" : "1.42",
+        "count" : "7"
+      }, {
+        "item" : "1.37",
+        "count" : "7"
+      }, {
+        "item" : "1.35",
+        "count" : "7"
+      } ],
+      "smallest" : "1.1",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : { }
+  }, {
+    "id" : 627639433,
+    "name" : "IDX_AIR_RPM",
+    "dataTypeName" : "number",
+    "description" : "",
+    "fieldName" : "idx_air_rpm",
+    "position" : 57,
+    "renderTypeName" : "number",
+    "tableColumnId" : 91122792,
+    "cachedContents" : {
+      "non_null" : "321",
+      "largest" : "1.6357",
+      "null" : "1",
+      "top" : [ {
+        "item" : "0.9253",
+        "count" : "2"
+      }, {
+        "item" : "1.1913",
+        "count" : "2"
+      }, {
+        "item" : "1.1409",
+        "count" : "2"
+      }, {
+        "item" : "1.1735",
+        "count" : "2"
+      }, {
+        "item" : "1.1055",
+        "count" : "2"
+      }, {
+        "item" : "1.5768",
+        "count" : "1"
+      }, {
+        "item" : "1.1416",
+        "count" : "1"
+      }, {
+        "item" : "1.3197",
+        "count" : "1"
+      }, {
+        "item" : "1.0062",
+        "count" : "1"
+      }, {
+        "item" : "1.0977",
+        "count" : "1"
+      }, {
+        "item" : "1.0329",
+        "count" : "1"
+      }, {
+        "item" : "1.1137",
+        "count" : "1"
+      }, {
+        "item" : "1.1849",
+        "count" : "1"
+      }, {
+        "item" : "1.457",
+        "count" : "1"
+      }, {
+        "item" : "1.565",
+        "count" : "1"
+      }, {
+        "item" : "0.8161",
+        "count" : "1"
+      }, {
+        "item" : "1.1715",
+        "count" : "1"
+      }, {
+        "item" : "1.1954",
+        "count" : "1"
+      }, {
+        "item" : "1.131",
+        "count" : "1"
+      }, {
+        "item" : "1.3414",
+        "count" : "1"
+      } ],
+      "smallest" : "0.0489",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : { }
+  }, {
+    "id" : 627639434,
+    "name" : "IDX_AIR_RTMFM",
+    "dataTypeName" : "number",
+    "description" : "",
+    "fieldName" : "idx_air_rtmfm",
+    "position" : 58,
+    "renderTypeName" : "number",
+    "tableColumnId" : 91122797,
+    "cachedContents" : {
+      "non_null" : "321",
+      "largest" : "1.8381",
+      "null" : "1",
+      "top" : [ {
+        "item" : "1.1413",
+        "count" : "3"
+      }, {
+        "item" : "1.2042",
+        "count" : "2"
+      }, {
+        "item" : "1.2741",
+        "count" : "2"
+      }, {
+        "item" : "1.293",
+        "count" : "2"
+      }, {
+        "item" : "1.1772",
+        "count" : "2"
+      }, {
+        "item" : "1.3106",
+        "count" : "2"
+      }, {
+        "item" : "1.13",
+        "count" : "2"
+      }, {
+        "item" : "1.2114",
+        "count" : "1"
+      }, {
+        "item" : "0.8994",
+        "count" : "1"
+      }, {
+        "item" : "0.9939",
+        "count" : "1"
+      }, {
+        "item" : "1.1273",
+        "count" : "1"
+      }, {
+        "item" : "1.6274",
+        "count" : "1"
+      }, {
+        "item" : "1.4245",
+        "count" : "1"
+      }, {
+        "item" : "1.6275",
+        "count" : "1"
+      }, {
+        "item" : "1.1382",
+        "count" : "1"
+      }, {
+        "item" : "0.9725",
+        "count" : "1"
+      }, {
+        "item" : "1.2937",
+        "count" : "1"
+      }, {
+        "item" : "1.2587",
+        "count" : "1"
+      }, {
+        "item" : "1.4045",
+        "count" : "1"
+      }, {
+        "item" : "1.243",
+        "count" : "1"
+      } ],
+      "smallest" : "0.7959",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : { }
+  }, {
+    "id" : 627639435,
+    "name" : "IDX_RAIL_FRT_CARLOADS",
+    "dataTypeName" : "number",
+    "description" : "",
+    "fieldName" : "idx_rail_frt_carloads",
+    "position" : 59,
+    "renderTypeName" : "number",
+    "tableColumnId" : 91122801,
+    "cachedContents" : {
+      "non_null" : "322",
+      "largest" : "1.0679",
+      "null" : "0",
+      "top" : [ {
+        "item" : "1.0172",
+        "count" : "3"
+      }, {
+        "item" : "1.0013",
+        "count" : "2"
+      }, {
+        "item" : "0.7964",
+        "count" : "2"
+      }, {
+        "item" : "1.015",
+        "count" : "2"
+      }, {
+        "item" : "0.7133",
+        "count" : "2"
+      }, {
+        "item" : "0.992",
+        "count" : "2"
+      }, {
+        "item" : "1.0041",
+        "count" : "2"
+      }, {
+        "item" : "1.0264",
+        "count" : "2"
+      }, {
+        "item" : "1.0285",
+        "count" : "2"
+      }, {
+        "item" : "1.0004",
+        "count" : "2"
+      }, {
+        "item" : "0.81",
+        "count" : "2"
+      }, {
+        "item" : "0.825",
+        "count" : "2"
+      }, {
+        "item" : "0.7447",
+        "count" : "2"
+      }, {
+        "item" : "0.7068",
+        "count" : "2"
+      }, {
+        "item" : "0.9795",
+        "count" : "2"
+      }, {
+        "item" : "1.0136",
+        "count" : "2"
+      }, {
+        "item" : "0.911",
+        "count" : "2"
+      }, {
+        "item" : "0.8094",
+        "count" : "2"
+      }, {
+        "item" : "1.0043",
+        "count" : "2"
+      }, {
+        "item" : "0.721",
+        "count" : "1"
+      } ],
+      "smallest" : "0.5642",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : { }
+  }, {
+    "id" : 627639436,
+    "name" : "IDX_RAIL_FRT_INTERMODAL",
+    "dataTypeName" : "number",
+    "description" : "",
+    "fieldName" : "idx_rail_frt_intermodal",
+    "position" : 60,
+    "renderTypeName" : "number",
+    "tableColumnId" : 91122800,
+    "cachedContents" : {
+      "non_null" : "322",
+      "largest" : "1.7191",
+      "null" : "0",
+      "top" : [ {
+        "item" : "1.6087",
+        "count" : "2"
+      }, {
+        "item" : "1.3547",
+        "count" : "2"
+      }, {
+        "item" : "1.291",
+        "count" : "2"
+      }, {
+        "item" : "1.5321",
+        "count" : "2"
+      }, {
+        "item" : "1.5684",
+        "count" : "2"
+      }, {
+        "item" : "1.2693",
+        "count" : "2"
+      }, {
+        "item" : "1.0473",
+        "count" : "2"
+      }, {
+        "item" : "1.2662",
+        "count" : "2"
+      }, {
+        "item" : "1.0005",
+        "count" : "2"
+      }, {
+        "item" : "1.3689",
+        "count" : "2"
+      }, {
+        "item" : "1.5393",
+        "count" : "1"
+      }, {
+        "item" : "1.4402",
+        "count" : "1"
+      }, {
+        "item" : "1.4282",
+        "count" : "1"
+      }, {
+        "item" : "1.6294",
+        "count" : "1"
+      }, {
+        "item" : "1.3801",
+        "count" : "1"
+      }, {
+        "item" : "1.1286",
+        "count" : "1"
+      }, {
+        "item" : "1.0881",
+        "count" : "1"
+      }, {
+        "item" : "1.2649",
+        "count" : "1"
+      }, {
+        "item" : "1.0016",
+        "count" : "1"
+      }, {
+        "item" : "1.0792",
+        "count" : "1"
+      } ],
+      "smallest" : "0.9461",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : { }
+  }, {
+    "id" : 627639437,
+    "name" : "IDX_RAIL_PM",
+    "dataTypeName" : "number",
+    "description" : "",
+    "fieldName" : "idx_rail_pm",
+    "position" : 61,
+    "renderTypeName" : "number",
+    "tableColumnId" : 91122796,
+    "cachedContents" : {
+      "non_null" : "321",
+      "largest" : "1.3748",
+      "null" : "1",
+      "top" : [ {
+        "item" : "1.0273",
+        "count" : "2"
+      }, {
+        "item" : "1.1784",
+        "count" : "2"
+      }, {
+        "item" : "1.1946",
+        "count" : "2"
+      }, {
+        "item" : "1.2045",
+        "count" : "2"
+      }, {
+        "item" : "1.1596",
+        "count" : "2"
+      }, {
+        "item" : "1.1679",
+        "count" : "2"
+      }, {
+        "item" : "1.1703",
+        "count" : "2"
+      }, {
+        "item" : "1.0052",
+        "count" : "2"
+      }, {
+        "item" : "1.1693",
+        "count" : "2"
+      }, {
+        "item" : "1.0035",
+        "count" : "2"
+      }, {
+        "item" : "0.9629",
+        "count" : "2"
+      }, {
+        "item" : "0.8004",
+        "count" : "1"
+      }, {
+        "item" : "1.1682",
+        "count" : "1"
+      }, {
+        "item" : "1.1843",
+        "count" : "1"
+      }, {
+        "item" : "1.2255",
+        "count" : "1"
+      }, {
+        "item" : "0.974",
+        "count" : "1"
+      }, {
+        "item" : "1.0108",
+        "count" : "1"
+      }, {
+        "item" : "1.0518",
+        "count" : "1"
+      }, {
+        "item" : "1.1517",
+        "count" : "1"
+      }, {
+        "item" : "1.2291",
+        "count" : "1"
+      } ],
+      "smallest" : "0.0933",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : { }
+  }, {
+    "id" : 627639438,
+    "name" : "IDX_TRANSIT_D11",
+    "dataTypeName" : "number",
+    "description" : "",
+    "fieldName" : "idx_transit_d11",
+    "position" : 62,
+    "renderTypeName" : "number",
+    "tableColumnId" : 91122799,
+    "cachedContents" : {
+      "non_null" : "321",
+      "largest" : "1.1518",
+      "null" : "1",
+      "top" : [ {
+        "item" : "1.1111",
+        "count" : "3"
+      }, {
+        "item" : "1.0527",
+        "count" : "3"
+      }, {
+        "item" : "1.0983",
+        "count" : "3"
+      }, {
+        "item" : "1.0694",
+        "count" : "2"
+      }, {
+        "item" : "1.0414",
+        "count" : "2"
+      }, {
+        "item" : "1.1112",
+        "count" : "2"
+      }, {
+        "item" : "1.0661",
+        "count" : "2"
+      }, {
+        "item" : "0.8491",
+        "count" : "2"
+      }, {
+        "item" : "0.9869",
+        "count" : "2"
+      }, {
+        "item" : "0.9811",
+        "count" : "2"
+      }, {
+        "item" : "1.1189",
+        "count" : "2"
+      }, {
+        "item" : "0.8386",
+        "count" : "2"
+      }, {
+        "item" : "1.1312",
+        "count" : "2"
+      }, {
+        "item" : "1.1262",
+        "count" : "2"
+      }, {
+        "item" : "1.1171",
+        "count" : "2"
+      }, {
+        "item" : "1.0691",
+        "count" : "2"
+      }, {
+        "item" : "1.0526",
+        "count" : "2"
+      }, {
+        "item" : "1.0677",
+        "count" : "2"
+      }, {
+        "item" : "1.0793",
+        "count" : "2"
+      }, {
+        "item" : "0.8473",
+        "count" : "2"
+      } ],
+      "smallest" : "0.1868",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : { }
+  }, {
+    "id" : 627639439,
+    "name" : "IDX_PETROLEUM_D11",
+    "dataTypeName" : "number",
+    "description" : "",
+    "fieldName" : "idx_petroleum_d11",
+    "position" : 63,
+    "renderTypeName" : "number",
+    "tableColumnId" : 91122793,
+    "cachedContents" : {
+      "non_null" : "321",
+      "largest" : "1.6871",
+      "null" : "1",
+      "top" : [ {
+        "item" : "1.0077",
+        "count" : "3"
+      }, {
+        "item" : "0.9935",
+        "count" : "2"
+      }, {
+        "item" : "0.9306",
+        "count" : "2"
+      }, {
+        "item" : "0.9179",
+        "count" : "2"
+      }, {
+        "item" : "0.9148",
+        "count" : "2"
+      }, {
+        "item" : "1.3992",
+        "count" : "2"
+      }, {
+        "item" : "0.9717",
+        "count" : "2"
+      }, {
+        "item" : "1.0137",
+        "count" : "2"
+      }, {
+        "item" : "0.9359",
+        "count" : "2"
+      }, {
+        "item" : "1.3933",
+        "count" : "2"
+      }, {
+        "item" : "0.9568",
+        "count" : "2"
+      }, {
+        "item" : "0.9262",
+        "count" : "1"
+      }, {
+        "item" : "0.9866",
+        "count" : "1"
+      }, {
+        "item" : "0.9919",
+        "count" : "1"
+      }, {
+        "item" : "1.2338",
+        "count" : "1"
+      }, {
+        "item" : "0.9249",
+        "count" : "1"
+      }, {
+        "item" : "0.9673",
+        "count" : "1"
+      }, {
+        "item" : "1.2902",
+        "count" : "1"
+      }, {
+        "item" : "0.9784",
+        "count" : "1"
+      }, {
+        "item" : "1.1258",
+        "count" : "1"
+      } ],
+      "smallest" : "0.7725",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : { }
+  }, {
+    "id" : 627639440,
+    "name" : "IDX_NATURAL_GAS_D11",
+    "dataTypeName" : "number",
+    "description" : "",
+    "fieldName" : "idx_natural_gas_d11",
+    "position" : 64,
+    "renderTypeName" : "number",
+    "tableColumnId" : 91122798,
+    "cachedContents" : {
+      "non_null" : "322",
+      "largest" : "1.5767",
+      "null" : "0",
+      "top" : [ {
+        "item" : "0.9725",
+        "count" : "2"
+      }, {
+        "item" : "1.1095",
+        "count" : "2"
+      }, {
+        "item" : "0.9933",
+        "count" : "2"
+      }, {
+        "item" : "1.073",
+        "count" : "2"
+      }, {
+        "item" : "0.9727",
+        "count" : "2"
+      }, {
+        "item" : "0.9802",
+        "count" : "2"
+      }, {
+        "item" : "1.4867",
+        "count" : "2"
+      }, {
+        "item" : "1.0124",
+        "count" : "1"
+      }, {
+        "item" : "1.207",
+        "count" : "1"
+      }, {
+        "item" : "1.0861",
+        "count" : "1"
+      }, {
+        "item" : "1.3925",
+        "count" : "1"
+      }, {
+        "item" : "1.3507",
+        "count" : "1"
+      }, {
+        "item" : "1.5144",
+        "count" : "1"
+      }, {
+        "item" : "1.2732",
+        "count" : "1"
+      }, {
+        "item" : "1.2142",
+        "count" : "1"
+      }, {
+        "item" : "1.1387",
+        "count" : "1"
+      }, {
+        "item" : "1.5089",
+        "count" : "1"
+      }, {
+        "item" : "1.2437",
+        "count" : "1"
+      }, {
+        "item" : "1.1353",
+        "count" : "1"
+      }, {
+        "item" : "1.3812",
+        "count" : "1"
+      } ],
+      "smallest" : "0.8365",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : { }
+  }, {
+    "id" : 627639441,
+    "name" : "IDX_WATERBORNE_D11",
+    "dataTypeName" : "number",
+    "description" : "",
+    "fieldName" : "idx_waterborne_d11",
+    "position" : 65,
+    "renderTypeName" : "number",
+    "tableColumnId" : 91122795,
+    "cachedContents" : {
+      "non_null" : "322",
+      "largest" : "1.1204",
+      "null" : "0",
+      "top" : [ {
+        "item" : "0.9115",
+        "count" : "3"
+      }, {
+        "item" : "0.9142",
+        "count" : "3"
+      }, {
+        "item" : "0.8791",
+        "count" : "3"
+      }, {
+        "item" : "0.9518",
+        "count" : "3"
+      }, {
+        "item" : "0.9516",
+        "count" : "2"
+      }, {
+        "item" : "0.9449",
+        "count" : "2"
+      }, {
+        "item" : "0.9095",
+        "count" : "2"
+      }, {
+        "item" : "0.7512",
+        "count" : "2"
+      }, {
+        "item" : "0.7202",
+        "count" : "2"
+      }, {
+        "item" : "0.9073",
+        "count" : "2"
+      }, {
+        "item" : "0.8623",
+        "count" : "2"
+      }, {
+        "item" : "1.0318",
+        "count" : "2"
+      }, {
+        "item" : "0.947",
+        "count" : "2"
+      }, {
+        "item" : "0.7943",
+        "count" : "2"
+      }, {
+        "item" : "0.951",
+        "count" : "2"
+      }, {
+        "item" : "0.9838",
+        "count" : "2"
+      }, {
+        "item" : "0.9447",
+        "count" : "2"
+      }, {
+        "item" : "0.95",
+        "count" : "2"
+      }, {
+        "item" : "0.7816",
+        "count" : "2"
+      }, {
+        "item" : "0.7435",
+        "count" : "2"
+      } ],
+      "smallest" : "0.6502",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : { }
+  }, {
+    "id" : 627639442,
+    "name" : "IDX_TRUCK_D11",
+    "dataTypeName" : "number",
+    "description" : "",
+    "fieldName" : "idx_truck_d11",
+    "position" : 66,
+    "renderTypeName" : "number",
+    "tableColumnId" : 91122794,
+    "cachedContents" : {
+      "non_null" : "322",
+      "largest" : "1.6076",
+      "null" : "0",
+      "top" : [ {
+        "item" : "1.0586",
+        "count" : "3"
+      }, {
+        "item" : "1.5147",
+        "count" : "2"
+      }, {
+        "item" : "1.5127",
+        "count" : "2"
+      }, {
+        "item" : "1.5272",
+        "count" : "2"
+      }, {
+        "item" : "1.553",
+        "count" : "2"
+      }, {
+        "item" : "0.9964",
+        "count" : "2"
+      }, {
+        "item" : "1.5222",
+        "count" : "2"
+      }, {
+        "item" : "1.5093",
+        "count" : "2"
+      }, {
+        "item" : "1.1825",
+        "count" : "2"
+      }, {
+        "item" : "1.3471",
+        "count" : "2"
+      }, {
+        "item" : "1.1272",
+        "count" : "2"
+      }, {
+        "item" : "1.1401",
+        "count" : "2"
+      }, {
+        "item" : "1.1423",
+        "count" : "2"
+      }, {
+        "item" : "0.9957",
+        "count" : "2"
+      }, {
+        "item" : "1.1449",
+        "count" : "2"
+      }, {
+        "item" : "1.5198",
+        "count" : "2"
+      }, {
+        "item" : "1.5097",
+        "count" : "1"
+      }, {
+        "item" : "1.2645",
+        "count" : "1"
+      }, {
+        "item" : "1.523",
+        "count" : "1"
+      }, {
+        "item" : "1.3581",
+        "count" : "1"
+      } ],
+      "smallest" : "0.9681",
+      "count" : "322",
+      "cardinality" : "322"
+    },
+    "format" : { }
+  } ],
+  "grants" : [ {
+    "inherited" : false,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "license" : {
+    "name" : "Public Domain U.S. Government",
+    "termsLink" : "https://www.usa.gov/government-works"
+  },
+  "metadata" : {
+    "attachments" : [ {
+      "filename" : "MetaData_All_forSeasonallyAdjusted.xlsx",
+      "assetId" : "3ec9f0e2-3e6e-40b4-9a7f-4c8c28d4de67",
+      "name" : "MetaData_All_forSeasonallyAdjusted.xlsx"
+    }, {
+      "filename" : "SeasonalAdjustmentModels_Documentation.xls",
+      "assetId" : "5f0a53b2-e674-4db1-8206-283ba6a195d6",
+      "name" : "SeasonalAdjustmentModels_Documentation.xls"
+    } ],
+    "custom_fields" : {
+      "Common Core 3" : {
+        "Contact Email" : "bts@dot.gov",
+        "Language" : "en-US",
+        "Contact Name" : "Bureau of Transportation Statistics",
+        "Program Code" : "021:053",
+        "Publisher" : "Bureau of Transportation Statistics",
+        "Bureau Code" : "021:00",
+        "Public Access Level" : "public"
+      }
+    },
+    "rowIdentifier" : 627639377,
+    "availableDisplayTypes" : [ "table", "fatrow", "page" ]
+  },
+  "owner" : {
+    "id" : "q67k-mq78",
+    "displayName" : "BTS Transportation Services Index Program",
+    "screenName" : "BTS Transportation Services Index Program",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula", "mayBeStoriesCoOwner" ]
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "q67k-mq78",
+    "displayName" : "BTS Transportation Services Index Program",
+    "screenName" : "BTS Transportation Services Index Program",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula", "mayBeStoriesCoOwner" ]
+  },
+  "tags" : [ "seasonal", "data", "seasonally-adjusted", "transportation", "highway", "vehicle miles", "seat miles", "enplanements", "passenger miles", "ton miles", "truck tonnage", "rail freight carloads", "rail freight intermodal", "transit ridership", "pipeline petroleum", "natural gas pipeline", "pipeline", "waterways tonnage", "tonnage", "transportation services index", "freight", "passenger", "index", "freight transportation services index", "passenger transportation services index", "tsi" ],
+  "flags" : [ "default", "ownerMayBeContacted", "restorable", "restorePossibleForType" ]
+}

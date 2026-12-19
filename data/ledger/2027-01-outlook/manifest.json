@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "dataset_id": "bw6n-ddqk",
+  "field": "tsi_freight",
+  "units": "index_points_2000_average_100",
+  "seasonally_adjusted": true,
+  "vintage_kind": "latest_vintage_snapshot",
+  "source_url": "https://data.transportation.gov/resource/bw6n-ddqk.csv?$select=obs_date,tsi_freight&$order=obs_date&$limit=50000",
+  "retrieved_utc": "2026-12-16T07:10:10.850517+00:00",
+  "sha256": "5a308d604c660d211f8659801cb7b18be52d6f6d9d157b2cdefdffef87244545",
+  "rows": 322,
+  "first_month": "2000-01",
+  "last_month": "2026-10",
+  "view_metadata_sha256": "86c38e970d22676756d1c2fa3870c0252e3dbabf5339b59f276c6b5253fb2c72"
+}

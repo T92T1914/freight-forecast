@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "kind": "available_by_capture",
+  "source_url": "https://data.transportation.gov/resource/bw6n-ddqk.csv?$select=obs_date,tsi_freight&$order=obs_date&$limit=50000",
+  "resolved_source_url": "https://data.bts.gov/api/id/bw6n-ddqk.csv?$select=obs_date,tsi_freight&$order=obs_date&$limit=50000",
+  "retrieved_at": "2026-12-16T07:10:10.850517+00:00",
+  "available_by": "2026-12-16T07:10:10.850517+00:00",
+  "sha256": "5a308d604c660d211f8659801cb7b18be52d6f6d9d157b2cdefdffef87244545",
+  "history_id": "837aab83d29d0801e69c8d482e403984c1cac98c3a95d185b03f0759fd0d9c2b",
+  "dataset_id": "bw6n-ddqk",
+  "field": "tsi_freight",
+  "last_month": "2026-10",
+  "http_status": 200
+}
