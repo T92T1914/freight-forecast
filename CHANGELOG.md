@@ -26,6 +26,7 @@ first `v*` tag is what publishes the image (`.github/workflows/release.yml`).
   same result. Both still say that the ledger records and the service carry no
   range. Every figure is quoted from `docs/horizon-evaluation.md`. No code, forecast,
   record or API response changes.
+
 ### 2026-12-16, the second monthly ledger record
 
 * `data/ledger/2027-01-outlook/` holds the second real issuance under the
