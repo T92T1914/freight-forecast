@@ -11,8 +11,10 @@ and its release run stopped at the consumer check. The entry of December 19 has 
 
 * `docs/container-origin.md` and the README no longer say the publication and
   attestation path has never run. They say that v0.1.0 pushed its image and signed
-  both attestations, stopped at the consumer check, and that the next version tag
-  is the first run of the whole path. No code or release changes.
+  both attestations and stopped at the consumer check, and that v0.1.1 was the
+  first run of the whole path, which passed. No code or release changes.
+
+## [0.1.1] - 2026-12-19
 
 ### 2026-12-19, the release check passes against the published image
 
@@ -89,6 +91,8 @@ and its release run stopped at the consumer check. The entry of December 19 has 
   only once its target's first release was published, both outcomes, the
   metrics and the tests. No three step number or range on first releases has
   been computed. No forecast, model, record or published error changes.
+
+## [0.1.0] - 2026-11-28
 
 ### 2026-11-27, the API tests move to HTTPX2
 

@@ -377,7 +377,7 @@ attestations to the published manifest digest. The release workflow then pulls
 that exact image and verifies its repository, workflow, tag, source commit and
 inventory before recording success. The first tag, v0.1.0, published its image
 and both attestations and then stopped at that check because of two wrong
-arguments, which are fixed. These attestations describe origin and
+arguments, which are fixed. Version 0.1.1 ran the whole path and passed. These attestations describe origin and
 contents. They do not establish security or forecasting accuracy. See
 [container origin](docs/container-origin.md) for consumer commands and the
 separate verification gate for the first release.

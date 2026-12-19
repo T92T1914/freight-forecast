@@ -120,8 +120,8 @@ predicate type `https://spdx.dev/Document`, while the signed inventory carries
 `https://spdx.dev/Document/v2.3`. Both are fixed, and a test fails if the first
 returns. On December 19, 2026 the fixed command verified both attestations of the
 v0.1.0 image by hand against the registry. That is a manual check and not a
-consumer receipt from the workflow. The release is not republished, and the next
-version tag is the first run of the whole path.
+consumer receipt from the workflow. The release is not republished. The tag v0.1.1 was the first run of the whole
+path, and its release run 50472007237 passed, consumer check included.
 
 A valid attestation establishes that the identified workflow made the signed
 claim about that digest. It does not establish that the workflow was free of
