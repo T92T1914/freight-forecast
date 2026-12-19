@@ -244,16 +244,16 @@
   "inputs_sha256_lf": {
     "docs/visual-example-data.json": "82dee977592e8614b2f7be8fb69a8bddcbe41db84af8ebd49dbef9305d055a8d",
     "presentation/tokens.json": "0990b3a128dbf2c038f140aef7329c3517a20772a3830a768819cc6170eba592",
-    "tools/render_synthetic_figure.py": "552566a14407802645ba9cf243ae8d386836da0f23dc1b4662d4c6ff93673e03"
+    "tools/render_synthetic_figure.py": "d4a024e2f4d299227f93bccf04f7846e1d5152f440631fc1752ade79eb4fdc28"
   },
   "outputs_sha256": {
-    "docs/freight-forecast-clair-wide.png": "ec6d9f6e77ef761fe341cddf378203bc5f18f14355cd375a9c31e42c8430903b",
-    "docs/freight-forecast-clair-wide.svg": "67c5210fed8210ebf9d9b41f03d8d7afd546fe7770c8e1d642b0d2ff8a18457f",
-    "docs/freight-forecast-clair.png": "73c9abd502ed8139d03da755efe379c35816cd20a02fde3acfd07ffb318ee277",
-    "docs/freight-forecast-clair.svg": "7257baea3a666f74a5dfbefa00cddf66e5caa870b5ccfdda2653f5c62b9cd7da",
-    "docs/freight-forecast-obscur-wide.png": "9bb19c8ac5b3517dc7bb7d48ebc6959482d057bb6ccec2a5d0d8e43c473238be",
-    "docs/freight-forecast-obscur-wide.svg": "fcbfb285d54e452e7d41b8d4c10a39374dd97f9f9f1071fe8bf0a1af83f4c4f5",
-    "docs/freight-forecast-obscur.png": "549814372e328363ab6e539cb2972e266d1aea75a35f9e41482f9c7d91489a27",
-    "docs/freight-forecast-obscur.svg": "c9dffaa95a84e3b1acfec1ef078bd3217e0b41fe06f8b3acff525e35981b07f3"
+    "docs/freight-forecast-clair-wide.png": "e5e74c1bcc6e681f792dd79955b4704664178e8af37f6032a7bc2b3d761b5f54",
+    "docs/freight-forecast-clair-wide.svg": "ae3b1b04e2481644db6f880cc007e3465bcd66da2b808c037ac67cbc019b75f0",
+    "docs/freight-forecast-clair.png": "544e88394c53ad52824dd9cccbb55d1dd504faf58ff0b5dbc32c84da458fab10",
+    "docs/freight-forecast-clair.svg": "e779c94e1155ef9ba70db4a2a84d3a4ed24ead2f710c48ae492a68639965b6ba",
+    "docs/freight-forecast-obscur-wide.png": "ba9d574dda4a96acf9ac93f86ee9561f4f2347d441f36c5678f48a781be33f38",
+    "docs/freight-forecast-obscur-wide.svg": "8b5c38c6a7c78549600d545c8e029b54a5ffbd7cbe28578da25dca71edb1ed6c",
+    "docs/freight-forecast-obscur.png": "f03c7497592e2af61888070acd4dc63edee7bd6d240a447581d457645efa5759",
+    "docs/freight-forecast-obscur.svg": "d365a9409ce2de9cf3c21b9eb12154745d748e05dbb8cf6bf9fdbdeed371bccd"
   }
 }

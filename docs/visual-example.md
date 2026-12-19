@@ -3,7 +3,7 @@
 <a href="visual-example-data.json">
   <picture>
     <source media="(min-width: 768px)" srcset="freight-forecast-obscur-wide.png">
-    <img src="freight-forecast-obscur.png" alt="Recorded synthetic shipments over 24 test months. Model mean absolute error is 226 moves per month versus 327 for the seasonal baseline. Each prediction uses prior observations." width="900">
+    <img src="freight-forecast-obscur.png" alt="Recorded synthetic shipments over 24 test months. Model mean absolute error is 226 moves per month versus 327 for the same month last year. Each prediction uses prior observations." width="900">
   </picture>
 </a>
 
