@@ -6,6 +6,12 @@ first `v*` tag is what publishes the image (`.github/workflows/release.yml`).
 
 ## [Unreleased]
 
+### 2026-12-19, the README links the three step report
+
+* The README describes `docs/horizon-evaluation.md` in one paragraph, with the three
+  step miss of 2.282 index points against 1.551 at one step and the 62, 65 and 66
+  months of 72 in which the ranges held on first releases. Every figure is quoted
+  from that report. No code, forecast, record or API response changes.
 
 ### 2026-12-17, the project site opens on its summary
 
