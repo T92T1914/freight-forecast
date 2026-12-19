@@ -161,12 +161,14 @@ the service returns and how far to trust it, for a freight planner, with a first
 page for a reader who is not an engineer.
 
 The [three step report](docs/horizon-evaluation.md) tests the outlook the ledger
-publishes each month, which looks three steps ahead, on first releases. Its protocol
-was merged before any number was computed. Last observation misses by 2.282 index
-points at three steps, against 1.551 at one step. On first releases the three range
-methods held in 62, 65 and 66 of 72 months, and the Kupiec test rejected none of them. It
-covers 24 origins that do not overlap, so it shows little about how the ranges
-behave in a bad stretch. The ledger records and the service still carry no range.
+publishes each month, which looks three steps ahead, on first releases. Its
+protocol was merged before any three step number or any range on first releases
+was computed. Last observation misses by 2.282 index points at three steps,
+against 1.551 at one step. On first releases the three range methods held in 62,
+65 and 66 of 72 months, and the Kupiec test rejected none of them. The 72 months
+depend on each other and each non overlapping offset holds only 24 origins, so
+the report shows little about how the ranges behave in a bad stretch. The ledger
+records and the service still carry no range.
 
 Using the same month last year gives this synthetic experiment a simple baseline.
 The comparison asks whether the learned model adds value on the declared series.
