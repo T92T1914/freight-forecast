@@ -44,7 +44,9 @@ UTC and issued five seconds later, and predicts 136.4 index points under the
 three step policy, which is the October 2026 value, the last observed. The same
 month last year was 135.6.
 That capture also shows September 2026 revised from the 135.8 held in the first
-record to 138.1. The first record keeps its own bytes and is not rewritten. The
+record to 138.1. The first record keeps its own bytes and is not rewritten. I committed
+and pushed this record on December 19, 2026, three days after the capture, so
+the commit date is later than the issue time it states. The
 receipt shows availability by capture, not first publication, and the outcome is
 due with the March 2027 release.
 
