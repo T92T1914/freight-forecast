@@ -372,10 +372,12 @@ if it no longer beats the naive. Pushing a `v*` tag runs the checks again and
 publishes the image to GitHub Container Registry as
 `ghcr.io/t92t1914/freight-forecast:<tag>`.
 
-The next release from a version tag will attach signed build origin and SPDX inventory
+A release from a version tag attaches signed build origin and SPDX inventory
 attestations to the published manifest digest. The release workflow then pulls
 that exact image and verifies its repository, workflow, tag, source commit and
-inventory before recording success. These attestations describe origin and
+inventory before recording success. The first tag, v0.1.0, published its image
+and both attestations and then stopped at that check because of two wrong
+arguments, which are fixed. Version 0.1.1 ran the whole path and passed. These attestations describe origin and
 contents. They do not establish security or forecasting accuracy. See
 [container origin](docs/container-origin.md) for consumer commands and the
 separate verification gate for the first release.
