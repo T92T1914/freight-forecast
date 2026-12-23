@@ -18,6 +18,13 @@ and its release run stopped at the consumer check. The entry of December 19 has 
   unchanged. The image descriptions in the README, the visual example page and
   the site use the same name.
 
+### 2026-12-19, the documents say what the first release did
+
+* `docs/container-origin.md` and the README no longer say the publication and
+  attestation path has never run. They say that v0.1.0 pushed its image and signed
+  both attestations and stopped at the consumer check, and that v0.1.1 was the
+  first run of the whole path, which passed. No code or release changes.
+
 ## [0.1.1] - 2026-12-19
 
 ### 2026-12-19, the release check passes against the published image
