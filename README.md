@@ -4,11 +4,11 @@
 ![Python 3.11 | 3.12 | 3.13](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
-My time in Air Force logistics is why I chose this problem. Seasonal demand
-affects storage, staffing and carrier capacity, so I wanted to see whether a
-model could improve on using the same month last year. Then I built the API,
-container setup and monitoring around it so the whole process could be run
-and inspected. The dataset is synthetic; it does not contain service records.
+Seasonal demand affects storage, staffing and carrier capacity. This project
+tests whether a model can improve on using the same month last year. An API,
+container setup and monitoring surround the model so the whole process can be
+run and inspected. The dataset is synthetic and does not
+contain service records.
 
 Monthly shipment volume forecasting on a seeded synthetic dataset, served
 as a containerized API: scikit-learn, FastAPI, Docker, Kubernetes, Prometheus
@@ -116,7 +116,7 @@ Code tour: [features and leakage guards](src/features.py) →
 The model averages 226 moves of error per month, compared with 327 for the seasonal baseline. This is a chronological test on synthetic data, with prior observations available for each prediction.
 [Reproduce and inspect the values](docs/visual-example.md).
 
-I also tested a different operating policy: refit the model each month as new
+A second operating policy refits the model each month as new
 observations arrive. That [monthly backtest](docs/backtesting.md) averages
 245 vs 327 MAE over the same 24 target months. It beats the baseline overall
 but loses in 2023, and it does worse overall than the original fixed model.
@@ -155,7 +155,7 @@ estimator did not change and nothing was tuned.
 
 The [comparison tests](docs/forecast-comparison.md) ask which gaps in those two
 replays can be told apart from noise. Their protocol was declared before any
-test statistic was computed, after I knew the average errors. Many gaps cannot be
+test statistic was computed, after the average errors were known. Many gaps cannot be
 told apart. The [planner walkthrough](docs/planner-walkthrough.md) explains what
 the service returns and how far to trust it, for a freight planner, with a first
 page for a reader who is not an engineer.
@@ -384,7 +384,7 @@ separate verification gate for the first release.
 
 ## What this does not do
 
-These are the limits I would address before using this with operational data.
+These limits would need to be addressed before use with operational data.
 
 * The 226 MAE is a point estimate on 24 observations. It is lower than
   the baseline on this test set. Repeating the same seeded experiment checks
@@ -441,7 +441,7 @@ With August observations available during October, its target is November.
 The original one step policy still classifies a September estimate as a nowcast.
 Neither path supplies prospective accuracy before qualified outcomes arrive.
 
-I now issue one real record each month and commit it before its target month
+One real record is now issued each month and committed before its target month
 begins. The [first one](docs/prospective-ledger.md#issued-records) targets
 December 2026 and was issued on November 16, 2026. It sits in
 `data/ledger/2026-12-outlook/` and is not shown in the public reading view.
@@ -455,11 +455,11 @@ release.
 
 ## Questions and contributions
 
-Found a problem or have a useful comparison? [Open an issue](https://github.com/T92T1914/freight-forecast/issues) with a small example I can run. The [contribution guide](CONTRIBUTING.md) covers setup, checks and the evidence to include with a change.
+To report a problem or a useful comparison, [open an issue](https://github.com/T92T1914/freight-forecast/issues) with a small runnable example. The [contribution guide](CONTRIBUTING.md) covers setup, checks and the evidence to include with a change.
 
 ## Engineering skills in this project
 
-I use this project to connect the operational questions I knew from logistics with the work of building and checking software. The forecast is one part. Keeping its data boundary, failure cases and serving behavior visible is the rest.
+This project connects operational questions from logistics with the work of building and checking software. The forecast is one part. The rest is keeping its data boundary, failure cases and serving behavior visible.
 
 - Model evaluation. Compare the forecast with a seasonal baseline on the same chronological test months. [Inspect the work](docs/backtesting.md).
 - API design. Inspect the forecast window, input validation and monitoring in the serving layer. [Inspect the work](src/serve.py).

@@ -7,6 +7,12 @@ and its release run stopped at the consumer check. The entry of December 19 has 
 
 ## [Unreleased]
 
+### 2026-12-23, the README reads in third person
+
+* The README lead and the other first person lines are now neutral third person,
+  with the same facts, numbers and links. The sentence about the synthetic
+  dataset lost its semicolon. No code, data or result changes.
+
 ### 2026-12-19, the explainer figure states the result in its headline
 
 * The headline of the explainer figure is now "226 against 327 moves a month" and
