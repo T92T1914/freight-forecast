@@ -7,6 +7,17 @@ and its release run stopped at the consumer check. The entry of December 19 has 
 
 ## [Unreleased]
 
+### 2026-12-19, the explainer figure states the result in its headline
+
+* The headline of the explainer figure is now "226 against 327 moves a month" and
+  the subtitle carries the 24 test months. The baseline has one name, same month
+  last year, in the legend and in the error panel, where the panel said seasonal
+  baseline. All four editions, each as PNG and SVG, were rendered again from the saved values with the
+  same Inter files, `render_synthetic_figure.py --check` passes, and the sharing
+  receipt moved with the renderer hash. The data, the model and every number are
+  unchanged. The image descriptions in the README, the visual example page and
+  the site use the same name.
+
 ### 2026-12-19, the documents say what the first release did
 
 * `docs/container-origin.md` and the README no longer say the publication and

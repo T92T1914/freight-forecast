@@ -33,7 +33,7 @@ over the fitted model. Both comparisons are retained with their data and limits.
 <a href="docs/visual-example.md">
   <picture>
     <source media="(min-width: 1024px)" srcset="docs/freight-forecast-obscur-wide.png">
-    <img src="docs/freight-forecast-obscur.png" alt="Recorded synthetic shipments over 24 test months. Model mean absolute error is 226 moves per month versus 327 for the seasonal baseline. Each prediction uses prior observations." width="900">
+    <img src="docs/freight-forecast-obscur.png" alt="Recorded synthetic shipments over 24 test months. Model mean absolute error is 226 moves per month versus 327 for the same month last year. Each prediction uses prior observations." width="900">
   </picture>
 </a>
 
