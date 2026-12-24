@@ -63,6 +63,11 @@ Freight TSI news release for that month. The value is read from a retained
 capture of that release. A later release, or the dataset after a later release,
 holds a revision and cannot stand in for it.
 
+The existing observation checks also require a reviewed declaration that
+names the publication, the original unrevised release and the units, each with
+retained proof bytes. A person writes that declaration. The observation itself
+is produced from the retained bytes.
+
 A capture counts as the first release when all three of these hold.
 
 1. It was retrieved on or after the date the release shows and before the date
@@ -76,9 +81,15 @@ A capture counts as the first release when all three of these hold.
 as read on December 23, 2026, puts the December 2026 data on February 10, 2027
 and the January 2027 data on March 10, 2027. The December record can therefore
 be scored from a capture retrieved from February 10 through March 9. The close
-of the January window is the April release date on the schedule in force at
-scoring. If BTS moves a release, the date the release itself shows opens the
-window and the moved date of the next one closes it.
+of the January window is the April release date. The closing date of a window
+comes from a copy of the BTS schedule retained with its hash at scoring. If BTS
+moves a release, the date the release itself shows opens the window and the
+moved date of the next one closes it. If the next release has already appeared,
+the window is closed whatever the schedule says.
+
+The earliest successful capture in the window is final. A later capture with a
+different value never replaces it. A release page that shows it was corrected
+is refused.
 
 ### Publication time
 
@@ -87,7 +98,10 @@ retained BTS source states the time of the release, that instant is recorded.
 When the sources show only a date, the record takes 00:00 US Eastern on that
 date and its publication basis says that this is a lower bound and not the
 release time. A lower bound later than the issue time still establishes the
-order. It never admits an outcome that the true instant would refuse.
+order. It never admits an outcome that the true instant would refuse. This is a
+declared exception to the `review-observation` help text, which keeps date only
+evidence outside the ledger. In such a record `publication_verified` covers the
+date and not the time. The help text changes with the scoring command.
 
 ### Refusals
 
@@ -104,12 +118,14 @@ Scoring is refused, with the rule named, in each of these cases.
 A refused or failed capture can be repeated while the window is open. The
 scored observation is appended by the command through the existing observation
 checks and is never typed by hand. It goes into a copy of the record's database
-in a separate scoring folder, so the committed record files keep their bytes.
+under `data/ledger-scores/`, in a committed folder named after the record's, so
+the committed record files keep their bytes.
 
 ### Scorecard
 
-The scorecard uses the `first_release` outcome policy and the earliest issuance
-not excluded for each target month. For each scored record it reports the
+The scorecard uses the `first_release` outcome policy. Across all record
+folders it selects the earliest issuance not excluded for each series, units,
+target month, product and policy. For each scored record it reports the
 absolute error of the record and the absolute error of the same month last year
 value held in that record. The issued outlook is the last observation carried
 three steps, so a separate last observation error would be the same number.
@@ -117,10 +133,14 @@ three steps, so a separate last observation error would be the same number.
 It also counts the records in these states.
 
 * Committed: every real record under `data/ledger/`.
-* Scored: a committed record with an admitted first release.
-* Pending: a committed record whose first release window has not closed and
+* Excluded: a committed record removed by a correction.
+* Repeat: a committed record issued after the selected one for the same target.
+* Scored: a selected record with an admitted first release. Admitted means the
+  capture was retrieved inside the window and passed the observation checks,
+  whenever the scoring runs.
+* Pending: a selected record whose first release window has not closed and
   which has no score yet.
-* Missing: a committed record whose window closed without an admitted first
+* Missing: a selected record whose window closed without an admitted first
   release. It is never scored against a later value.
 * Lost: the two records of October 14, 2026 described above. They are counted
   here and are not among the committed records.
