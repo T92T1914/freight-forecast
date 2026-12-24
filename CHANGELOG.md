@@ -7,6 +7,13 @@ and its release run stopped at the consumer check. The entry of December 19 has 
 
 ## [Unreleased]
 
+### 2026-12-24, the dark explainer figure has no hue
+
+* The two Obscur editions of the explainer figure, PNG and SVG, use black, white
+  and gray. Line style, weight and marker fill replace the blue and lavender
+  that told the series apart. The Clair editions, the values and the labels are
+  unchanged, and the sharing receipt moved with the renderer hash.
+
 ### 2026-12-23, the README reads in third person
 
 * The README lead and the other first person lines are now neutral third person,
