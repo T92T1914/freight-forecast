@@ -53,7 +53,7 @@ def _committed_table(records, escape):
         "aria-label='Committed records'>"
         "<table><caption>Committed real records</caption><thead><tr>"
         "<th scope='col'>Target</th><th scope='col'>Status</th>"
-        "<th scope='col'>First scorable</th><th scope='col'>Prediction</th>"
+        "<th scope='col'>Scheduled first score</th><th scope='col'>Prediction</th>"
         "<th scope='col'>Same month last year</th><th scope='col'>Issued</th>"
         "</tr></thead><tbody>" + body + "</tbody></table></div>"
     )
@@ -192,9 +192,9 @@ def render_outputs(path: Path | None = None):
         "input bytes were available by capture completion, not their exact first "
         "publication time.</p>"
         + "".join(sections)
-        + "<p class='fine muted'>Scroll each table to inspect both baselines "
-        "and the full issuance clock. Complete identities and source clocks "
-        "are retained in the download.</p>"
+        + "<p class='fine muted'>Scroll each table to see every column and the "
+        "full issuance clock. The download retains the complete identities and "
+        "source clocks of the saved view.</p>"
         + "<section class='panel'><h2>Evaluation boundary</h2>"
         "<p>Outcome policy: <code translate='no'>"
         f"{escape(result['outcome_policy'])}</code>. "

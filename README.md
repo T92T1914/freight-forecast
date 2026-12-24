@@ -447,8 +447,9 @@ begins. The [first one](docs/prospective-ledger.md#issued-records) targets
 December 2026 and was issued on November 16, 2026. It sits in
 `data/ledger/2026-12-outlook/`. The second targets January 2027, was issued on
 December 16, 2026 and sits in `data/ledger/2027-01-outlook/`. Neither has an
-outcome. The December record is first scorable with the BTS release of February
-10, 2027 and the January record with the release of March 10, 2027.
+outcome. The December record can first be scored with the BTS release scheduled
+for February 10, 2027 and the January record with the one scheduled for March
+10, 2027.
 
 ## Serving performance
 
