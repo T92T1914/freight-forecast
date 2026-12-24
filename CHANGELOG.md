@@ -7,6 +7,13 @@ and its release run stopped at the consumer check. The entry of December 19 has 
 
 ## [Unreleased]
 
+### 2026-12-24, the scoring protocol for the ledger
+
+* `docs/prospective-ledger.md` declares how an issued record will be scored,
+  before either record has an outcome: the first release window, the
+  publication receipt and time, the refusals, the scorecard counts and no
+  significance test before 24 scored records. No scoring code exists yet.
+
 ### 2026-12-23, the README reads in third person
 
 * The README lead and the other first person lines are now neutral third person,

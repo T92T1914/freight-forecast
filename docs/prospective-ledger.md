@@ -50,6 +50,92 @@ the commit date is later than the issue time it states. The
 receipt shows availability by capture, not first publication, and the outcome is
 due with the March 2027 release.
 
+## Scoring protocol
+
+This protocol was written on December 24, 2026, before either issued record had
+an outcome and before any scoring code existed. No scoring command exists yet.
+It applies to every real record committed under `data/ledger/`.
+
+### First release
+
+The outcome of a record is the value for its target month in the BTS monthly
+Freight TSI news release for that month. The value is read from a retained
+capture of that release. A later release, or the dataset after a later release,
+holds a revision and cannot stand in for it.
+
+A capture counts as the first release when all three of these hold.
+
+1. It was retrieved on or after the date the release shows and before the date
+   of the next scheduled monthly release, both read as US Eastern calendar days.
+2. The release is recorded as the publication receipt, with the hash of the
+   retained bytes.
+3. The target month ended after the record's issue time, so no value for that
+   month could have been published before the record was issued.
+
+[BTS's 2027 schedule](https://www.bts.gov/newsroom/transportation-services-index-2027-release-schedule),
+as read on December 23, 2026, puts the December 2026 data on February 10, 2027
+and the January 2027 data on March 10, 2027. The December record can therefore
+be scored from a capture retrieved from February 10 through March 9. The close
+of the January window is the April release date on the schedule in force at
+scoring. If BTS moves a release, the date the release itself shows opens the
+window and the moved date of the next one closes it.
+
+### Publication time
+
+The ledger requires a publication instant later than the issue time. When a
+retained BTS source states the time of the release, that instant is recorded.
+When the sources show only a date, the record takes 00:00 US Eastern on that
+date and its publication basis says that this is a lower bound and not the
+release time. A lower bound later than the issue time still establishes the
+order. It never admits an outcome that the true instant would refuse.
+
+### Refusals
+
+Scoring is refused, with the rule named, in each of these cases.
+
+* The capture was retrieved before the record's issue time.
+* The capture was retrieved outside the first release window, including after
+  the next release.
+* The target month had ended when the record was issued.
+* The publication instant is not later than the issue time.
+* No release for the target month was captured, or the release does not hold
+  exactly one value for that month.
+
+A refused or failed capture can be repeated while the window is open. The
+scored observation is appended by the command through the existing observation
+checks and is never typed by hand. It goes into a copy of the record's database
+in a separate scoring folder, so the committed record files keep their bytes.
+
+### Scorecard
+
+The scorecard uses the `first_release` outcome policy and the earliest issuance
+not excluded for each target month. For each scored record it reports the
+absolute error of the record and the absolute error of the same month last year
+value held in that record. The issued outlook is the last observation carried
+three steps, so a separate last observation error would be the same number.
+
+It also counts the records in these states.
+
+* Committed: every real record under `data/ledger/`.
+* Scored: a committed record with an admitted first release.
+* Pending: a committed record whose first release window has not closed and
+  which has no score yet.
+* Missing: a committed record whose window closed without an admitted first
+  release. It is never scored against a later value.
+* Lost: the two records of October 14, 2026 described above. They are counted
+  here and are not among the committed records.
+
+The scorecard shows 2.282 index points, the mean three step error of the last
+observation in the [three step replay](horizon-evaluation.md), as a labeled
+reference. It is a replay over 2020 to 2025 and no test compares a record
+against it.
+
+No significance test runs until 24 records have been scored. The count is a
+judgment, two years of monthly outlooks, matching the 24 test months of the
+original study. One or a few errors cannot separate the two methods, and three
+step outlooks issued monthly overlap, so their errors are not independent. The
+test to apply at 24 is declared in this section before it is run.
+
 ## Record and identity boundaries
 
 `src.ledger.Ledger` uses a local SQLite database. Each append contains a caller
