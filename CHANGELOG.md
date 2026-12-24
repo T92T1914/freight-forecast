@@ -7,6 +7,12 @@ and its release run stopped at the consumer check. The entry of December 19 has 
 
 ## [Unreleased]
 
+### 2026-12-24, the ledger page lists the real records
+
+* The public ledger page and the README name the December 2026 and January 2027
+  records as awaiting release, with their issue times and the date each is first
+  scorable. The saved example and its download are unchanged.
+
 ### 2026-12-24, the scoring protocol for the ledger
 
 * `docs/prospective-ledger.md` declares how an issued record will be scored,

@@ -9,6 +9,55 @@ try:
 except ImportError:
     from presentation import ROOT, appearance_control
 
+# BTS 2027 release dates declared in docs/prospective-ledger.md, by target month.
+FIRST_SCORABLE = {"2026-12": "2027-02-10", "2027-01": "2027-03-10"}
+
+
+def _committed_records():
+    """Real records committed under data/ledger that hold no outcome."""
+    records = []
+    for path in sorted((ROOT / "data/ledger").glob("*/ledger.json")):
+        for row in json.loads(path.read_bytes())["rows"]:
+            issued = row["issuance"]
+            if (
+                issued["evidence_kind"] == "real_issuance"
+                and row["status"] == "unobserved"
+            ):
+                records.append(issued)
+    return records
+
+
+def _committed_table(records, escape):
+    body = "".join(
+        "<tr>"
+        + "".join(
+            f"<td>{escape(item)}</td>"
+            for item in (
+                issued["target_month"],
+                "Awaiting release",
+                FIRST_SCORABLE.get(issued["target_month"], "Not yet declared"),
+                issued["prediction"],
+                issued["seasonal_naive"],
+                issued["issued_at"],
+            )
+        )
+        + "</tr>"
+        for issued in records
+    )
+    return (
+        "<p>These records are committed in the repository under "
+        "<code translate='no'>data/ledger/</code>. None has an outcome, so no "
+        "prospective accuracy is established. They are not part of the download "
+        "below. Index points, 2000 average equal to 100.</p>"
+        "<div class='table-wrap' tabindex='0' role='region' "
+        "aria-label='Committed records'>"
+        "<table><caption>Committed real records</caption><thead><tr>"
+        "<th scope='col'>Target</th><th scope='col'>Status</th>"
+        "<th scope='col'>First scorable</th><th scope='col'>Prediction</th>"
+        "<th scope='col'>Same month last year</th><th scope='col'>Issued</th>"
+        "</tr></thead><tbody>" + body + "</tbody></table></div>"
+    )
+
 
 def render_outputs(path: Path | None = None):
     path = path or ROOT / "docs/ledger-fixture.json"
@@ -27,6 +76,7 @@ def render_outputs(path: Path | None = None):
     }
     if len(kinds) != sum(counts.values()):
         raise ValueError("unknown evidence kind in saved ledger view")
+    committed = _committed_records()
     sections = []
     for kind, title in (
         ("real_issuance", "Real issued predictions"),
@@ -87,9 +137,12 @@ def render_outputs(path: Path | None = None):
             "<th scope='col'>Input timing evidence</th>"
             "</tr></thead><tbody>" + "".join(body) + "</tbody></table></div>"
         )
+        content = table if rows else empty
+        if kind == "real_issuance" and not rows and committed:
+            content = _committed_table(committed, escape)
         sections.append(
             f"<section class='panel' id='{kind}'><h2>{title}</h2>"
-            + (table if rows else empty)
+            + content
             + "</section>"
         )
     cohorts = []
