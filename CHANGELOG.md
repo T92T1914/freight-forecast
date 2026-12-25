@@ -7,6 +7,12 @@ and its release run stopped at the consumer check. The entry of December 19 has 
 
 ## [Unreleased]
 
+### 2026-12-25, the project site keeps one personal line
+
+* The engineering section of the project site still spoke in first person. It
+  now uses the same third person paragraph as the README. The one personal line
+  under the page title stays.
+
 ### 2026-12-24, the ledger page lead explains its zero
 
 * The lead of the public ledger page counted 0 real issued predictions above a

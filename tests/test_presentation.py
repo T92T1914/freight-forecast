@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -27,6 +28,23 @@ def luminance(color):
 def contrast(first, second):
     lo, hi = sorted((luminance(first), luminance(second)))
     return (hi + 0.05) / (lo + 0.05)
+
+
+class ProjectSiteVoiceTests(unittest.TestCase):
+    def test_site_keeps_one_first_person_line_and_the_readme_paragraph(self):
+        site = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        section = readme.split("## Engineering skills in this project", 1)[1]
+        paragraph = section.strip().splitlines()[0]
+        self.assertIn(f"<p>{paragraph}</p>", site)
+        body = re.sub(r"<[^>]+>", " ", site.split("<body", 1)[1])
+        personal = [
+            sentence
+            for sentence in re.split(r"(?<=[.?!])\s+", body)
+            if re.search(r"\b(I|[Mm]y|[Mm]e)\b", sentence)
+        ]
+        self.assertEqual(len(personal), 1, personal)
+        self.assertIn("My logistics background gave me the question", personal[0])
 
 
 class PresentationTests(unittest.TestCase):
