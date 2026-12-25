@@ -7,6 +7,13 @@ and its release run stopped at the consumer check. The entry of December 19 has 
 
 ## [Unreleased]
 
+### 2026-12-24, the ledger page lead explains its zero
+
+* The lead of the public ledger page counted 0 real issued predictions above a
+  list of two committed real records. It now says those records are listed below
+  and are not counted in the saved view. The counts, records and download are
+  unchanged.
+
 ## [0.1.2] - 2026-12-24
 
 ### 2026-12-24, the bulletin parser checks the value against the page's indicator table
