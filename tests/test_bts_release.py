@@ -18,6 +18,7 @@ from src.ledger import SERIES, UNITS, Ledger
 from src.provenance import digest
 from tools.capture_bts_release import main
 
+SERIES_LABEL = "Freight Transportation Services Index"
 URL = (
     "https://www.bts.gov/newsroom/august-2026-freight-transportation-services-"
     "index-tsi-fell-04-july-2026-and-fell-30-august"
@@ -769,3 +770,143 @@ def test_cli_non_admission_exits_two_without_a_fake_record(tmp_path, capsys):
     )
     assert "not_admitted" in capsys.readouterr().out
     assert not (tmp_path / "candidate/observation.json").exists()
+
+
+RETAINED = (
+    Path(__file__).resolve().parents[1] / "data/bts-captures/2026-10/body.bin"
+).read_bytes()
+RETAINED_URL = (
+    "https://www.bts.gov/newsroom/october-2026-freight-transportation-services-"
+    "index-tsi-fell-12-september-2026-rose-22"
+)
+
+
+def test_retained_bulletin_with_headerless_series_table_is_read():
+    facts = release.inspect_release(RETAINED, RETAINED_URL)
+    assert facts["target_month"] == "2026-10"
+    assert facts["value"] == 136.4
+    assert facts["value_location"]["row_label"] == "Oct-26"
+    assert facts["bulletin_id"] == "BTS 26-90"
+    assert facts["displayed_bulletin_date"]["date"] == "2026-12-09"
+
+
+@pytest.mark.parametrize(
+    "old,new",
+    [
+        (b"Index, October 2023 - October 2026", b"Index, October 2023 - August 2026"),
+        (b">Freight Transportation Services Index, Oct", b">Passenger Index, Oct"),
+        (b'<td class="row_1 col_0">Nov-23</td>', b'<td class="row_1 col_0">Total</td>'),
+        (
+            b'<td class="row_1 col_0">Nov-23</td>',
+            b'<td class="row_1 col_0">Oct-26</td>',
+        ),
+        (
+            b'<th class="row_0 col_1">135.2</th>',
+            b'<th class="row_0 col_1">Passenger TSI</th>',
+        ),
+    ],
+)
+def test_headerless_table_is_refused_when_it_is_not_the_titled_series(old, new):
+    assert RETAINED.count(old) >= 1
+    with pytest.raises(ValueError, match="Freight target row"):
+        release.inspect_release(RETAINED.replace(old, new), RETAINED_URL)
+
+
+def test_headerless_table_cannot_borrow_the_title_of_a_nested_article():
+    # Every titled month, so only the article check can refuse this table.
+    rows = "".join(
+        f"<tr><td>{release.MONTHS[month % 12][:3]}-{month // 12 % 100}</td>"
+        "<td>128.2</td></tr>"
+        for month in range(2023 * 12 + 9, 2026 * 12 + 10)
+    )
+    stray = f"<table>{rows}</table>".encode()
+    raw = RETAINED.replace(b"<h2><strong>Analysis:", stray + b"<h2><strong>Analysis:")
+    raw = raw.replace(b"<h2><strong>Analysis:</strong></h2>", b"")
+    raw = raw.replace(b"<h2>Revisions:</h2>", b"")
+    assert b"<h2>Revisions:</h2>" not in raw and stray in raw
+    # The real table is made unreadable, so only the stray table could answer.
+    raw = raw.replace(b'col_0">Sep-26<', b'col_0">Sept-26<')
+    with pytest.raises(ValueError, match="Freight target row"):
+        release.inspect_release(raw, RETAINED_URL)
+
+
+@pytest.mark.parametrize(
+    "swaps",
+    [
+        [(b">Sep-26<", b">tmp<"), (b">Oct-26<", b">Sep-26<"), (b">tmp<", b">Oct-26<")],
+        [(b">Nov-23<", b">Dec-23<")],
+        [(b"Index, October 2023 - ", b"Index, September 2023 - ")],
+    ],
+)
+def test_headerless_table_must_list_every_titled_month_in_order(swaps):
+    raw = RETAINED
+    for old, new in swaps:
+        assert old in raw
+        raw = raw.replace(old, new)
+    with pytest.raises(ValueError, match="Freight target row"):
+        release.inspect_release(raw, RETAINED_URL)
+
+
+INDICATOR_LABEL = b">Freight Transportation Services Index<"
+
+
+def test_series_value_that_disagrees_with_the_indicator_table_is_refused():
+    cell = b'col_1">136.4<'
+    assert RETAINED.count(cell) == 1
+    with pytest.raises(ValueError, match="not repeated by the indicator table"):
+        release.inspect_release(RETAINED.replace(cell, b'col_1">138.1<'), RETAINED_URL)
+
+
+def test_headerless_series_table_needs_the_indicator_table():
+    assert INDICATOR_LABEL in RETAINED
+    raw = RETAINED.replace(b">Economic Indicator<", b">Measure<")
+    assert raw != RETAINED
+    with pytest.raises(ValueError, match="not repeated by the indicator table"):
+        release.inspect_release(raw, RETAINED_URL)
+
+
+def indicator_table(
+    *, header="Economic Indicator", month="August", label=SERIES_LABEL, value="135.4"
+):
+    return (
+        f"<table><tr><th>{header}</th><th>July</th><th>{month}</th></tr>"
+        f"<tr><th>{label}</th><th>134.9</th><th>{value}</th></tr></table></body>"
+    ).encode()
+
+
+def headed_value():
+    return str(release.inspect_release(RAW, URL)["value"])
+
+
+def test_headed_table_that_the_indicator_table_repeats_is_read():
+    table = indicator_table(value=headed_value())
+    raw = RAW.replace(b"</body>", table)
+    assert release.inspect_release(raw, URL)["value"] == float(headed_value())
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"value": "999.9"},
+        {"value": "NA"},
+        {"value": "999.9", "header": "Economic indicator"},
+        {"month": "August<sup>r</sup>"},
+        {"month": "August 2026"},
+        {"month": "September"},
+        {"value": "999.9", "label": SERIES_LABEL + "<sup>1</sup>"},
+        {"value": "999.9", "label": "Freight TSI"},
+    ],
+)
+def test_headed_table_is_refused_when_the_indicator_table_does_not_repeat_it(change):
+    table = indicator_table(**{"value": headed_value(), **change})
+    with pytest.raises(ValueError, match="not repeated by the indicator table"):
+        release.inspect_release(RAW.replace(b"</body>", table), URL)
+
+
+@pytest.mark.parametrize("second", ["<th>134.9</th><th>999.9</th>", "<th>135.4</th>"])
+def test_a_second_or_short_freight_row_is_refused(second):
+    table = indicator_table(value=headed_value()).replace(
+        b"</table>", f"<tr><th>{SERIES_LABEL}</th>{second}</tr></table>".encode()
+    )
+    with pytest.raises(ValueError, match="not repeated by the indicator table"):
+        release.inspect_release(RAW.replace(b"</body>", table), URL)

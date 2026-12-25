@@ -379,15 +379,19 @@ def inspect_release(raw, url):
     if bulletin_id[4:6] != displayed_date[2:4]:
         raise ValueError("bulletin identifier year conflicts with the displayed date")
     label = MONTHS[int(target[5:]) - 1][:3] + "-" + target[2:4]
-    values = []
+    values, untitled_layout = [], False
     for table in (node for node in nodes if node.tag == "table"):
         rows = [node for node in nodes if node.tag == "tr" and _inside(node, table)]
         if not rows:
             continue
-        headers = _cells(rows[0])
-        if headers != ["Month", "Freight TSI"]:
+        headed = _cells(rows[0]) == ["Month", "Freight TSI"]
+        if headed:
+            data_rows = rows[1:]
+        elif _is_titled_series(nodes, table, rows, target):
+            data_rows = rows
+        else:
             continue
-        for row in rows[1:]:
+        for row in data_rows:
             cells = _cells(row)
             if cells and cells[0] == label:
                 if len(cells) != 2 or not re.fullmatch(r"\d+(?:\.\d+)?", cells[1]):
@@ -397,6 +401,7 @@ def inspect_release(raw, url):
                 value = float(cells[1])
                 if not math.isfinite(value) or value <= 0:
                     raise ValueError("Freight index must be finite and positive")
+                untitled_layout = untitled_layout or not headed
                 values.append(
                     {
                         "value": value,
@@ -407,6 +412,10 @@ def inspect_release(raw, url):
                 )
     if len(values) != 1:
         raise ValueError("Freight target row is missing or ambiguous")
+    stated = _indicator_values(nodes, target)
+    # A table without a header row is only trusted when the page repeats its value.
+    if (stated or untitled_layout) and stated != [values[0]["value"]]:
+        raise ValueError("Freight target value is not repeated by the indicator table")
     metadata, leads = [], {}
     for node in nodes:
         if node.tag == "meta":
@@ -467,6 +476,76 @@ def inspect_release(raw, url):
     if len(json.dumps(facts, allow_nan=False).encode()) > MAX_JSON_BYTES:
         raise ValueError("extracted bulletin facts exceed the output byte bound")
     return facts
+
+
+def _indicator_values(nodes, target):
+    """The Freight values for the target month in the indicator comparison table."""
+    month = MONTHS[int(target[5:]) - 1]
+    values = []
+    for table in (node for node in nodes if node.tag == "table"):
+        rows = [node for node in nodes if node.tag == "tr" and _inside(node, table)]
+        headers = _cells(rows[0]) if rows else []
+        if not headers or not headers[0].lower().startswith("economic indicator"):
+            continue
+        found = len(values)
+        for row in rows[1:]:
+            cells = _cells(row)
+            name = cells[0].lower() if cells else ""
+            if name.startswith("freight transportation services index"):
+                # A table that cannot be read refuses, it is never passed over.
+                readable = (
+                    headers[-1] == month
+                    and len(cells) == len(headers)
+                    and re.fullmatch(r"\d+(?:\.\d+)?", cells[-1])
+                )
+                values.append(float(cells[-1]) if readable else None)
+        if len(values) == found:
+            values.append(None)
+    return values
+
+
+def _is_titled_series(nodes, table, rows, target):
+    """A monthly table with no header row, named by the heading of its article.
+
+    BTS pages place the Freight series in an article of its own, and its heading
+    gives the series and the span of months. The span has to end at the target,
+    and the rows have to list every month of it in order.
+    """
+    article = _article(table)
+    if article is None:
+        return False
+    titles = [
+        " ".join(node.text().split())
+        for node in nodes
+        if node.tag == "h2" and _article(node) is article
+    ]
+    names = "|".join(MONTHS)
+    ending = f"{MONTHS[int(target[5:]) - 1]} {target[:4]}"
+    title = len(titles) == 1 and re.fullmatch(
+        rf"Freight Transportation Services Index, ({names}) (20\d{{2}}) - {ending}",
+        titles[0],
+    )
+    if not title:
+        return False
+    first = int(title[2]) * 12 + MONTHS.index(title[1])
+    last = int(target[:4]) * 12 + int(target[5:]) - 1
+    labels = [
+        f"{MONTHS[month % 12][:3]}-{month // 12 % 100:02}"
+        for month in range(first, last + 1)
+    ]
+    cells = [_cells(row) for row in rows]
+    return (
+        all(len(row) == 2 and re.fullmatch(r"\d+(?:\.\d+)?", row[1]) for row in cells)
+        and [row[0] for row in cells] == labels
+    )
+
+
+def _article(node):
+    """The nearest enclosing article, or None."""
+    node = node.parent
+    while node is not None and node.tag != "article":
+        node = node.parent
+    return node
 
 
 def _inside(node, ancestor):

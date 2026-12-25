@@ -14,6 +14,26 @@ and its release run stopped at the consumer check. The entry of December 19 has 
   and are not counted in the saved view. The counts, records and download are
   unchanged.
 
+## [0.1.2] - 2026-12-24
+
+### 2026-12-24, the bulletin parser checks the value against the page's indicator table
+
+* `tools/capture_bts_release.py` now reads the table on the same page whose
+  first header begins with `Economic Indicator`. It refuses the bulletin when
+  that table does not repeat the Freight value of the series table for the
+  target month, including when its Freight row or month cannot be read. A series
+  table without a header row is also refused when the page has no such table. The retained October 2026 page
+  still reads 136.4. No record, forecast or figure changes.
+
+### 2026-12-24, the bulletin parser reads the current BTS series table
+
+* `tools/capture_bts_release.py` now accepts a series table that has no header
+  row when the heading of its own article names the Freight Transportation
+  Services Index and a span of months ending at the target month, and the rows
+  list every month of that span in order with a number. A test reads 136.4 for October 2026 from the
+  retained page. The layout with a `Month`, `Freight TSI` header row is still
+  accepted. No record, forecast or figure changes.
+
 ### 2026-12-24, the dark explainer figure has no hue
 
 * The two Obscur editions of the explainer figure, PNG and SVG, use black, white
