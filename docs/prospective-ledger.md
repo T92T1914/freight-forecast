@@ -154,7 +154,7 @@ No significance test runs until 24 records have been scored. The count is a
 judgment, two years of monthly outlooks, matching the 24 test months of the
 original study. One or a few errors cannot separate the two methods, and three
 step outlooks issued monthly overlap, so their errors are not independent. The
-test to apply at 24 is declared in this section before it is run.
+test to apply at 24 will be declared in this section before it is run.
 
 ## Record and identity boundaries
 
