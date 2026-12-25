@@ -16,6 +16,13 @@ and its release run stopped at the consumer check. The entry of December 19 has 
   retained page. The layout with a `Month`, `Freight TSI` header row is still
   accepted. No record, forecast or figure changes.
 
+### 2026-12-24, the dark explainer figure has no hue
+
+* The two Obscur editions of the explainer figure, PNG and SVG, use black, white
+  and gray. Line style, weight and marker fill replace the blue and lavender
+  that told the series apart. The Clair editions, the values and the labels are
+  unchanged, and the sharing receipt moved with the renderer hash.
+
 ### 2026-12-24, one capture attempt of a BTS bulletin
 
 * `tools/capture_bts_release.py` was run once on the October 2026 Freight TSI

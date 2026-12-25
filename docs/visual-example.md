@@ -71,7 +71,8 @@ selectable values. No font files are distributed with the figure.
 
 Both layouts and appearances contain the same 72 plotted values, axis from zero
 to 16,000 moves, 24 months and recorded errors. Line styles and markers identify
-series as well as color. The compact stacked layout keeps labels readable in
+the series. The Obscur editions use white and gray only, and the Clair editions
+add color. The compact stacked layout keeps labels readable in
 narrow columns. The wide layout puts the error summary beside the plot. This
 changes the presentation of the retained synthetic result, separate from the
 BTS index evaluation and its baseline win.

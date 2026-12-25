@@ -28,6 +28,34 @@ SERIES = {
     "model": ("Ridge model", "model", "s", "--"),
     "baseline": ("Same month last year", "seasonal_naive", "^", ":"),
 }
+# The dark editions use monochrome Obscur, with no hue. Line style, weight and
+# marker fill tell the series apart, and every series keeps its written name.
+OBSCUR = {
+    "canvas": "#000000",
+    "panel": "#151515",
+    "text": "#ffffff",
+    "muted": "#cccccc",
+    "divider": "#505050",
+    "border": "#999999",
+    "accent": "#ffffff",
+}
+
+
+def palette(tokens, mode):
+    if mode == "obscur":
+        series = {token: OBSCUR["text"] for _, token, _, _ in SERIES.values()}
+        return OBSCUR, series
+    roles = tokens["themes"][mode]
+    return roles, {
+        token: tokens["series"][token][mode] for _, token, _, _ in SERIES.values()
+    }
+
+
+def marks(key, mode, roles):
+    """Line weight and marker fill, which carry identity where hue cannot."""
+    if mode != "obscur":
+        return {}
+    return {"markerfacecolor": roles["text" if key == "actual" else "canvas"]}
 
 
 def digest(path, text=False):
@@ -121,7 +149,7 @@ def draw(data, tokens, mode, files, output, layout="narrow"):
     from matplotlib.patches import FancyBboxPatch
     from matplotlib.text import Text
 
-    roles = tokens["themes"][mode]
+    roles, colors = palette(tokens, mode)
     fonts = {name: FontProperties(fname=str(path)) for name, path in files.items()}
     record = semantic_record(data)
     with rc_context({"svg.fonttype": "path", "svg.hashsalt": "freight-synthetic-v1"}):
@@ -163,14 +191,15 @@ def draw(data, tokens, mode, files, output, layout="narrow"):
             Line2D(
                 [],
                 [],
-                color=tokens["series"][token][mode],
+                color=colors[token],
                 marker=marker,
                 linestyle=style,
                 linewidth=2.2,
                 markersize=5,
                 label=name,
+                **marks(key, mode, roles),
             )
-            for name, token, marker, style in SERIES.values()
+            for key, (name, token, marker, style) in SERIES.items()
         ]
         fig.legend(
             handles=legend,
@@ -190,10 +219,11 @@ def draw(data, tokens, mode, files, output, layout="narrow"):
                 range(24),
                 [r[key] for r in data["rows"]],
                 label=name,
-                color=tokens["series"][token][mode],
+                color=colors[token],
                 marker=marker,
                 linestyle=style,
-                linewidth=1.9,
+                linewidth=2.6 if mode == "obscur" and key == "actual" else 1.9,
+                **marks(key, mode, roles),
                 markersize=3.8,
                 zorder=4 if key == "actual" else 3,
                 gid=f"series-{key}",
@@ -221,7 +251,7 @@ def draw(data, tokens, mode, files, output, layout="narrow"):
                 transform=fig.transFigure,
                 boxstyle="round,pad=0.012,rounding_size=0.012",
                 facecolor=roles["panel"],
-                edgecolor=roles["divider"],
+                edgecolor=roles["border" if mode == "obscur" else "divider"],
             )
         )
         if wide:
@@ -237,7 +267,7 @@ def draw(data, tokens, mode, files, output, layout="narrow"):
                     f"{data['metrics'][key]:.0f}",
                     27,
                     "Bold",
-                    tokens["series"][token][mode],
+                    colors[token],
                 )
                 label(0.72, yy - 0.08, name, 13)
             label(
@@ -268,7 +298,7 @@ def draw(data, tokens, mode, files, output, layout="narrow"):
                     f"{data['metrics'][key]:.0f}",
                     24,
                     "Bold",
-                    tokens["series"][token][mode],
+                    colors[token],
                 )
                 label(xx, 0.19, name, 11.8)
             label(
