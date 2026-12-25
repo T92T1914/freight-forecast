@@ -7,6 +7,14 @@ and its release run stopped at the consumer check. The entry of December 19 has 
 
 ## [Unreleased]
 
+### 2026-12-24, the bulletin parser checks the value against the page's indicator table
+
+* `tools/capture_bts_release.py` now refuses a bulletin when the Freight value
+  in the series table differs from the Freight value for the target month in the
+  economic indicator table on the same page. A series table without a header row
+  is refused when that second value is missing. The retained October 2026 page
+  still reads 136.4. No record, forecast or figure changes.
+
 ### 2026-12-24, the bulletin parser reads the current BTS series table
 
 * `tools/capture_bts_release.py` now accepts a series table that has no header

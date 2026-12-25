@@ -844,3 +844,21 @@ def test_headerless_table_must_list_every_titled_month_in_order(swaps):
         raw = raw.replace(old, new)
     with pytest.raises(ValueError, match="Freight target row"):
         release.inspect_release(raw, RETAINED_URL)
+
+
+INDICATOR_LABEL = b">Freight Transportation Services Index<"
+
+
+def test_series_value_that_disagrees_with_the_indicator_table_is_refused():
+    cell = b'col_1">136.4<'
+    assert RETAINED.count(cell) == 1
+    with pytest.raises(ValueError, match="disagrees with the indicator table"):
+        release.inspect_release(RETAINED.replace(cell, b'col_1">138.1<'), RETAINED_URL)
+
+
+def test_headerless_series_table_needs_the_indicator_table():
+    assert INDICATOR_LABEL in RETAINED
+    raw = RETAINED.replace(b">Economic Indicator<", b">Measure<")
+    assert raw != RETAINED
+    with pytest.raises(ValueError, match="disagrees with the indicator table"):
+        release.inspect_release(raw, RETAINED_URL)
