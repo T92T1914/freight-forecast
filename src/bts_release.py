@@ -476,31 +476,44 @@ def _is_titled_series(nodes, table, rows, target):
     """A monthly table with no header row, named by the heading of its article.
 
     BTS pages place the Freight series in an article of its own, and its heading
-    gives the series and the span of months. The span has to end at the target.
+    gives the series and the span of months. The span has to end at the target,
+    and the rows have to list every month of it in order.
     """
-    article = table.parent
-    while article is not None and article.tag != "article":
-        article = article.parent
+    article = _article(table)
     if article is None:
         return False
     titles = [
         " ".join(node.text().split())
         for node in nodes
-        if node.tag == "h2" and _inside(node, article)
+        if node.tag == "h2" and _article(node) is article
     ]
+    names = "|".join(MONTHS)
     ending = f"{MONTHS[int(target[5:]) - 1]} {target[:4]}"
-    if len(titles) != 1 or not re.fullmatch(
-        rf"Freight Transportation Services Index, [A-Z][a-z]+ \d{{4}} - {ending}",
+    title = len(titles) == 1 and re.fullmatch(
+        rf"Freight Transportation Services Index, ({names}) (20\d{{2}}) - {ending}",
         titles[0],
-    ):
-        return False
-    months = "|".join(value[:3] for value in MONTHS)
-    return all(
-        len(cells) == 2
-        and re.fullmatch(rf"(?:{months})-\d{{2}}", cells[0])
-        and re.fullmatch(r"\d+(?:\.\d+)?", cells[1])
-        for cells in map(_cells, rows)
     )
+    if not title:
+        return False
+    first = int(title[2]) * 12 + MONTHS.index(title[1])
+    last = int(target[:4]) * 12 + int(target[5:]) - 1
+    labels = [
+        f"{MONTHS[month % 12][:3]}-{month // 12 % 100:02}"
+        for month in range(first, last + 1)
+    ]
+    cells = [_cells(row) for row in rows]
+    return (
+        all(len(row) == 2 and re.fullmatch(r"\d+(?:\.\d+)?", row[1]) for row in cells)
+        and [row[0] for row in cells] == labels
+    )
+
+
+def _article(node):
+    """The nearest enclosing article, or None."""
+    node = node.parent
+    while node is not None and node.tag != "article":
+        node = node.parent
+    return node
 
 
 def _inside(node, ancestor):
