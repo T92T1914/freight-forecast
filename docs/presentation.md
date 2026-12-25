@@ -97,7 +97,9 @@ supported channel, with the browser sandbox enabled. The model CI and tag
 publication path remain separate.
 
 The [synthetic README figure](visual-example.md) now has its own maintained PNG
-and outlined SVG editions. These use the same family roles and named method
-colors as the report, with unchanged retained synthetic values. Their actual
+and outlined SVG editions. The Clair editions use the same family roles and
+named method colors as the report. The Obscur editions carry no hue, and line
+style, weight and marker fill tell their series apart. The retained synthetic
+values are unchanged. Their actual
 Inter shapes travel inside the images. This differs from the HTML and live text
 BTS SVGs above, whose typography still depends on local font availability.
