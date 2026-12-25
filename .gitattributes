@@ -14,3 +14,6 @@ tests/fixtures/backtest-evaluated.txt -text
 
 # Captured ledger records keep their exact bytes.
 data/ledger/** -text
+
+# Retained BTS bulletin captures keep their exact bytes.
+data/bts-captures/** -text
