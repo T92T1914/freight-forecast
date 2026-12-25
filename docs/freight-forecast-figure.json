@@ -244,16 +244,16 @@
   "inputs_sha256_lf": {
     "docs/visual-example-data.json": "82dee977592e8614b2f7be8fb69a8bddcbe41db84af8ebd49dbef9305d055a8d",
     "presentation/tokens.json": "0990b3a128dbf2c038f140aef7329c3517a20772a3830a768819cc6170eba592",
-    "tools/render_synthetic_figure.py": "d4a024e2f4d299227f93bccf04f7846e1d5152f440631fc1752ade79eb4fdc28"
+    "tools/render_synthetic_figure.py": "e67611f9e04a9c4eb1f9b6e7d37cfe9e06e29cf43ffcce49fafb6b379e742800"
   },
   "outputs_sha256": {
     "docs/freight-forecast-clair-wide.png": "e5e74c1bcc6e681f792dd79955b4704664178e8af37f6032a7bc2b3d761b5f54",
     "docs/freight-forecast-clair-wide.svg": "ae3b1b04e2481644db6f880cc007e3465bcd66da2b808c037ac67cbc019b75f0",
     "docs/freight-forecast-clair.png": "544e88394c53ad52824dd9cccbb55d1dd504faf58ff0b5dbc32c84da458fab10",
     "docs/freight-forecast-clair.svg": "e779c94e1155ef9ba70db4a2a84d3a4ed24ead2f710c48ae492a68639965b6ba",
-    "docs/freight-forecast-obscur-wide.png": "ba9d574dda4a96acf9ac93f86ee9561f4f2347d441f36c5678f48a781be33f38",
-    "docs/freight-forecast-obscur-wide.svg": "8b5c38c6a7c78549600d545c8e029b54a5ffbd7cbe28578da25dca71edb1ed6c",
-    "docs/freight-forecast-obscur.png": "f03c7497592e2af61888070acd4dc63edee7bd6d240a447581d457645efa5759",
-    "docs/freight-forecast-obscur.svg": "d365a9409ce2de9cf3c21b9eb12154745d748e05dbb8cf6bf9fdbdeed371bccd"
+    "docs/freight-forecast-obscur-wide.png": "15111db8141d50c98ec692d89953ad0e31fb97ab7115319d95ded84328f43f80",
+    "docs/freight-forecast-obscur-wide.svg": "adf8b397525f19695388c6e633b5abe1d320cbc4fb8f3bbb5a7ee1fe282a20d2",
+    "docs/freight-forecast-obscur.png": "de584c63fc1c0f6b75a8b7d71b8d11680d3432c02b9f151c47960bebde2f3080",
+    "docs/freight-forecast-obscur.svg": "94144e0f81ffa47fe46f1a3312f4f7e189296cdfc7d4361007295d03b23b8a8e"
   }
 }
