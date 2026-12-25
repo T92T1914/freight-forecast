@@ -894,9 +894,19 @@ def test_headed_table_that_the_indicator_table_repeats_is_read():
         {"month": "August 2026"},
         {"month": "September"},
         {"value": "999.9", "label": SERIES_LABEL + "<sup>1</sup>"},
+        {"value": "999.9", "label": "Freight TSI"},
     ],
 )
 def test_headed_table_is_refused_when_the_indicator_table_does_not_repeat_it(change):
     table = indicator_table(**{"value": headed_value(), **change})
+    with pytest.raises(ValueError, match="not repeated by the indicator table"):
+        release.inspect_release(RAW.replace(b"</body>", table), URL)
+
+
+@pytest.mark.parametrize("second", ["<th>134.9</th><th>999.9</th>", "<th>135.4</th>"])
+def test_a_second_or_short_freight_row_is_refused(second):
+    table = indicator_table(value=headed_value()).replace(
+        b"</table>", f"<tr><th>{SERIES_LABEL}</th>{second}</tr></table>".encode()
+    )
     with pytest.raises(ValueError, match="not repeated by the indicator table"):
         release.inspect_release(RAW.replace(b"</body>", table), URL)

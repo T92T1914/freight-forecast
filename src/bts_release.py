@@ -487,6 +487,7 @@ def _indicator_values(nodes, target):
         headers = _cells(rows[0]) if rows else []
         if not headers or not headers[0].lower().startswith("economic indicator"):
             continue
+        found = len(values)
         for row in rows[1:]:
             cells = _cells(row)
             name = cells[0].lower() if cells else ""
@@ -498,6 +499,8 @@ def _indicator_values(nodes, target):
                     and re.fullmatch(r"\d+(?:\.\d+)?", cells[-1])
                 )
                 values.append(float(cells[-1]) if readable else None)
+        if len(values) == found:
+            values.append(None)
     return values
 
 
