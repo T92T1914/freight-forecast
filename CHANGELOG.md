@@ -7,6 +7,8 @@ and its release run stopped at the consumer check. The entry of December 19 has 
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-24
+
 ### 2026-12-24, the bulletin parser checks the value against the page's indicator table
 
 * `tools/capture_bts_release.py` now reads the table on the same page whose
