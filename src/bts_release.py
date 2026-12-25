@@ -384,10 +384,13 @@ def inspect_release(raw, url):
         rows = [node for node in nodes if node.tag == "tr" and _inside(node, table)]
         if not rows:
             continue
-        headers = _cells(rows[0])
-        if headers != ["Month", "Freight TSI"]:
+        if _cells(rows[0]) == ["Month", "Freight TSI"]:
+            data_rows = rows[1:]
+        elif _is_titled_series(nodes, table, rows, target):
+            data_rows = rows
+        else:
             continue
-        for row in rows[1:]:
+        for row in data_rows:
             cells = _cells(row)
             if cells and cells[0] == label:
                 if len(cells) != 2 or not re.fullmatch(r"\d+(?:\.\d+)?", cells[1]):
@@ -467,6 +470,50 @@ def inspect_release(raw, url):
     if len(json.dumps(facts, allow_nan=False).encode()) > MAX_JSON_BYTES:
         raise ValueError("extracted bulletin facts exceed the output byte bound")
     return facts
+
+
+def _is_titled_series(nodes, table, rows, target):
+    """A monthly table with no header row, named by the heading of its article.
+
+    BTS pages place the Freight series in an article of its own, and its heading
+    gives the series and the span of months. The span has to end at the target,
+    and the rows have to list every month of it in order.
+    """
+    article = _article(table)
+    if article is None:
+        return False
+    titles = [
+        " ".join(node.text().split())
+        for node in nodes
+        if node.tag == "h2" and _article(node) is article
+    ]
+    names = "|".join(MONTHS)
+    ending = f"{MONTHS[int(target[5:]) - 1]} {target[:4]}"
+    title = len(titles) == 1 and re.fullmatch(
+        rf"Freight Transportation Services Index, ({names}) (20\d{{2}}) - {ending}",
+        titles[0],
+    )
+    if not title:
+        return False
+    first = int(title[2]) * 12 + MONTHS.index(title[1])
+    last = int(target[:4]) * 12 + int(target[5:]) - 1
+    labels = [
+        f"{MONTHS[month % 12][:3]}-{month // 12 % 100:02}"
+        for month in range(first, last + 1)
+    ]
+    cells = [_cells(row) for row in rows]
+    return (
+        all(len(row) == 2 and re.fullmatch(r"\d+(?:\.\d+)?", row[1]) for row in cells)
+        and [row[0] for row in cells] == labels
+    )
+
+
+def _article(node):
+    """The nearest enclosing article, or None."""
+    node = node.parent
+    while node is not None and node.tag != "article":
+        node = node.parent
+    return node
 
 
 def _inside(node, ancestor):
