@@ -14,6 +14,19 @@ and its release run stopped at the consumer check. The entry of December 19 has 
   that told the series apart. The Clair editions, the values and the labels are
   unchanged, and the sharing receipt moved with the renderer hash.
 
+### 2026-12-24, the ledger page lists the real records
+
+* The public ledger page and the README name the December 2026 and January 2027
+  records as awaiting release, with their issue times and the date each is first
+  scorable. The saved example and its download are unchanged.
+
+### 2026-12-24, the scoring protocol for the ledger
+
+* `docs/prospective-ledger.md` declares how an issued record will be scored,
+  before either record has an outcome: the first release window, the
+  publication receipt and time, the refusals, the scorecard counts and no
+  significance test before 24 scored records. No scoring code exists yet.
+
 ### 2026-12-23, the README reads in third person
 
 * The README lead and the other first person lines are now neutral third person,
