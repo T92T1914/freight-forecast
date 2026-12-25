@@ -415,7 +415,7 @@ def inspect_release(raw, url):
     stated = _indicator_values(nodes, target)
     # A table without a header row is only trusted when the page repeats its value.
     if (stated or untitled_layout) and stated != [values[0]["value"]]:
-        raise ValueError("Freight target value disagrees with the indicator table")
+        raise ValueError("Freight target value is not repeated by the indicator table")
     metadata, leads = [], {}
     for node in nodes:
         if node.tag == "meta":
@@ -485,15 +485,19 @@ def _indicator_values(nodes, target):
     for table in (node for node in nodes if node.tag == "table"):
         rows = [node for node in nodes if node.tag == "tr" and _inside(node, table)]
         headers = _cells(rows[0]) if rows else []
-        if headers[:1] != ["Economic Indicator"] or headers[-1] != month:
+        if not headers or not headers[0].lower().startswith("economic indicator"):
             continue
         for row in rows[1:]:
             cells = _cells(row)
-            if cells[:1] == ["Freight Transportation Services Index"]:
-                number = len(cells) == len(headers) and re.fullmatch(
-                    r"\d+(?:\.\d+)?", cells[-1]
+            name = cells[0].lower() if cells else ""
+            if name.startswith("freight transportation services index"):
+                # A table that cannot be read refuses, it is never passed over.
+                readable = (
+                    headers[-1] == month
+                    and len(cells) == len(headers)
+                    and re.fullmatch(r"\d+(?:\.\d+)?", cells[-1])
                 )
-                values.append(float(cells[-1]) if number else None)
+                values.append(float(cells[-1]) if readable else None)
     return values
 
 
