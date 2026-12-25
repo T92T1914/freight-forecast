@@ -7,6 +7,15 @@ and its release run stopped at the consumer check. The entry of December 19 has 
 
 ## [Unreleased]
 
+### 2026-12-24, the bulletin parser reads the current BTS series table
+
+* `tools/capture_bts_release.py` now accepts a series table that has no header
+  row when the heading of its own article names the Freight Transportation
+  Services Index and a span of months ending at the target month, and every row
+  is a month and a number. A test reads 136.4 for October 2026 from the
+  retained page. The layout with a `Month`, `Freight TSI` header row is still
+  accepted. No record, forecast or figure changes.
+
 ### 2026-12-24, one capture attempt of a BTS bulletin
 
 * `tools/capture_bts_release.py` was run once on the October 2026 Freight TSI

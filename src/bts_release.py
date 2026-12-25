@@ -384,10 +384,13 @@ def inspect_release(raw, url):
         rows = [node for node in nodes if node.tag == "tr" and _inside(node, table)]
         if not rows:
             continue
-        headers = _cells(rows[0])
-        if headers != ["Month", "Freight TSI"]:
+        if _cells(rows[0]) == ["Month", "Freight TSI"]:
+            data_rows = rows[1:]
+        elif _is_titled_series(nodes, table, rows, target):
+            data_rows = rows
+        else:
             continue
-        for row in rows[1:]:
+        for row in data_rows:
             cells = _cells(row)
             if cells and cells[0] == label:
                 if len(cells) != 2 or not re.fullmatch(r"\d+(?:\.\d+)?", cells[1]):
@@ -467,6 +470,37 @@ def inspect_release(raw, url):
     if len(json.dumps(facts, allow_nan=False).encode()) > MAX_JSON_BYTES:
         raise ValueError("extracted bulletin facts exceed the output byte bound")
     return facts
+
+
+def _is_titled_series(nodes, table, rows, target):
+    """A monthly table with no header row, named by the heading of its article.
+
+    BTS pages place the Freight series in an article of its own, and its heading
+    gives the series and the span of months. The span has to end at the target.
+    """
+    article = table.parent
+    while article is not None and article.tag != "article":
+        article = article.parent
+    if article is None:
+        return False
+    titles = [
+        " ".join(node.text().split())
+        for node in nodes
+        if node.tag == "h2" and _inside(node, article)
+    ]
+    ending = f"{MONTHS[int(target[5:]) - 1]} {target[:4]}"
+    if len(titles) != 1 or not re.fullmatch(
+        rf"Freight Transportation Services Index, [A-Z][a-z]+ \d{{4}} - {ending}",
+        titles[0],
+    ):
+        return False
+    months = "|".join(value[:3] for value in MONTHS)
+    return all(
+        len(cells) == 2
+        and re.fullmatch(rf"(?:{months})-\d{{2}}", cells[0])
+        and re.fullmatch(r"\d+(?:\.\d+)?", cells[1])
+        for cells in map(_cells, rows)
+    )
 
 
 def _inside(node, ancestor):
