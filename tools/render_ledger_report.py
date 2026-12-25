@@ -168,8 +168,8 @@ def render_outputs(path: Path | None = None):
             f"Policy <code translate='no'>{escape(cohort['policy_id'])}</code>.</li>"
         )
     outside = (
-        "Real records committed in the repository are listed below and are not "
-        "counted in that saved view. "
+        "Real records committed in the repository without an outcome are listed "
+        "below and are not counted in that saved view. "
         if committed and not counts["real_issuance"]
         else ""
     )

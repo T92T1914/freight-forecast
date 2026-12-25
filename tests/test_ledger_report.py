@@ -71,6 +71,7 @@ def test_report_shows_future_horizon_and_availability_without_inventing_publicat
     assert "<td>2026-11</td><td>2026-08</td><td>3</td><td>forecast</td>" in page
     assert "Observed availability only" in page
     assert "not their exact first publication time" in page
+    assert "are not counted in that saved view" not in page
     assert output["ledger.json"] == raw
 
 
@@ -93,4 +94,4 @@ def test_lead_count_says_the_committed_records_are_outside_it():
     page = render_outputs()["ledger.html"].decode()
     lead = page.split("<p class='lead'>")[1].split("</p>")[0]
     assert "0 real issued predictions" in lead
-    assert "committed in the repository are listed below" in lead
+    assert "committed in the repository without an outcome are listed below" in lead
