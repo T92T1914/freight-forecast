@@ -812,13 +812,19 @@ def test_headerless_table_is_refused_when_it_is_not_the_titled_series(old, new):
 
 
 def test_headerless_table_cannot_borrow_the_title_of_a_nested_article():
-    stray = b"<table><tr><td>Oct-26</td><td>128.2</td></tr></table>"
+    # Every titled month, so only the article check can refuse this table.
+    rows = "".join(
+        f"<tr><td>{release.MONTHS[month % 12][:3]}-{month // 12 % 100}</td>"
+        "<td>128.2</td></tr>"
+        for month in range(2023 * 12 + 9, 2026 * 12 + 10)
+    )
+    stray = f"<table>{rows}</table>".encode()
     raw = RETAINED.replace(b"<h2><strong>Analysis:", stray + b"<h2><strong>Analysis:")
     raw = raw.replace(b"<h2><strong>Analysis:</strong></h2>", b"")
     raw = raw.replace(b"<h2>Revisions:</h2>", b"")
     assert b"<h2>Revisions:</h2>" not in raw and stray in raw
     # The real table is made unreadable, so only the stray table could answer.
-    raw = raw.replace(b">Sep-26<", b">Sept-26<")
+    raw = raw.replace(b'col_0">Sep-26<', b'col_0">Sept-26<')
     with pytest.raises(ValueError, match="Freight target row"):
         release.inspect_release(raw, RETAINED_URL)
 
