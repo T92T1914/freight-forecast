@@ -167,6 +167,12 @@ def render_outputs(path: Path | None = None):
             f"seasonal baseline {escape(mae['seasonal_naive'])}. "
             f"Policy <code translate='no'>{escape(cohort['policy_id'])}</code>.</li>"
         )
+    outside = (
+        "Real records committed in the repository are listed below and are not "
+        "counted in that saved view. "
+        if committed and not counts["real_issuance"]
+        else ""
+    )
     page = (
         "<!doctype html><html lang='en'><head><meta charset='utf-8'>"
         "<meta name='viewport' content='width=device-width, initial-scale=1'>"
@@ -185,6 +191,7 @@ def render_outputs(path: Path | None = None):
         f"This saved view contains {counts['real_issuance']} real issued predictions, "
         f"{counts['retrospective_replay']} retrospective replays and "
         f"{counts['synthetic_fixture']} synthetic workflow fixtures. "
+        f"{outside}"
         "Missing outcomes establish no prospective forecasting accuracy.</p>"
         "<p>Future forecasts, elapsed-period nowcasts and retrospective replays "
         "have separate classifications. Latest revised BTS values are not "

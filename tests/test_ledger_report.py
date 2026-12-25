@@ -87,3 +87,10 @@ def test_report_lists_committed_real_records_as_awaiting_release():
     assert page.count("<td>Awaiting release</td>") >= 2
     assert "No records in this category" not in page
     assert output["ledger.json"] == (ROOT / "docs/ledger-fixture.json").read_bytes()
+
+
+def test_lead_count_says_the_committed_records_are_outside_it():
+    page = render_outputs()["ledger.html"].decode()
+    lead = page.split("<p class='lead'>")[1].split("</p>")[0]
+    assert "0 real issued predictions" in lead
+    assert "committed in the repository are listed below" in lead
