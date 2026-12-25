@@ -1,0 +1,31 @@
+{
+  "status": "failed",
+  "error_type": "ValueError",
+  "error": "Freight target row is missing or ambiguous",
+  "details": {
+    "schema_version": 1,
+    "source_url": "https://www.bts.gov/newsroom/october-2026-freight-transportation-services-index-tsi-fell-12-september-2026-rose-22",
+    "body_complete": true,
+    "representation": "HTTP entity body bytes after transfer framing, no decompression",
+    "timeout_seconds": 15,
+    "maximum_body_bytes": 2097152,
+    "maximum_redirects": 2,
+    "started_at": "2026-12-25T01:39:04.866217+00:00",
+    "http_status": 200,
+    "resolved_url": "https://www.bts.gov/newsroom/october-2026-freight-transportation-services-index-tsi-fell-12-september-2026-rose-22",
+    "redirects": [],
+    "response_headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Encoding": "",
+      "Content-Length": "",
+      "Date": "Fri, 25 Dec 2026 01:39:04 GMT",
+      "Last-Modified": "Wed, 23 Dec 2026 15:57:39 GMT",
+      "ETag": "\"1798041459-gzip\"",
+      "Content-Language": "en",
+      "Location": ""
+    },
+    "retrieved_at": "2026-12-25T01:39:05.292360+00:00",
+    "bytes": 117152,
+    "sha256": "db5f33440b1bd0588586faa1dd648814077510fc549f21937601382e8b6143a7"
+  }
+}

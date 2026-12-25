@@ -7,6 +7,15 @@ and its release run stopped at the consumer check. The entry of December 19 has 
 
 ## [Unreleased]
 
+### 2026-12-24, one capture attempt of a BTS bulletin
+
+* `tools/capture_bts_release.py` was run once on the October 2026 Freight TSI
+  release. BTS answered with HTTP 200 and the whole page, and the parser then
+  refused it with `Freight target row is missing or ambiguous`. The series table
+  on that page starts with data and has no `Month`, `Freight TSI` header row.
+  The attempt is retained under `data/bts-captures/2026-10/`. It scores no
+  record.
+
 ### 2026-12-24, the ledger page lists the real records
 
 * The public ledger page and the README name the December 2026 and January 2027
