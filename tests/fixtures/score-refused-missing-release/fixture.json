@@ -1,0 +1,16 @@
+{
+  "description": "Synthetic. No release was captured before the window closed",
+  "now": "2026-12-10T15:00:00+00:00",
+  "target_month": "2026-09",
+  "records": {
+    "2026-09-outlook": "../score-release/2026-09-outlook.json"
+  },
+  "captures": {
+    "schedule-2026": "../score-refused-late-capture/schedule-2026"
+  },
+  "lost": [
+    "2026-05",
+    "2026-06"
+  ],
+  "refused_by": "no-first-release"
+}

@@ -1,0 +1,19 @@
+{
+  "description": "Synthetic. The release is captured the day after it appears",
+  "now": "2026-11-13T15:00:00+00:00",
+  "target_month": "2026-09",
+  "records": {
+    "2026-08-outlook": "2026-08-outlook.json",
+    "2026-09-outlook": "2026-09-outlook.json",
+    "2026-09-outlook-again": "2026-09-outlook-again.json",
+    "2026-10-outlook": "2026-10-outlook.json"
+  },
+  "captures": {
+    "release-2026-09": "release-2026-09",
+    "schedule-2026": "schedule-2026"
+  },
+  "lost": [
+    "2026-05",
+    "2026-06"
+  ]
+}

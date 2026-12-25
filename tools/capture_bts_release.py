@@ -1,4 +1,4 @@
-"""Capture a bulletin or prepare an outcome for separate read only ledger review."""
+"""Capture a bulletin or schedule, or prepare an outcome for separate review."""
 
 import argparse
 import sys
@@ -8,6 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.bts_release import (  # noqa: E402
     capture_release,
+    capture_schedule,
     inspect_metadata,
     prepare_candidate,
 )
@@ -29,6 +30,13 @@ def main(argv=None):
     capture = commands.add_parser("capture", help="one fixed official monthly bulletin")
     capture.add_argument("--url", required=True)
     capture.add_argument(
+        "--output", type=Path, required=True, help="new attempt directory"
+    )
+    schedule = commands.add_parser(
+        "capture-schedule", help="one yearly release schedule page"
+    )
+    schedule.add_argument("--url", required=True)
+    schedule.add_argument(
         "--output", type=Path, required=True, help="new attempt directory"
     )
     prepare = commands.add_parser("prepare", help="freeze a candidate, never append it")
@@ -59,6 +67,12 @@ def main(argv=None):
             result = capture_release(args.url, args.output)
             print(
                 f"Captured bulletin for review in {args.output}. No outcome admitted."
+            )
+        elif args.command == "capture-schedule":
+            capture_schedule(args.url, args.output)
+            print(
+                f"Captured schedule in {args.output}. "
+                "A planned date does not prove a release."
             )
         elif args.command == "inspect-metadata":
             inspect_metadata(args.capture, args.output)

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "source_url": "https://www.bts.gov/newsroom/september-2026-freight-transportation-services-index-tsi-synthetic-fixture",
+  "body_complete": true,
+  "representation": "HTTP entity body bytes after transfer framing, no decompression",
+  "timeout_seconds": 15,
+  "maximum_body_bytes": 2097152,
+  "maximum_redirects": 2,
+  "started_at": "2026-08-17T11:00:00+00:00",
+  "http_status": 200,
+  "resolved_url": "https://www.bts.gov/newsroom/september-2026-freight-transportation-services-index-tsi-synthetic-fixture",
+  "redirects": [],
+  "response_headers": {
+    "Content-Type": "text/html; charset=utf-8",
+    "Content-Encoding": "",
+    "Content-Length": "",
+    "Date": "",
+    "Last-Modified": "",
+    "ETag": "",
+    "Content-Language": "",
+    "Location": ""
+  },
+  "retrieved_at": "2026-08-17T11:00:00+00:00",
+  "status": "captured_for_review",
+  "bytes": 590,
+  "sha256": "362d66577d306a7bd9fec7e54b394ab2bcb8d7b95a4eb8f3a1d0523be21291db",
+  "decoded_charset": "utf-8",
+  "capture_id": "5432c14887a7acb303af6d6dd779e553759e88c96a65bf8f8590bec5f0e9282e"
+}

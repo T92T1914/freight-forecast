@@ -449,7 +449,9 @@ December 2026 and was issued on November 16, 2026. It sits in
 December 16, 2026 and sits in `data/ledger/2027-01-outlook/`. Neither has an
 outcome. The December record can first be scored with the BTS release scheduled
 for February 10, 2027 and the January record with the one scheduled for March
-10, 2027.
+10, 2027. The [scoring command](docs/prospective-ledger.md#score-a-record),
+`python -m src.ledger_score`, reads the outcome from a capture of the BTS release
+for that month and refuses one taken after the next release.
 
 ## Serving performance
 

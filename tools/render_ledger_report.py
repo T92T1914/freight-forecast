@@ -13,53 +13,116 @@ except ImportError:
 FIRST_SCORABLE = {"2026-12": "2027-02-10", "2027-01": "2027-03-10"}
 
 
-def _committed_records():
-    """Real records committed under data/ledger that hold no outcome."""
+STATES = {
+    "scored": "Scored",
+    "pending": "Awaiting release",
+    "missing": "No first release captured",
+    "excluded": "Excluded",
+    "repeat": "Repeat",
+}
+
+
+def _committed_records(data):
+    """Each unobserved real record with its scorecard row, or None without one."""
+    saved = data / "ledger-scores/scorecard.json"
+    rows = json.loads(saved.read_bytes())["records"] if saved.exists() else []
+    scores = {row["record"]: row for row in rows}
     records = []
-    for path in sorted((ROOT / "data/ledger").glob("*/ledger.json")):
+    for path in sorted((data / "ledger").glob("*/ledger.json")):
         for row in json.loads(path.read_bytes())["rows"]:
             issued = row["issuance"]
             if (
                 issued["evidence_kind"] == "real_issuance"
                 and row["status"] == "unobserved"
             ):
-                records.append(issued)
+                records.append((issued, scores.get(path.parent.name)))
     return records
 
 
+def _scored(records):
+    return sum(row is not None and row["state"] == "scored" for _, row in records)
+
+
+def _first_score(issued, row):
+    planned = row["window"]["opens"] if row and row["window"] else None
+    return planned or FIRST_SCORABLE.get(issued["target_month"]) or "Not yet declared"
+
+
 def _committed_table(records, escape):
-    body = "".join(
-        "<tr>"
-        + "".join(
-            f"<td>{escape(item)}</td>"
-            for item in (
-                issued["target_month"],
-                "Awaiting release",
-                FIRST_SCORABLE.get(issued["target_month"], "Not yet declared"),
-                issued["prediction"],
-                issued["seasonal_naive"],
-                issued["issued_at"],
-            )
+    scored = _scored(records)
+    headers = [
+        "Target",
+        "Status",
+        "Scheduled first score",
+        "Prediction",
+        "Same month last year",
+        "Issued",
+    ]
+    outcome = "None has an outcome, so no prospective accuracy is established."
+    if scored:
+        headers += ["First release", "Prediction error", "Same month last year error"]
+        outcome = (
+            f"{scored} of {len(records)} scored against the first BTS release of its "
+            "month. Each error is an absolute difference. No significance test runs "
+            "before 24 records are scored."
         )
-        + "</tr>"
-        for issued in records
-    )
+    body = ""
+    for issued, row in records:
+        cells = [
+            issued["target_month"],
+            STATES[row["state"]] if row else STATES["pending"],
+            _first_score(issued, row),
+            issued["prediction"],
+            issued["seasonal_naive"],
+            issued["issued_at"],
+        ]
+        if scored:
+            score = row["score"] if row else None
+            cells += [
+                score[name] if score else "Not scored"
+                for name in (
+                    "first_release",
+                    "absolute_error",
+                    "same_month_last_year_absolute_error",
+                )
+            ]
+        body += "<tr>" + "".join(f"<td>{escape(cell)}</td>" for cell in cells) + "</tr>"
     return (
         "<p>These records are committed in the repository under "
-        "<code translate='no'>data/ledger/</code>. None has an outcome, so no "
-        "prospective accuracy is established. They are not part of the download "
+        f"<code translate='no'>data/ledger/</code>. {outcome} "
+        "They are not part of the download "
         "below. Index points, 2000 average equal to 100.</p>"
         "<div class='table-wrap' tabindex='0' role='region' "
         "aria-label='Committed records'>"
         "<table><caption>Committed real records</caption><thead><tr>"
-        "<th scope='col'>Target</th><th scope='col'>Status</th>"
-        "<th scope='col'>Scheduled first score</th><th scope='col'>Prediction</th>"
-        "<th scope='col'>Same month last year</th><th scope='col'>Issued</th>"
-        "</tr></thead><tbody>" + body + "</tbody></table></div>"
+        + "".join(f"<th scope='col'>{name}</th>" for name in headers)
+        + "</tr></thead><tbody>"
+        + body
+        + "</tbody></table></div>"
     )
 
 
-def render_outputs(path: Path | None = None):
+def _outside_the_view(scored, total):
+    """Say where the committed records are, since the saved view counts none."""
+    count = f"{scored} record" + ("" if scored == 1 else "s")
+    if scored == total:
+        return (
+            f"{count.replace('record', 'real record')} with a first release score "
+            f"{'is' if scored == 1 else 'are'} listed below and not counted in that "
+            "saved view. "
+        )
+    return (
+        "Real records committed in the repository without an outcome are listed "
+        "below and are not counted in that saved view. "
+    ) + (
+        f"{count} with a first release score {'is' if scored == 1 else 'are'} listed "
+        "with them. "
+        if scored
+        else ""
+    )
+
+
+def render_outputs(path: Path | None = None, data: Path = ROOT / "data"):
     path = path or ROOT / "docs/ledger-fixture.json"
     raw = path.read_bytes()
     result = json.loads(raw)
@@ -76,7 +139,7 @@ def render_outputs(path: Path | None = None):
     }
     if len(kinds) != sum(counts.values()):
         raise ValueError("unknown evidence kind in saved ledger view")
-    committed = _committed_records()
+    committed = _committed_records(data)
     sections = []
     for kind, title in (
         ("real_issuance", "Real issued predictions"),
@@ -167,12 +230,9 @@ def render_outputs(path: Path | None = None):
             f"seasonal baseline {escape(mae['seasonal_naive'])}. "
             f"Policy <code translate='no'>{escape(cohort['policy_id'])}</code>.</li>"
         )
-    outside = (
-        "Real records committed in the repository without an outcome are listed "
-        "below and are not counted in that saved view. "
-        if committed and not counts["real_issuance"]
-        else ""
-    )
+    outside = ""
+    if committed and not counts["real_issuance"]:
+        outside = _outside_the_view(_scored(committed), len(committed))
     page = (
         "<!doctype html><html lang='en'><head><meta charset='utf-8'>"
         "<meta name='viewport' content='width=device-width, initial-scale=1'>"

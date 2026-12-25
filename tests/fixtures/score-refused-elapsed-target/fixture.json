@@ -1,0 +1,17 @@
+{
+  "description": "Synthetic. The record was issued after September ended",
+  "now": "2026-11-13T15:00:00+00:00",
+  "target_month": "2026-09",
+  "records": {
+    "2026-09-nowcast": "2026-09-nowcast.json"
+  },
+  "captures": {
+    "release-2026-09": "../score-release/release-2026-09",
+    "schedule-2026": "../score-release/schedule-2026"
+  },
+  "lost": [
+    "2026-05",
+    "2026-06"
+  ],
+  "refused_by": "target-ended-at-issue"
+}

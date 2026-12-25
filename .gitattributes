@@ -17,3 +17,7 @@ data/ledger/** -text
 
 # Retained BTS bulletin captures keep their exact bytes.
 data/bts-captures/** -text
+
+# Scores keep the bytes the command wrote, and scoring fixtures are hashed.
+data/ledger-scores/** -text
+tests/fixtures/score-*/** -text

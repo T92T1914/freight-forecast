@@ -1,6 +1,7 @@
 """The reading view does not turn fixtures or unknown outcomes into live evidence."""
 
 import json
+import shutil
 from copy import deepcopy
 
 from tools.presentation import ROOT
@@ -95,3 +96,101 @@ def test_lead_count_says_the_committed_records_are_outside_it():
     lead = page.split("<p class='lead'>")[1].split("</p>")[0]
     assert "0 real issued predictions" in lead
     assert "committed in the repository without an outcome are listed below" in lead
+
+
+def committed(tmp_path):
+    """The first two real records, copied, so later ones do not change a test."""
+    for name in ("2026-12-outlook", "2027-01-outlook"):
+        shutil.copytree(ROOT / "data/ledger" / name, tmp_path / "ledger" / name)
+    return tmp_path
+
+
+def test_public_page_lists_every_committed_record():
+    page = render_outputs()["ledger.html"].decode()
+    saved = list((ROOT / "data/ledger").glob("*/ledger.json"))
+    assert len(saved) >= 2
+    for path in saved:
+        issued = json.loads(path.read_bytes())["rows"][0]["issuance"]
+        assert f"<td>{issued['issued_at']}</td>" in page
+
+
+def test_report_reads_the_scores_from_the_saved_scorecard(tmp_path):
+    committed(tmp_path)
+    unscored = render_outputs(data=tmp_path)["ledger.html"].decode()
+    assert "None has an outcome" in unscored and "First release" not in unscored
+    (tmp_path / "ledger-scores").mkdir()
+    pending = {"state": "pending", "window": {"opens": "2027-03-10"}, "score": None}
+    # An invented December outcome.
+    scored = {
+        "state": "scored",
+        "window": {"opens": "2027-02-17"},
+        "score": {
+            "first_release": 137.3,
+            "absolute_error": 1.5,
+            "same_month_last_year_absolute_error": 0.3,
+        },
+    }
+    card = {
+        "records": [
+            {"record": "2026-12-outlook", **scored},
+            {"record": "2027-01-outlook", **pending},
+        ]
+    }
+    saved = tmp_path / "ledger-scores/scorecard.json"
+    saved.write_text(json.dumps(card))
+    page = render_outputs(data=tmp_path)["ledger.html"].decode()
+    december, january = page.split("Committed real records")[1].split("<tr>")[2:4]
+    assert "<td>Scored</td><td>2027-02-17</td>" in december
+    assert "<td>137.3</td><td>1.5</td><td>0.3</td>" in december
+    assert "<td>Awaiting release</td><td>2027-03-10</td>" in january
+    assert january.count("<td>Not scored</td>") == 3
+    assert "1 of 2 scored against the first BTS release" in page
+    assert "No significance test runs before 24 records are scored" in page
+    assert "None has an outcome" not in page
+    lead = page.split("<p class='lead'>")[1].split("</p>")[0]
+    assert "without an outcome are listed below" in lead
+    assert "1 record with a first release score is listed with them." in lead
+
+
+def test_report_shows_a_missed_release_and_a_later_record(tmp_path):
+    committed(tmp_path)
+    source = tmp_path / "ledger/2027-01-outlook/ledger.json"
+    later = json.loads(source.read_bytes())
+    later["rows"][0]["issuance"]["target_month"] = "2027-02"
+    source.write_text(json.dumps(later))
+    card = {
+        "records": [
+            {"record": name, "state": state, "window": window, "score": None}
+            for name, state, window in (
+                ("2026-12-outlook", "missing", None),
+                ("2027-01-outlook", "pending", {"opens": "2027-04-08"}),
+            )
+        ]
+    }
+    (tmp_path / "ledger-scores").mkdir()
+    (tmp_path / "ledger-scores/scorecard.json").write_text(json.dumps(card))
+    page = render_outputs(data=tmp_path)["ledger.html"].decode()
+    assert "<td>No first release captured</td><td>2027-02-10</td>" in page
+    assert "<td>2027-02</td><td>Awaiting release</td><td>2027-04-08</td>" in page
+    assert "None has an outcome" in page
+
+
+def test_lead_when_every_committed_record_is_scored(tmp_path):
+    committed(tmp_path)
+    score = {
+        "first_release": 137.3,
+        "absolute_error": 1.5,
+        "same_month_last_year_absolute_error": 0.3,
+    }
+    card = {
+        "records": [
+            {"record": name, "state": "scored", "window": None, "score": score}
+            for name in ("2026-12-outlook", "2027-01-outlook")
+        ]
+    }
+    (tmp_path / "ledger-scores").mkdir()
+    (tmp_path / "ledger-scores/scorecard.json").write_text(json.dumps(card))
+    page = render_outputs(data=tmp_path)["ledger.html"].decode()
+    lead = page.split("<p class='lead'>")[1].split("</p>")[0]
+    assert "without an outcome" not in lead
+    assert "2 real records with a first release score are listed below" in lead

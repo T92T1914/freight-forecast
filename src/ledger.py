@@ -936,7 +936,9 @@ def main():
                 "reserving a key. Saved observation sources and values are also "
                 "rechecked at their original recording clocks. A later append "
                 "performs its own admission. Exact publication timing is required "
-                "for an observed value. Date only evidence remains outside the ledger."
+                "for an observed value, with one declared exception. When a release "
+                "shows only a date, src.ledger_score records 00:00 US Eastern on it "
+                "and labels that instant a lower bound."
             )
         action.add_argument("--key", required=True)
         action.add_argument("--record", type=Path, required=True)

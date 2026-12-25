@@ -1,4 +1,4 @@
-"""Capture one official bulletin and prepare a separately reviewed outcome."""
+"""Capture one official BTS page and prepare a separately reviewed outcome."""
 
 import hashlib
 import json
@@ -11,11 +11,18 @@ from datetime import UTC, datetime, timedelta, timezone
 from html.parser import HTMLParser
 from http.client import IncompleteRead
 from pathlib import Path
+from typing import NamedTuple
 from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-from src.ledger import MAX_RECORD_BYTES, SERIES, UNITS, validate_issuance
+from src.ledger import (
+    MAX_RECORD_BYTES,
+    SERIES,
+    UNITS,
+    _shift_month,
+    validate_issuance,
+)
 from src.provenance import digest
 
 MONTHS = [
@@ -41,6 +48,10 @@ MAX_REDIRECTS = 2
 MAX_METADATA_LEADS = 32
 MAX_METADATA_TEXT = 2048
 REPRESENTATION = "HTTP entity body bytes after transfer framing, no decompression"
+STANDING_SENTENCE = (
+    "statistics in this release may be revised when inputs to the statistics are "
+    "corrected or updated"
+)
 LIMITATION = (
     "This checks declared consistency, not the truth of a manual declaration or "
     "the authenticity of supplied ledger history. No observation was appended."
@@ -76,14 +87,14 @@ def _text(value, maximum=600):
     return isinstance(value, str) and bool(value.strip()) and len(value) <= maximum
 
 
-def release_url(url):
-    """Accept only the declared monthly Freight newsroom route on www.bts.gov."""
+def _bts_path(url, name):
+    """The path of a plain https address on www.bts.gov."""
     if (
         not isinstance(url, str)
         or len(url) > 2048
         or any(ord(value) <= 32 or ord(value) >= 127 for value in url)
     ):
-        raise ValueError("unsupported official bulletin URL")
+        raise ValueError(f"unsupported official {name} URL")
     try:
         parsed = urlsplit(url)
         valid = (
@@ -96,28 +107,48 @@ def release_url(url):
             and not parsed.fragment
         )
     except ValueError as error:
-        raise ValueError("unsupported official bulletin URL") from error
+        raise ValueError(f"unsupported official {name} URL") from error
+    if not valid:
+        raise ValueError(f"unsupported official {name} URL")
+    return parsed.path
+
+
+def release_url(url):
+    """Accept only the declared monthly Freight newsroom route on www.bts.gov."""
+    path = _bts_path(url, "bulletin")
     match = re.fullmatch(
         r"/newsroom/("
         + "|".join(value.lower() for value in MONTHS)
         + r")-(20\d{2})-freight-transportation-services-index-tsi-[a-z0-9-]{1,240}",
-        parsed.path,
+        path,
     )
-    if not valid or match is None:
+    if match is None:
         raise ValueError("unsupported official bulletin URL")
     month = MONTHS.index(match[1].capitalize()) + 1
-    return f"{match[2]}-{month:02}", parsed.path
+    return f"{match[2]}-{month:02}", path
+
+
+def schedule_url(url):
+    """Accept only the yearly index release schedule route on www.bts.gov."""
+    path = _bts_path(url, "schedule")
+    match = re.fullmatch(
+        r"/newsroom/transportation-services-index(?:-(20\d{2}))?-release-schedule", path
+    )
+    if match is None:
+        raise ValueError("unsupported official schedule URL")
+    return match[1], path
 
 
 class _Redirects(HTTPRedirectHandler):
-    def __init__(self, url):
+    def __init__(self, url, route=release_url):
         super().__init__()
-        self.path = release_url(url)[1]
+        self.route = route
+        self.path = route(url)[1]
         self.followed = []
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         try:
-            allowed = release_url(newurl)[1] == self.path
+            allowed = self.route(newurl)[1] == self.path
         except ValueError:
             allowed = False
         if not allowed or len(self.followed) >= MAX_REDIRECTS:
@@ -325,13 +356,7 @@ def inspect_release(raw, url):
     target, path = release_url(url)
     if not isinstance(raw, bytes) or len(raw) > MAX_BODY_BYTES:
         raise ValueError("bulletin body exceeds the parser byte bound")
-    text = raw.decode("utf-8", errors="strict")
-    if not re.search(r"</html>\s*$", text, re.IGNORECASE):
-        raise ValueError("bulletin HTML is incomplete or unsupported")
-    document = _Document()
-    document.feed(text)
-    document.close()
-    nodes = document.elements
+    nodes = _parsed(raw, "bulletin").elements
     headings = [
         node
         for node in nodes
@@ -564,6 +589,107 @@ def _cells(row):
     ]
 
 
+def inspect_schedule(raw, url):
+    """Extract the planned release dates of a BTS index schedule page."""
+    year, _ = schedule_url(url)
+    if not isinstance(raw, bytes) or len(raw) > MAX_BODY_BYTES:
+        raise ValueError("schedule body exceeds the parser byte bound")
+    nodes = _parsed(raw, "schedule").elements
+    headings = [
+        " ".join(node.text().split())
+        for node in nodes
+        if node.tag == "h1" and "Release Schedule" in node.text()
+    ]
+    title = r"Transportation Services Index (20\d{2}) Release Schedule"
+    match = re.fullmatch(title, headings[0]) if len(headings) == 1 else None
+    if match is None or year not in (None, match[1]):
+        raise ValueError("headline does not identify the requested schedule")
+    tables = []
+    for table in (node for node in nodes if node.tag == "table"):
+        rows = [
+            _cells(node) for node in nodes if node.tag == "tr" and _inside(node, table)
+        ]
+        if rows and rows[0] == ["Data Period", "Release Date", "Time"]:
+            tables.append(rows[1:])
+    if len(tables) != 1 or not tables[0]:
+        raise ValueError("schedule table is missing or ambiguous")
+    releases = []
+    for cells in tables[0]:
+        if len(cells) != 3:
+            raise ValueError("schedule row is unsupported")
+        try:
+            period = datetime.strptime(cells[0], "%B %Y")
+            planned = datetime.strptime(cells[1], "%A, %B %d, %Y")
+        except ValueError as error:
+            raise ValueError("schedule row is unsupported") from error
+        if planned.strftime("%A") != cells[1].split(",")[0]:
+            raise ValueError("schedule weekday conflicts with its date")
+        releases.append(
+            {
+                "data_period": period.strftime("%Y-%m"),
+                "release_date": planned.date().isoformat(),
+                "planned_time": cells[2][:64],
+            }
+        )
+    for earlier, later in zip(releases, releases[1:], strict=False):
+        if (
+            _shift_month(earlier["data_period"], 1) != later["data_period"]
+            or earlier["release_date"] >= later["release_date"]
+        ):
+            raise ValueError("schedule rows are not consecutive months in order")
+    if any(row["release_date"][:7] <= row["data_period"] for row in releases):
+        raise ValueError("schedule plans a release before its month ended")
+    return {
+        "schema_version": 1,
+        "source_sha256": _sha(raw),
+        "headline": headings[0],
+        "releases": releases,
+        "limitation": (
+            "A planned date and time do not prove that a release occurred. The page "
+            "states no time zone."
+        ),
+    }
+
+
+def linked_releases(raw):
+    """The target months of every Freight bulletin a page links to."""
+    months = set()
+    for node in _parsed(raw, "bulletin").elements:
+        href = node.attrs.get("href") if node.tag == "a" else None
+        if href and href.startswith("/"):
+            href = "https://www.bts.gov" + href
+        with suppress(ValueError):
+            months.add(release_url(href)[0])
+    return sorted(months)
+
+
+def correction_wording(raw):
+    """Every phrase on a bulletin that could say the page itself was changed.
+
+    Words alone cannot tell a correction of this page from the revisions of earlier
+    months that each bulletin describes, so a person has to read what is found. One
+    standing sentence, the same on every bulletin, is left out.
+    """
+    text = " ".join(_parsed(raw, "bulletin").root.text().split())
+    words = (
+        r"\b(?:correct|errat|revis|updat|replac|supersed|amend|withdr|retract"
+        r"|re-?(?:issu|releas|publish)).{0,80}"
+    )
+    found = re.findall(words, text.replace(STANDING_SENTENCE, ""), re.IGNORECASE)
+    return list(dict.fromkeys(found))
+
+
+def _parsed(raw, name):
+    """A bounded parse of complete UTF-8 HTML."""
+    text = raw.decode("utf-8", errors="strict")
+    if not re.search(r"</html>\s*$", text, re.IGNORECASE):
+        raise ValueError(f"{name} HTML is incomplete or unsupported")
+    document = _Document()
+    document.feed(text)
+    document.close()
+    return document
+
+
 def _json(raw):
     def unique(pairs):
         value = {}
@@ -623,7 +749,30 @@ def _failed(output, error, details):
         )
 
 
+class _Page(NamedTuple):
+    """One supported kind of BTS page: its route, its parser and its facts file."""
+
+    name: str
+    route: object
+    inspect: object
+    facts_file: str
+
+
+BULLETIN = _Page("bulletin", release_url, inspect_release, "release.json")
+SCHEDULE = _Page("schedule", schedule_url, inspect_schedule, "schedule.json")
+
+
 def capture_release(url, output, *, clock=lambda: datetime.now(UTC), open_url=None):
+    """Retain one monthly bulletin with its displayed facts."""
+    return _capture(BULLETIN, url, output, clock, open_url)
+
+
+def capture_schedule(url, output, *, clock=lambda: datetime.now(UTC), open_url=None):
+    """Retain one yearly release schedule with its planned dates."""
+    return _capture(SCHEDULE, url, output, clock, open_url)
+
+
+def _capture(page, url, output, clock, open_url):
     """Retain bounded response bytes in a new directory, including failed attempts.
 
     Socket and between-read deadlines are finite controls, not a hard whole-command SLA.
@@ -642,9 +791,9 @@ def capture_release(url, output, *, clock=lambda: datetime.now(UTC), open_url=No
     }
     content = bytearray()
     try:
-        _, expected_path = release_url(url)
+        _, expected_path = page.route(url)
         receipt["started_at"] = _clock(clock).isoformat()
-        redirects = _Redirects(url)
+        redirects = _Redirects(url, page.route)
         opener = open_url or build_opener(redirects).open
         request = Request(
             url,
@@ -707,25 +856,27 @@ def capture_release(url, output, *, clock=lambda: datetime.now(UTC), open_url=No
             if transport_error is not None:
                 raise transport_error
             if response.status != 200:
-                raise ValueError("official bulletin must have HTTP status 200")
-            if release_url(response.geturl())[1] != expected_path:
-                raise ValueError("response URL conflicts with the requested bulletin")
+                raise ValueError(f"official {page.name} must have HTTP status 200")
+            if page.route(response.geturl())[1] != expected_path:
+                raise ValueError(
+                    f"response URL conflicts with the requested {page.name}"
+                )
             if response.headers.get_content_type() != "text/html":
-                raise ValueError("official bulletin must declare text/html")
+                raise ValueError(f"official {page.name} must declare text/html")
             if (
                 response.headers.get("Content-Encoding", "identity").lower()
                 != "identity"
             ):
                 raise ValueError("compressed response is outside this capture contract")
             if response.headers.get_content_charset() not in ("utf-8", "utf8"):
-                raise ValueError("official bulletin must declare UTF-8")
+                raise ValueError(f"official {page.name} must declare UTF-8")
         receipt["retrieved_at"] = _clock(clock).isoformat()
         if _time(receipt["retrieved_at"]) < _time(receipt["started_at"]):
             raise ValueError("retrieval clock precedes request start")
         raw = bytes(content)
-        facts = inspect_release(raw, url)
+        facts = page.inspect(raw, url)
         if _read(output / "body.bin", MAX_BODY_BYTES) != raw:
-            raise ValueError("retained bulletin bytes changed before completion")
+            raise ValueError(f"retained {page.name} bytes changed before completion")
         receipt.update(
             {
                 "status": "captured_for_review",
@@ -735,7 +886,7 @@ def capture_release(url, output, *, clock=lambda: datetime.now(UTC), open_url=No
             }
         )
         receipt["capture_id"] = digest(receipt)
-        _write_json(output / "release.json", facts)
+        _write_json(output / page.facts_file, facts)
         _write_json(output / "capture.json", receipt)
         return receipt
     except BaseException as error:
@@ -750,7 +901,13 @@ def load_capture(path):
     return receipt, facts
 
 
-def _capture_buffers(path):
+def load_schedule(path):
+    """Recheck a saved schedule copy and reparse the same retained bytes."""
+    receipt, facts, _ = _capture_buffers(path, SCHEDULE)
+    return receipt, facts
+
+
+def _capture_buffers(path, page=BULLETIN):
     """Keep the exact buffers that passed the established capture validation."""
     path = Path(path)
     buffers = {}
@@ -775,18 +932,18 @@ def _capture_buffers(path):
     ):
         raise ValueError("capture is not a completed supported response")
     if (
-        release_url(receipt.get("source_url"))[1]
-        != release_url(receipt.get("resolved_url"))[1]
+        page.route(receipt.get("source_url"))[1]
+        != page.route(receipt.get("resolved_url"))[1]
     ):
         raise ValueError("capture URL identities conflict")
     if _time(receipt.get("retrieved_at")) < _time(receipt.get("started_at")):
         raise ValueError("capture clocks conflict")
     raw = retained("body.bin", MAX_BODY_BYTES)
     if receipt.get("sha256") != _sha(raw) or receipt.get("bytes") != len(raw):
-        raise ValueError("retained bulletin bytes do not match the capture")
-    facts = inspect_release(raw, receipt["source_url"])
-    if _json(retained("release.json", MAX_JSON_BYTES)) != facts:
-        raise ValueError("saved bulletin facts differ from retained source bytes")
+        raise ValueError(f"retained {page.name} bytes do not match the capture")
+    facts = page.inspect(raw, receipt["source_url"])
+    if _json(retained(page.facts_file, MAX_JSON_BYTES)) != facts:
+        raise ValueError(f"saved {page.name} facts differ from retained source bytes")
     return receipt, facts, buffers
 
 

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "source_sha256": "b0619dbe059d6e8441add6463988bfa57286835ae956dce4754742b2ebb51716",
+  "target_month": "2026-09",
+  "series": "bts_freight_tsi",
+  "value": 135.8,
+  "value_location": {
+    "value": 135.8,
+    "line": 10,
+    "table_id": null,
+    "row_label": "Sep-26"
+  },
+  "headline": "September 2026 Freight Transportation Services Index (TSI)",
+  "bulletin_id": "BTS 26-8",
+  "displayed_bulletin_date": {
+    "date": "2026-08-10",
+    "precision": "day",
+    "timezone": null,
+    "line": 6
+  },
+  "units": null,
+  "unit_basis": "The index base needs separately reviewed evidence.",
+  "publication_verified": false,
+  "first_release_verified": false,
+  "metadata_leads": [],
+  "link_leads": [],
+  "mutable_release_warning": [],
+  "limitation": "Displayed date, metadata and retrieval do not prove original publication or first vintage."
+}

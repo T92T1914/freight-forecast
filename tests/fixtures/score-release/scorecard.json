@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "synthetic_fixture",
+  "protocol": "docs/prospective-ledger.md#scoring-protocol",
+  "as_of": "2026-11-13T15:00:00+00:00",
+  "outcome_policy": "first_release",
+  "issuance_policy": "earliest issuance not excluded for each series, units, target month, product and policy",
+  "units": "index_points_2000_average_100",
+  "counts": {
+    "committed": 4,
+    "excluded": 0,
+    "repeat": 1,
+    "scored": 1,
+    "pending": 1,
+    "missing": 1,
+    "lost": 2
+  },
+  "records": [
+    {
+      "record": "2026-08-outlook",
+      "issuance_id": "c9f1cdddac9cd095db5609d8f9978254329828256953f5dab2513ba44f0692a2",
+      "target_month": "2026-08",
+      "issued_at": "2026-07-20T12:00:00+00:00",
+      "prediction": 130.0,
+      "same_month_last_year": 125.0,
+      "state": "missing",
+      "window": {
+        "opens": "2026-10-14",
+        "closes": "2026-11-12"
+      },
+      "reason": "no-first-release: no completed capture of the 2026-08 release is retained, and the 2026-09 release holds only a revision",
+      "score": null
+    },
+    {
+      "record": "2026-09-outlook",
+      "issuance_id": "592b05117547ad124f12f751b91f2ad8810e31fdaa1fff35ef8be82f993be922",
+      "target_month": "2026-09",
+      "issued_at": "2026-08-17T12:00:00+00:00",
+      "prediction": 130.0,
+      "same_month_last_year": 125.0,
+      "state": "scored",
+      "window": {
+        "opens": "2026-11-12",
+        "closes": "2026-12-09"
+      },
+      "reason": null,
+      "score": {
+        "first_release": 135.8,
+        "absolute_error": 5.8,
+        "same_month_last_year_absolute_error": 10.8,
+        "published_at": "2026-11-12T00:00:00-05:00",
+        "published_at_is_lower_bound": true,
+        "retrieved_at": "2026-11-13T15:00:00+00:00",
+        "observation_id": "73eeb4006133f8670a672709c852a95ffc2bfdd41e44defc13afd3e9a62d0613",
+        "capture": "release-2026-09",
+        "capture_id": "17dfb3bec3726626952ede927020f133fb5759dcc86748d41ad41e8d1689965d",
+        "schedule": "schedule-2026",
+        "schedule_capture_id": "5a99f90fa7d6ed45a6adbf9c3d24d8e9f5fc2fd0773d7c6ccd342e2fc518c589"
+      }
+    },
+    {
+      "record": "2026-09-outlook-again",
+      "issuance_id": "5e61f100a1430c8fd698f32957eb80af145cdc37c31514952387a3202a6729f0",
+      "target_month": "2026-09",
+      "issued_at": "2026-08-18T12:00:00+00:00",
+      "prediction": 130.0,
+      "same_month_last_year": 125.0,
+      "state": "repeat",
+      "window": null,
+      "reason": null,
+      "score": null
+    },
+    {
+      "record": "2026-10-outlook",
+      "issuance_id": "3c4447f9907bc80cceebb598e3798062357adf2f682f367bbc300bbb2b1ffcba",
+      "target_month": "2026-10",
+      "issued_at": "2026-09-21T12:00:00+00:00",
+      "prediction": 130.0,
+      "same_month_last_year": 125.0,
+      "state": "pending",
+      "window": {
+        "opens": "2026-12-09",
+        "closes": null
+      },
+      "reason": "no-first-release: no completed capture of the 2026-10 release is retained",
+      "score": null
+    }
+  ],
+  "lost": [
+    "2026-05",
+    "2026-06"
+  ],
+  "reference": {
+    "label": "Mean three step error of the last observation in a replay, 2020 to 2025",
+    "mean_absolute_error": 2.282,
+    "source": "docs/horizon-evaluation.md",
+    "use": "A labeled reference. No test compares a record against it."
+  },
+  "significance_test": {
+    "run": false,
+    "scored": 1,
+    "minimum_scored": 24,
+    "reason": "No test runs before 24 records are scored, and the protocol has to declare the test first. A few errors cannot separate two methods, and three step outlooks issued monthly overlap."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "description": "Synthetic. The September release is captured after the October release",
+  "now": "2026-12-10T15:00:00+00:00",
+  "target_month": "2026-09",
+  "records": {
+    "2026-09-outlook": "../score-release/2026-09-outlook.json"
+  },
+  "captures": {
+    "release-2026-09": "release-2026-09",
+    "schedule-2026": "schedule-2026"
+  },
+  "lost": [
+    "2026-05",
+    "2026-06"
+  ],
+  "refused_by": "capture-outside-window"
+}
