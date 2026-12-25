@@ -72,3 +72,18 @@ def test_report_shows_future_horizon_and_availability_without_inventing_publicat
     assert "Observed availability only" in page
     assert "not their exact first publication time" in page
     assert output["ledger.json"] == raw
+
+
+def test_report_lists_committed_real_records_as_awaiting_release():
+    output = render_outputs()
+    page = output["ledger.html"].decode()
+    for target, issued, scorable in (
+        ("2026-12", "2026-11-16T17:39:01", "2027-02-10"),
+        ("2027-01", "2026-12-16T07:10:15", "2027-03-10"),
+    ):
+        assert f"<td>{target}</td>" in page
+        assert issued in page
+        assert f"<td>{scorable}</td>" in page
+    assert page.count("<td>Awaiting release</td>") >= 2
+    assert "No records in this category" not in page
+    assert output["ledger.json"] == (ROOT / "docs/ledger-fixture.json").read_bytes()

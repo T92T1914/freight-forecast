@@ -421,8 +421,9 @@ cutoffs, source vintages, later observations and explicit corrections. It keeps
 an unfavorable result without changing the serving model's promotion rule.
 The [public view](https://t92t1914.github.io/freight-forecast/ledger.html) separates
 real issuances, retrospective replays and synthetic workflow fixtures. Its
-current example contains no real issued forecast. Missing future outcomes and
-unknown first releases remain visible.
+saved example contains no real issued forecast. The page lists the real records
+committed in the repository separately, as awaiting release. Missing future
+outcomes and unknown first releases remain visible.
 
 The [official source capture](docs/source-capture.md) retains the actual CSV
 and metadata bytes before preparing a real record. A successful capture can
@@ -444,10 +445,11 @@ Neither path supplies prospective accuracy before qualified outcomes arrive.
 One real record is now issued each month and committed before its target month
 begins. The [first one](docs/prospective-ledger.md#issued-records) targets
 December 2026 and was issued on November 16, 2026. It sits in
-`data/ledger/2026-12-outlook/` and is not shown in the public reading view.
-The second targets January 2027, was issued on December 16, 2026 and sits in
-`data/ledger/2027-01-outlook/`. Nothing is scored until the February 2027
-release.
+`data/ledger/2026-12-outlook/`. The second targets January 2027, was issued on
+December 16, 2026 and sits in `data/ledger/2027-01-outlook/`. Neither has an
+outcome. The December record can first be scored with the BTS release scheduled
+for February 10, 2027 and the January record with the one scheduled for March
+10, 2027.
 
 ## Serving performance
 
