@@ -7,6 +7,14 @@ and its release run stopped at the consumer check. The entry of December 19 has 
 
 ## [Unreleased]
 
+### 2026-12-26, newer development and figure tools
+
+* `ruff` moves from 0.17.6 to 0.17.8, `pyyaml` from 6.0.4 to 6.0.5, `httpx2` from
+  2.16.2 to 2.18.2, `matplotlib` from 3.11.1 to 3.11.2 and `fonttools` from
+  4.63.0 to 4.69.1. The release notes of all five were read. PyYAML 6.0.5 fixes
+  merge key regressions of 6.0.4 and limits base 60 integer parsing. No figure
+  was redrawn and no runtime pin moved.
+
 ### 2026-12-26, a retained page gives the index base
 
 * A score needs proof of the units. A copy of the FRED page of `TSIFRGHT`, taken

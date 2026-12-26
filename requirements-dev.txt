@@ -1,9 +1,9 @@
 # Test and dev tools, needed to develop and test, never inside the serving image.
 -r requirements.txt
 pytest==9.2.0
-httpx2==2.16.2
-ruff==0.17.6
-pyyaml==6.0.4
+httpx2==2.18.2
+ruff==0.17.8
+pyyaml==6.0.5
 # The forecast comparison tests and the references their unit tests check.
 arch==9.0.0
 scipy==1.17.1
