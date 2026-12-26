@@ -7,6 +7,12 @@ and its release run stopped at the consumer check. The entry of December 19 has 
 
 ## [Unreleased]
 
+### 2026-12-26, `uvicorn` 0.58.0
+
+* `uvicorn` moves from 0.54.0 to 0.58.0. The release notes of 0.55.0 to 0.58.0
+  were read. 0.55.0 drops Python 3.10, below the 3.11 this project needs, and
+  writes the request target to the access log as the client sent it.
+
 ### 2026-12-26, `fastapi` 0.168.5
 
 * `fastapi` moves from 0.165.0 to 0.168.5. The release notes from 0.165.1 to
