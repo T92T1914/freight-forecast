@@ -307,6 +307,10 @@ units as Index 2000=100, Seasonally Adjusted. It is not a BTS page. For a
 declaration, copy it into the capture folder, name its FRED address as the `url`
 of `unit_evidence` and say in `basis` that the statement is from FRED.
 
+A secret scanner may flag a `key=` value in the copy. It is part of a link that
+FRED puts on the public page to its own ALFRED graph. The copy stays as it was
+served, because its hash covers every byte.
+
 ```sh
 python tools/capture_bts_release.py capture --url BULLETIN_ADDRESS --output data/bts-captures/2026-12
 python tools/capture_bts_release.py capture-schedule --url https://www.bts.gov/newsroom/transportation-services-index-2027-release-schedule --output data/bts-captures/2027-schedule

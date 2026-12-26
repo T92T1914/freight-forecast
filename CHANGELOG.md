@@ -7,6 +7,12 @@ and its release run stopped at the consumer check. The entry of December 19 has 
 
 ## [Unreleased]
 
+### 2026-12-26, a note on the key in the retained FRED page
+
+* `docs/prospective-ledger.md` says that the `key=` value a scanner may flag in
+  the retained page comes from FRED's own public link to its ALFRED graph. The
+  copy is unchanged.
+
 ## [0.2.0] - 2026-12-26
 
 ### 2026-12-26, `pillow` 13.0.0 for the figure tools
