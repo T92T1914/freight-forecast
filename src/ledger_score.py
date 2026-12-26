@@ -180,7 +180,8 @@ def _records(data, scores, kind, now):
         )
     names = {record.folder for record in found}
     for copy in sorted(scores.iterdir()) if scores.exists() else ():
-        if copy.is_dir() and copy.name not in names:
+        # An interrupted run can leave a hidden staging folder, which is no score.
+        if copy.is_dir() and copy.name not in names and copy.name[0] != ".":
             raise Refusal("record-changed", f"{copy.name} has a score and no record")
     selected, seen = [], set()
     for record in sorted(found, key=lambda item: _time(item.issuance["issued_at"])):
@@ -365,24 +366,20 @@ def _check_publication(release, publication, issued):
 
 def _check_wording(release, declaration):
     """Require a person to have read the page and quoted each suspicious phrase."""
-    if declaration["first_release"].get("whole_page_read") is not True:
-        raise Refusal(
-            "corrected-release",
-            "first_release has to state whole_page_read as true, once a person has "
-            "read the page and found nothing that says it was changed",
-        )
-    read = declaration["first_release"].get("wording_read")
+    evidence = declaration["first_release"]
+    read = evidence.get("wording_read")
     unread = [
         phrase
         for phrase in correction_wording(_body(release))
         if not isinstance(read, list) or phrase not in read
     ]
-    if unread:
+    if unread or evidence.get("whole_page_read") is not True:
         raise Refusal(
             "corrected-release",
-            "read these phrases on the page. If one says that the page itself was "
-            "changed, the release cannot be scored. Otherwise quote each of them "
-            f"under wording_read in first_release: {json.dumps(unread)}",
+            "a person has to read the whole page. If anything on it says that the page "
+            "was changed, the release cannot be scored. Otherwise first_release states "
+            "whole_page_read as true and quotes these phrases under wording_read: "
+            + json.dumps(unread),
         )
 
 
@@ -444,12 +441,16 @@ def _admit(record, releases, schedules, now):
     return Admission(release, schedule, closes, key, payload, candidate, lower_bound)
 
 
+def _evidence(candidate):
+    """A candidate without its clock and without the tool's own explanations."""
+    omitted = ("prepared_at", "limitation", "retry")
+    return {name: item for name, item in candidate.items() if name not in omitted}
+
+
 def _same_score(record, admission):
-    prepared = {"prepared_at": record.candidate.get("prepared_at")}
-    if record.outcome["payload"] != admission.payload or record.candidate != {
-        **admission.candidate,
-        **prepared,
-    }:
+    if record.outcome["payload"] != admission.payload or _evidence(
+        record.candidate
+    ) != _evidence(admission.candidate):
         raise Refusal(
             "score-changed",
             f"the observation in {record.folder} is not the one its capture produces",

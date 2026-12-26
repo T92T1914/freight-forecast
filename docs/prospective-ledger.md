@@ -291,7 +291,7 @@ Four steps score the December 2026 record once BTS has published its release.
    The unit proof has to be a retained copy of a source that gives the index
    base. `whole_page_read` states that a person read the whole page and found
    nothing that says it was changed, and `wording_read` quotes each phrase the
-   command found suspicious. The [synthetic declaration](../tests/fixtures/score-release/release-2026-09/review.json)
+   command finds suspicious. The first rehearsal prints those phrases. The [synthetic declaration](../tests/fixtures/score-release/release-2026-09/review.json)
    shows every field. A real one uses `reviewed_source_declaration` as its
    `evidence_scope`.
 4. Rehearse the score with `--check`, which writes nothing, and then run it.
@@ -318,10 +318,11 @@ was changed. The command prints each phrase that uses one, four on that bulletin
 No list of words is complete, so finding none proves nothing, and the declaration
 rests on a person reading the whole page.
 
-A time that the page's `meta` tags state for the release date has to be the one
-recorded. Midnight there, a `time` element and embedded JSON are not read as
-release times, because the first two can come from a date alone and the command
-does not parse the third. When the server's own clock puts a capture on a later day than the
+The command reads a release time only from a `meta` tag with publish in its `name`
+or `property`, and only when it falls on the release date, gives a UTC offset and
+is not midnight. That time then has to be the one recorded. A time in any other
+form, such as a `time` element or embedded JSON, is not read, and the release is
+recorded at the lower bound. When the server's own clock puts a capture on a later day than the
 local clock, the later day decides whether the window was open.
 
 A record stays pending until something retained shows that its window closed. That
@@ -347,7 +348,7 @@ A refusal exits 2 and prints its rule.
 | `schedule-not-retained` | No schedule copy retrieved on the day of the capture or later gives the date of the next release. |
 | `corrected-release` | The declaration does not state that the whole page was read, or does not quote a phrase that could be a correction notice. |
 | `publication-receipt` | The publication proof is not the captured bulletin. |
-| `publication-time` | The instant differs from the time in the page's `meta` tags. Without such a time, it is not 00:00 US Eastern labeled as a lower bound. |
+| `publication-time` | The instant differs from the time the command reads on the page. Without such a time, it is not 00:00 US Eastern labeled as a lower bound. |
 | `observation-review` | The declaration is missing or an existing observation check rejected it. |
 | `damaged-capture` | Retained bytes differ from their receipt, an attempt has neither a receipt nor a failure record, or its clock is in the future. |
 | `record-changed` | The events or rows of a record and its export disagree, a folder holds anything but one real record, or a score has no record. |

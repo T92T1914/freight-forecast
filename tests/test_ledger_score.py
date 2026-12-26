@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pytest
 
-from src import ledger, ledger_score
+from src import bts_release, ledger, ledger_score
 from src.bts_release import schedule_url
 from src.ledger import Ledger
 from src.provenance import digest
@@ -294,6 +294,20 @@ def test_altered_candidate_is_refused(data, field):
     refused("score-changed", card, data)
 
 
+def test_reworded_tool_text_does_not_change_a_score(data, monkeypatch):
+    capture(data)
+    score(data)
+    monkeypatch.setattr(bts_release, "LIMITATION", "Other words")
+    assert row(data)["state"] == "scored"
+
+
+def test_leftover_staging_folder_does_not_stop_the_scorecard(data):
+    capture(data)
+    score(data)
+    (data / "ledger-scores/.scoring-left").mkdir()
+    assert row(data)["state"] == "scored"
+
+
 def test_score_without_its_record_is_refused(data):
     capture(data)
     score(data)
@@ -497,7 +511,7 @@ def test_quoted_wording_lets_an_ordinary_page_through(data):
     note = b"<p>Truck tonnage was corrected for weather effects.</p><table>"
     folder = capture(data, page=PAGE.replace(b"<table>", note))
     message = refused("corrected-release", score, data)
-    phrases = json.loads(message.split("first_release: ")[1])
+    phrases = json.loads(message.split("wording_read: ")[1])
     assert len(phrases) == 1
     edit(
         folder / "review.json",
@@ -515,6 +529,18 @@ def test_a_person_has_to_state_that_the_whole_page_was_read(data, read):
         lambda saved: saved["first_release"].update(whole_page_read=read),
     )
     assert "whole_page_read" in refused("corrected-release", score, data)
+
+
+def test_one_refusal_shows_everything_a_person_has_to_declare(data):
+    folder = capture(data)
+
+    def clear(saved):
+        del saved["first_release"]["whole_page_read"]
+        del saved["first_release"]["wording_read"]
+
+    edit(folder / "review.json", clear)
+    message = refused("corrected-release", score, data)
+    assert "whole_page_read" in message and "Revisions: Earlier months" in message
 
 
 @pytest.mark.parametrize("read", [None, [], "Revisions"])

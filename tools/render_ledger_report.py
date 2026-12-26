@@ -45,6 +45,8 @@ def _scored(records):
 
 def _release_day(row):
     """The date the scorecard gives: shown by the release, or planned for it."""
+    if row and row["state"] in ("excluded", "repeat"):
+        return "Not scored"
     return (row and row["window"] and row["window"]["opens"]) or "Not retained"
 
 
@@ -60,7 +62,7 @@ def _committed_table(records, escape):
     ]
     carded = any(row is not None for _, row in records)
     if carded:
-        headers.append("BTS release date")
+        headers.append("Planned or actual release")
     outcome = "None has an outcome, so no prospective accuracy is established."
     if scored:
         headers += ["First release", "Prediction error", "Same month last year error"]

@@ -143,7 +143,8 @@ def test_report_reads_the_scores_from_the_saved_scorecard(tmp_path):
     assert "<td>Scored</td><td>2027-02-10</td>" in december
     moved = "<td>2027-02-17</td><td>137.3</td><td>1.5</td><td>0.3</td>"
     assert moved in december
-    assert "BTS release date" in page and "BTS release date" not in unscored
+    header = "Planned or actual release"
+    assert header in page and header not in unscored
     assert "<td>Awaiting release</td><td>2027-03-10</td>" in january
     assert january.count("<td>Not scored</td>") == 3
     assert "1 of 2 scored against the first BTS release" in page
