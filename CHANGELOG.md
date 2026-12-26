@@ -19,8 +19,9 @@ and its release run stopped at the consumer check. The entry of December 19 has 
   release schedule, which gives the day a scoring window closes.
 * `tools/score_fixtures.py` writes the synthetic scoring fixtures, one release
   scored on time and eight refusals.
-* The public ledger page reads the saved scorecard once one exists. It is
-  unchanged today.
+* The public ledger page reads the saved scorecard once one exists. A real record
+  that a correction excludes now stays in its table, marked as excluded. The page
+  is unchanged today.
 * The `review-observation` help text states the one case in which a release that
   shows only a date is recorded, at a labeled lower bound.
 

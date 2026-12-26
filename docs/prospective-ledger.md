@@ -291,7 +291,9 @@ Four steps score the December 2026 record once BTS has published its release.
    The unit proof has to be a retained copy of a source that gives the index
    base. `whole_page_read` states that a person read the whole page and found
    nothing that says it was changed, and `wording_read` quotes each phrase the
-   command finds suspicious. The first rehearsal prints those phrases. The [synthetic declaration](../tests/fixtures/score-release/release-2026-09/review.json)
+   command finds suspicious. Once the rest of `review.json` is written, a
+   rehearsal prints the phrases that are not quoted yet. The
+   [synthetic declaration](../tests/fixtures/score-release/release-2026-09/review.json)
    shows every field. A real one uses `reviewed_source_declaration` as its
    `evidence_scope`.
 4. Rehearse the score with `--check`, which writes nothing, and then run it.
@@ -314,16 +316,24 @@ exits 1 if they differ.
 
 A bulletin can describe the revisions of earlier months, as the one for October
 2026 does, so words such as revised or updated do not show that the page itself
-was changed. The command prints each phrase that uses one, four on that bulletin.
-No list of words is complete, so finding none proves nothing, and the declaration
+was changed. The command finds each phrase that uses one, four on that bulletin,
+and prints those the declaration does not quote yet. No list of words is complete, so finding none proves nothing, and the declaration
 rests on a person reading the whole page.
 
-The command reads a release time only from a `meta` tag with publish in its `name`
-or `property`, and only when it falls on the release date, gives a UTC offset and
-is not midnight. That time then has to be the one recorded. A time in any other
-form, such as a `time` element or embedded JSON, is not read, and the release is
-recorded at the lower bound. When the server's own clock puts a capture on a later day than the
-local clock, the later day decides whether the window was open.
+The command takes a release time only from the `meta` tags that the capture keeps
+in `release.json`, from one with publish in its `name` or `property`. The capture
+looks at `property` only when a tag has no `name`. The time has to be in ISO 8601
+form with a UTC offset and fall on the release date. 00:00 US Eastern does not
+count, because a date alone can turn into it. A time found this way has to be the
+one recorded.
+
+The protocol records any time a retained BTS source states, and the command is
+narrower than that. It does not read a time in a tag the capture left out or in
+another form, such as a `time` element or embedded JSON. It requires the lower
+bound for such a release, and the scorecard marks the instant as one.
+
+When the server's own clock puts a capture on a later day than the local clock,
+the later day decides whether the window was open.
 
 A record stays pending until something retained shows that its window closed. That
 is a capture of a later release, or a schedule copy retrieved on or after the day
@@ -333,8 +343,10 @@ move it.
 A scored copy holds its record and one observation, and a copy with anything else
 is refused. If a declaration was wrong, only the scored folder is removed in a
 commit and the month is scored again. The captures stay, which keeps the value the
-same. A removed capture shows only in the history of the repository. A record excluded after it was scored is counted as excluded,
-and the scorecard says that it had a score.
+same. A removed capture shows only in the history of the repository. A record
+excluded after it was scored is counted as excluded, and the scorecard says that
+it had a score. Its copy still has to hold the record and one observation, and is
+no longer compared with the capture.
 
 A refusal exits 2 and prints its rule.
 
@@ -352,7 +364,7 @@ A refusal exits 2 and prints its rule.
 | `observation-review` | The declaration is missing or an existing observation check rejected it. |
 | `damaged-capture` | Retained bytes differ from their receipt, an attempt has neither a receipt nor a failure record, or its clock is in the future. |
 | `record-changed` | The events or rows of a record and its export disagree, a folder holds anything but one real record, or a score has no record. |
-| `score-changed` | A scored copy was edited, or it differs from what its capture and declaration produce. |
+| `score-changed` | A scored copy was edited, or it differs from what its capture and declaration produce. `prepared_at`, `limitation` and `retry` have to be present in `candidate.json`, and their contents are not compared. |
 | `unscored-capture` | Another record has an admissible capture and no score. |
 | `no-selected-record` | No selected record has that target month. |
 

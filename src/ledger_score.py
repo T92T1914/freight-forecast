@@ -36,6 +36,7 @@ REFERENCE = {
     "use": "A labeled reference. No test compares a record against it.",
 }
 STATES = ("excluded", "repeat", "scored", "pending", "missing")
+STAGING = ".scoring-"
 
 
 class Refusal(ValueError):
@@ -180,8 +181,9 @@ def _records(data, scores, kind, now):
         )
     names = {record.folder for record in found}
     for copy in sorted(scores.iterdir()) if scores.exists() else ():
-        # An interrupted run can leave a hidden staging folder, which is no score.
-        if copy.is_dir() and copy.name not in names and copy.name[0] != ".":
+        # An interrupted run can leave its staging folder, which is no score.
+        staging = copy.name.startswith(STAGING)
+        if copy.is_dir() and copy.name not in names and not staging:
             raise Refusal("record-changed", f"{copy.name} has a score and no record")
     selected, seen = [], set()
     for record in sorted(found, key=lambda item: _time(item.issuance["issued_at"])):
@@ -308,8 +310,9 @@ def _stated_times(release):
     instants = set()
     for lead in release.facts["metadata_leads"]:
         attributes = lead["attributes"]
-        name = attributes.get("property") or attributes.get("name") or ""
-        if "publish" in name.lower():
+        names = f"{attributes.get('name')} {attributes.get('property')}"
+        # A time element or a script is kept with its text, a meta tag without.
+        if "text" not in lead and "publish" in names.lower():
             with suppress(ValueError):
                 instants.add(_time(attributes.get("content")))
     return {
@@ -348,8 +351,8 @@ def _check_publication(release, publication, issued):
     if not stated and published != bound:
         raise Refusal(
             "publication-time",
-            "the page's meta tags state no time on the release date, so the instant "
-            f"has to be {bound.isoformat()}",
+            "the meta tags kept in release.json state no time on the release date, so "
+            f"the instant has to be {bound.isoformat()}",
         )
     if not stated and "lower bound" not in str(publication.get("basis")):
         raise Refusal(
@@ -374,12 +377,12 @@ def _check_wording(release, declaration):
         if not isinstance(read, list) or phrase not in read
     ]
     if unread or evidence.get("whole_page_read") is not True:
+        quoted = " and quotes these phrases too under wording_read: "
         raise Refusal(
             "corrected-release",
             "a person has to read the whole page. If anything on it says that the page "
             "was changed, the release cannot be scored. Otherwise first_release states "
-            "whole_page_read as true and quotes these phrases under wording_read: "
-            + json.dumps(unread),
+            "whole_page_read as true" + (quoted + json.dumps(unread) if unread else ""),
         )
 
 
@@ -442,9 +445,9 @@ def _admit(record, releases, schedules, now):
 
 
 def _evidence(candidate):
-    """A candidate without its clock and without the tool's own explanations."""
-    omitted = ("prepared_at", "limitation", "retry")
-    return {name: item for name, item in candidate.items() if name not in omitted}
+    """A candidate with its clock and the tool's explanations present but blank."""
+    blank = ("prepared_at", "limitation", "retry")
+    return {name: None if name in blank else item for name, item in candidate.items()}
 
 
 def _same_score(record, admission):
@@ -460,7 +463,7 @@ def _same_score(record, admission):
 def _append(record, admission, scores):
     """Append through the ledger's own gates, in a copy that appears complete."""
     scores.mkdir(parents=True, exist_ok=True)
-    staging = Path(tempfile.mkdtemp(prefix=".scoring-", dir=scores))
+    staging = Path(tempfile.mkdtemp(prefix=STAGING, dir=scores))
     try:
         database = staging / "ledger.sqlite"
         shutil.copyfile(record.database, database)

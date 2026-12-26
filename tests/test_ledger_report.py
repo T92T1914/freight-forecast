@@ -4,6 +4,7 @@ import json
 import shutil
 from copy import deepcopy
 
+from src.ledger import Ledger
 from tools.presentation import ROOT
 from tools.render_ledger_report import render_outputs
 
@@ -177,6 +178,42 @@ def test_report_shows_a_missed_release_and_a_later_record(tmp_path):
     assert "<td>2027-02</td><td>Awaiting release</td><td>Not yet declared</td>" in page
     assert "<td>2027-04-08</td>" in page and "<td>Not retained</td>" in page
     assert "None has an outcome" in page
+
+
+def test_excluded_record_stays_on_the_page(tmp_path):
+    folder = committed(tmp_path) / "ledger/2027-01-outlook"
+    book = Ledger(folder / "ledger.sqlite")
+    issued = book.events()[0]["event_id"]
+    book.append(
+        "correction",
+        "invented-correction",
+        {
+            "issuance_id": issued,
+            "target_event_id": issued,
+            "action": "exclude_from_evaluation",
+            "reason": "Invented reason",
+        },
+    )
+    book.export(folder / "ledger.json")
+    excluded = "<td>2027-01</td><td>Excluded</td><td>Not scored</td>"
+    page = render_outputs(data=tmp_path)["ledger.html"].decode()
+    assert excluded in page
+    assert "<td>2026-12</td><td>Awaiting release</td><td>2027-02-10</td>" in page
+    card = {
+        "records": [
+            {"record": "2026-12-outlook", "state": "pending", "window": None},
+            {"record": "2027-01-outlook", "state": "excluded", "window": None},
+        ]
+    }
+    (tmp_path / "ledger-scores").mkdir()
+    (tmp_path / "ledger-scores/scorecard.json").write_text(json.dumps(card))
+    page = render_outputs(data=tmp_path)["ledger.html"].decode()
+    row = page.split(excluded)[1].split("</tr>")[0]
+    assert row.endswith("<td>Not scored</td>")
+    # The excluded record may have been scored before its correction.
+    assert "None has an outcome" not in page
+    assert "None that counts has an outcome" in page
+    assert "Records that a correction excluded are listed too." in page
 
 
 def test_lead_when_every_committed_record_is_scored(tmp_path):

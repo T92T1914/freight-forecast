@@ -23,7 +23,7 @@ STATES = {
 
 
 def _committed_records(data):
-    """Each unobserved real record with its scorecard row, or None without one."""
+    """Each committed real record with its state and its scorecard row, or None."""
     saved = data / "ledger-scores/scorecard.json"
     rows = json.loads(saved.read_bytes())["records"] if saved.exists() else []
     scores = {row["record"]: row for row in rows}
@@ -31,22 +31,26 @@ def _committed_records(data):
     for path in sorted((data / "ledger").glob("*/ledger.json")):
         for row in json.loads(path.read_bytes())["rows"]:
             issued = row["issuance"]
-            if (
-                issued["evidence_kind"] == "real_issuance"
-                and row["status"] == "unobserved"
-            ):
-                records.append((issued, scores.get(path.parent.name)))
+            if issued["evidence_kind"] != "real_issuance":
+                continue
+            score = scores.get(path.parent.name)
+            if row["status"] == "excluded":
+                records.append((issued, "excluded", score))
+            elif row["status"] == "unobserved":
+                records.append((issued, score["state"] if score else "pending", score))
     return records
 
 
 def _scored(records):
-    return sum(row is not None and row["state"] == "scored" for _, row in records)
+    return sum(state == "scored" for _, state, _ in records)
+
+
+def _excluded(records):
+    return any(state == "excluded" for _, state, _ in records)
 
 
 def _release_day(row):
     """The date the scorecard gives: shown by the release, or planned for it."""
-    if row and row["state"] in ("excluded", "repeat"):
-        return "Not scored"
     return (row and row["window"] and row["window"]["opens"]) or "Not retained"
 
 
@@ -60,10 +64,14 @@ def _committed_table(records, escape):
         "Same month last year",
         "Issued",
     ]
-    carded = any(row is not None for _, row in records)
+    carded = any(row is not None for *_, row in records)
     if carded:
         headers.append("Planned or actual release")
-    outcome = "None has an outcome, so no prospective accuracy is established."
+    # An excluded record can have an outcome from before its correction.
+    counting = " that counts" if _excluded(records) else ""
+    outcome = (
+        f"None{counting} has an outcome, so no prospective accuracy is established."
+    )
     if scored:
         headers += ["First release", "Prediction error", "Same month last year error"]
         outcome = (
@@ -72,19 +80,21 @@ def _committed_table(records, escape):
             "before 24 records are scored."
         )
     body = ""
-    for issued, row in records:
+    for issued, state, row in records:
+        left_out = state in ("excluded", "repeat")
+        scorable = FIRST_SCORABLE.get(issued["target_month"], "Not yet declared")
         cells = [
             issued["target_month"],
-            STATES[row["state"]] if row else STATES["pending"],
-            FIRST_SCORABLE.get(issued["target_month"], "Not yet declared"),
+            STATES[state],
+            "Not scored" if left_out else scorable,
             issued["prediction"],
             issued["seasonal_naive"],
             issued["issued_at"],
         ]
         if carded:
-            cells.append(_release_day(row))
+            cells.append("Not scored" if left_out else _release_day(row))
         if scored:
-            score = row["score"] if row else None
+            score = row["score"] if row and not left_out else None
             cells += [
                 score[name] if score else "Not scored"
                 for name in (
@@ -240,6 +250,8 @@ def render_outputs(path: Path | None = None, data: Path = ROOT / "data"):
     outside = ""
     if committed and not counts["real_issuance"]:
         outside = _outside_the_view(_scored(committed), len(committed))
+        if _excluded(committed):
+            outside += "Records that a correction excluded are listed too. "
     page = (
         "<!doctype html><html lang='en'><head><meta charset='utf-8'>"
         "<meta name='viewport' content='width=device-width, initial-scale=1'>"

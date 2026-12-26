@@ -301,6 +301,15 @@ def test_reworded_tool_text_does_not_change_a_score(data, monkeypatch):
     assert row(data)["state"] == "scored"
 
 
+@pytest.mark.parametrize("field", ["prepared_at", "limitation", "retry"])
+def test_candidate_without_one_of_its_fields_is_refused(data, field):
+    capture(data)
+    score(data)
+    path = data / "ledger-scores" / RECORD / "candidate.json"
+    edit(path, lambda saved: saved.pop(field))
+    refused("score-changed", card, data)
+
+
 def test_leftover_staging_folder_does_not_stop_the_scorecard(data):
     capture(data)
     score(data)
@@ -312,6 +321,14 @@ def test_score_without_its_record_is_refused(data):
     capture(data)
     score(data)
     shutil.move(data / "ledger" / RECORD, data / "aside")
+    assert "no record" in refused("record-changed", card, data)
+
+
+def test_hidden_score_without_its_record_is_refused(data):
+    capture(data)
+    score(data)
+    scores = data / "ledger-scores"
+    shutil.move(scores / RECORD, scores / f".{RECORD}")
     assert "no record" in refused("record-changed", card, data)
 
 
@@ -543,6 +560,16 @@ def test_one_refusal_shows_everything_a_person_has_to_declare(data):
     assert "whole_page_read" in message and "Revisions: Earlier months" in message
 
 
+def test_refusal_asks_for_no_phrase_once_each_one_is_quoted(data):
+    folder = capture(data)
+    edit(
+        folder / "review.json",
+        lambda saved: saved["first_release"].update(whole_page_read=False),
+    )
+    message = refused("corrected-release", score, data)
+    assert "whole_page_read" in message and "wording_read" not in message
+
+
 @pytest.mark.parametrize("read", [None, [], "Revisions"])
 def test_every_phrase_has_to_be_quoted(data, read):
     folder = capture(data)
@@ -584,6 +611,34 @@ def test_time_the_release_states_is_recorded(data, name):
     result = row(data)["score"]
     assert result["published_at"] == stated
     assert result["published_at_is_lower_bound"] is False
+
+
+@pytest.mark.parametrize(
+    "attributes",
+    ['name="publish_date" property="other"', 'name="date" property="published_time"'],
+)
+def test_either_attribute_can_mark_the_release_time(data, attributes):
+    stated = "2026-11-12T09:00:00-05:00"
+    meta = f'<meta {attributes} content="{stated}"></head>'
+    capture(data, page=PAGE.replace(b"</head>", meta.encode()), published=stated)
+    score(data)
+    assert row(data)["score"]["published_at"] == stated
+
+
+@pytest.mark.parametrize("name", ["datetime", "property='published_time' content"])
+def test_time_element_leaves_the_lower_bound(data, name):
+    note = f"<time {name}='2026-11-12T09:00:00-05:00'>9:00 AM</time><table>"
+    capture(data, page=PAGE.replace(b"<table>", note.encode()))
+    score(data)
+    assert row(data)["score"]["published_at_is_lower_bound"] is True
+
+
+def test_refusal_speaks_only_of_the_tags_the_capture_keeps(data):
+    stated = "2026-11-12T09:00:00-05:00"
+    meta = f'<meta name="other" property="published_time" content="{stated}"></head>'
+    capture(data, page=PAGE.replace(b"</head>", meta.encode()), published=stated)
+    message = refused("publication-time", score, data)
+    assert "the meta tags kept in release.json state no time" in message
 
 
 def test_lower_bound_is_refused_when_the_release_states_a_time(data):
