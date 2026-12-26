@@ -214,6 +214,17 @@ def test_excluded_record_stays_on_the_page(tmp_path):
     assert "None has an outcome" not in page
     assert "None that counts has an outcome" in page
     assert "Records that a correction excluded are listed too." in page
+    score = {
+        "first_release": 137.3,
+        "absolute_error": 1.5,
+        "same_month_last_year_absolute_error": 0.3,
+    }
+    card["records"][0].update(state="scored", score=score)
+    (tmp_path / "ledger-scores/scorecard.json").write_text(json.dumps(card))
+    page = render_outputs(data=tmp_path)["ledger.html"].decode()
+    lead = page.split("<p class='lead'>")[1].split("</p>")[0]
+    assert "without an outcome" not in lead
+    assert "1 real record with a first release score is listed below" in lead
 
 
 def test_lead_when_every_committed_record_is_scored(tmp_path):

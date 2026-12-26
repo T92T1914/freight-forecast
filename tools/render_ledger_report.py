@@ -249,7 +249,8 @@ def render_outputs(path: Path | None = None, data: Path = ROOT / "data"):
         )
     outside = ""
     if committed and not counts["real_issuance"]:
-        outside = _outside_the_view(_scored(committed), len(committed))
+        counting = [record for record in committed if record[1] != "excluded"]
+        outside = _outside_the_view(_scored(counting), len(counting))
         if _excluded(committed):
             outside += "Records that a correction excluded are listed too. "
     page = (

@@ -317,20 +317,23 @@ exits 1 if they differ.
 A bulletin can describe the revisions of earlier months, as the one for October
 2026 does, so words such as revised or updated do not show that the page itself
 was changed. The command finds each phrase that uses one, four on that bulletin,
-and prints those the declaration does not quote yet. No list of words is complete, so finding none proves nothing, and the declaration
-rests on a person reading the whole page.
+and prints those the declaration does not quote yet. No list of words is
+complete, so finding none proves nothing, and the declaration rests on a person
+reading the whole page.
 
 The command takes a release time only from the `meta` tags that the capture keeps
 in `release.json`, from one with publish in its `name` or `property`. The capture
-looks at `property` only when a tag has no `name`. The time has to be in ISO 8601
-form with a UTC offset and fall on the release date. 00:00 US Eastern does not
-count, because a date alone can turn into it. A time found this way has to be the
-one recorded.
+keeps a tag when its `name` contains date, time, publish or modified, and goes by
+`property` only when the tag has no `name`. The time has to be in ISO 8601 form
+with a UTC offset and fall on the release date. 00:00 US Eastern does not count,
+because a date alone can turn into it. A time found this way has to be the one
+recorded.
 
-The protocol records any time a retained BTS source states, and the command is
-narrower than that. It does not read a time in a tag the capture left out or in
-another form, such as a `time` element or embedded JSON. It requires the lower
-bound for such a release, and the scorecard marks the instant as one.
+The protocol records the release time wherever a retained BTS source states it,
+and the command is narrower than that. It does not read a time in a tag the
+capture left out or in another form, such as a `time` element or embedded JSON.
+It requires the lower bound for such a release, and the scorecard marks the
+instant as one.
 
 When the server's own clock puts a capture on a later day than the local clock,
 the later day decides whether the window was open.
