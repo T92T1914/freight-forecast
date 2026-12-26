@@ -7,6 +7,11 @@ and its release run stopped at the consumer check. The entry of December 19 has 
 
 ## [Unreleased]
 
+### 2026-12-26, `pandas` 3.1.2
+
+* `pandas` moves from 3.1.1 to 3.1.2. The release notes were read. They list
+  regression fixes and one bug fix, and no breaking change or removal.
+
 ### 2026-12-26, `prometheus-client` 0.27.0
 
 * `prometheus-client` moves from 0.26.0 to 0.27.0. The release notes were read.
