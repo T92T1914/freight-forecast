@@ -7,6 +7,8 @@ and its release run stopped at the consumer check. The entry of December 19 has 
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-26
+
 ### 2026-12-26, `pillow` 13.0.0 for the figure tools
 
 * `pillow` moves from 12.3.0 to 13.0.0. The release notes were read. 13.0.0
