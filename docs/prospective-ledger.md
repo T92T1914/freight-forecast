@@ -303,9 +303,9 @@ The retained unit proof is a copy of the
 taken on December 26, 2026, with its
 [receipt](../data/units/fred-tsifrght-2026-12-26/receipt.json). The source of the
 statement is FRED, which names BTS as the source of the series and gives its
-units as Index 2000=100, Seasonally Adjusted. It is not a BTS page. A declaration
-copies it into the capture folder, names its FRED address as the `url` of
-`unit_evidence` and says in `basis` that the statement is from FRED.
+units as Index 2000=100, Seasonally Adjusted. It is not a BTS page. For a
+declaration, copy it into the capture folder, name its FRED address as the `url`
+of `unit_evidence` and say in `basis` that the statement is from FRED.
 
 ```sh
 python tools/capture_bts_release.py capture --url BULLETIN_ADDRESS --output data/bts-captures/2026-12
