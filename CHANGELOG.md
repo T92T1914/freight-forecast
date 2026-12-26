@@ -10,7 +10,7 @@ and its release run stopped at the consumer check. The entry of December 19 has 
 ### 2026-12-25, ledger months and dates stay on one line
 
 * On the public ledger page a target month broke after its year, and on a
-  phone the dates did too. The cells of both ledger tables no longer wrap. A
+  phone the dates did too. The body cells of both ledger tables no longer wrap. A
   wide table scrolls inside its own frame, as before. A build test fails
   without the rule.
 
