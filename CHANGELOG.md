@@ -7,6 +7,12 @@ and its release run stopped at the consumer check. The entry of December 19 has 
 
 ## [Unreleased]
 
+### 2026-12-25, the project site has its own icon
+
+* The four built pages named no icon, so a browser asked for `/favicon.ico`
+  and logged a 404. Each page now carries the same inline black and white
+  icon. A build test fails on a page without it.
+
 ### 2026-12-25, the project site keeps one personal line
 
 * The engineering section of the project site still spoke in first person. It
