@@ -34,7 +34,9 @@ ON_TIME = "2026-11-13T15:00:00+00:00"
 AFTER_NEXT = "2026-12-10T15:00:00+00:00"
 ISSUED = "2026-08-17T12:00:00+00:00"
 REVISIONS = (
-    "<p>Revisions: Earlier months in this invented release changed because the "
+    "<p>This invented paragraph stands in for the one in which a bulletin describes "
+    "the months before its own, and it says nothing about the page itself. "
+    "Revisions: Earlier months in this invented release changed because the "
     "synthetic seasonal factors were estimated again.</p>"
 )
 UNIT_TEXT = (
@@ -210,6 +212,7 @@ def review(receipt, month, value, published, offset="-05:00"):
                 "The bulletin for the target month itself. The phrases below describe "
                 "earlier months and do not say that this page was changed",
             ),
+            "whole_page_read": True,
             "wording_read": correction_wording(f"{REVISIONS}</html>".encode()),
         },
         "unit_evidence": {

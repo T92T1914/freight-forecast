@@ -289,8 +289,9 @@ Four steps score the December 2026 record once BTS has published its release.
 3. Write `review.json` beside the captured bulletin, with the retained proof
    files it names. The publication proof has to be the captured bulletin itself.
    The unit proof has to be a retained copy of a source that gives the index
-   base. `wording_read` quotes every phrase on the page that could be a
-   correction notice. The [synthetic declaration](../tests/fixtures/score-release/release-2026-09/review.json)
+   base. `whole_page_read` states that a person read the whole page and found
+   nothing that says it was changed, and `wording_read` quotes each phrase the
+   command found suspicious. The [synthetic declaration](../tests/fixtures/score-release/release-2026-09/review.json)
    shows every field. A real one uses `reviewed_source_declaration` as its
    `evidence_scope`.
 4. Rehearse the score with `--check`, which writes nothing, and then run it.
@@ -311,15 +312,16 @@ scorecard, which is needed after a new record is committed. With `--check` alone
 it compares the saved scorecard with every record and capture retained now, and
 exits 1 if they differ.
 
-BTS describes the revisions of earlier months on every bulletin, so words such as
-revised or updated do not show that the page itself was changed. The command
-prints each phrase that uses one. A person reads them and either quotes them all
-in `wording_read` or leaves the release refused. The October 2026 bulletin has
-four such phrases.
+A bulletin can describe the revisions of earlier months, as the one for October
+2026 does, so words such as revised or updated do not show that the page itself
+was changed. The command prints each phrase that uses one, four on that bulletin.
+No list of words is complete, so finding none proves nothing, and the declaration
+rests on a person reading the whole page.
 
-A time that the page metadata states for the release date has to be the one
-recorded. A `time` element is not read as one, because a page can fill it from a
-date alone. When the server's own clock puts a capture on a later day than the
+A time that the page's `meta` tags state for the release date has to be the one
+recorded. Midnight there, a `time` element and embedded JSON are not read as
+release times, because the first two can come from a date alone and the command
+does not parse the third. When the server's own clock puts a capture on a later day than the
 local clock, the later day decides whether the window was open.
 
 A record stays pending until something retained shows that its window closed. That
@@ -328,9 +330,9 @@ planned for the next release. A planned day alone is not enough, because BTS can
 move it.
 
 A scored copy holds its record and one observation, and a copy with anything else
-is refused. If a declaration was wrong, the scored folder is removed in a commit
-and the month is scored again. The value comes from the same capture, so only the
-evidence can change. A record excluded after it was scored is counted as excluded,
+is refused. If a declaration was wrong, only the scored folder is removed in a
+commit and the month is scored again. The captures stay, which keeps the value the
+same. A removed capture shows only in the history of the repository. A record excluded after it was scored is counted as excluded,
 and the scorecard says that it had a score.
 
 A refusal exits 2 and prints its rule.
@@ -343,13 +345,13 @@ A refusal exits 2 and prints its rule.
 | `publication-not-after-issue` | The publication instant is not later than the issue time. |
 | `no-first-release` | No completed capture of the release for the target month is retained. |
 | `schedule-not-retained` | No schedule copy retrieved on the day of the capture or later gives the date of the next release. |
-| `corrected-release` | The page has a phrase that could be a correction notice, and the declaration does not quote it as read. |
+| `corrected-release` | The declaration does not state that the whole page was read, or does not quote a phrase that could be a correction notice. |
 | `publication-receipt` | The publication proof is not the captured bulletin. |
-| `publication-time` | The instant differs from the time in the page metadata. Without such a time, it is not 00:00 US Eastern labeled as a lower bound. |
+| `publication-time` | The instant differs from the time in the page's `meta` tags. Without such a time, it is not 00:00 US Eastern labeled as a lower bound. |
 | `observation-review` | The declaration is missing or an existing observation check rejected it. |
 | `damaged-capture` | Retained bytes differ from their receipt, an attempt has neither a receipt nor a failure record, or its clock is in the future. |
-| `record-changed` | A record and its export disagree, or the folder holds anything but one real record. |
-| `score-changed` | A scored copy was edited, or its observation differs from the one its capture produces. |
+| `record-changed` | The events or rows of a record and its export disagree, a folder holds anything but one real record, or a score has no record. |
+| `score-changed` | A scored copy was edited, or it differs from what its capture and declaration produce. |
 | `unscored-capture` | Another record has an admissible capture and no score. |
 | `no-selected-record` | No selected record has that target month. |
 

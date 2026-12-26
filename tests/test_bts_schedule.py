@@ -121,13 +121,9 @@ def test_linked_releases_are_read_from_relative_and_full_addresses():
 def test_standing_sentence_is_the_only_wording_left_out():
     assert release.STANDING_SENTENCE.encode() in RETAINED
     found = release.correction_wording(RETAINED)
-    assert [phrase.split()[0] for phrase in found] == [
-        "Revisions:",
-        "revised",
-        "updates",
-        "updates",
-    ]
-    assert "138.1 from 135.8" in found[1]
+    assert len(found) == len(set(found)) == 4
+    assert any("138.1 from 135.8" in phrase for phrase in found)
+    assert not any("inputs to the statistics" in phrase for phrase in found)
 
 
 @pytest.mark.parametrize(
@@ -145,11 +141,21 @@ def test_standing_sentence_is_the_only_wording_left_out():
         "Amended",
         "Withdrawn",
         "Retracted",
+        "An earlier version of this release misstated the September index.",
+        "The September index was restated on November 19, 2026.",
+        "Modified November 19, 2026.",
+        "An error in the September index has been fixed.",
     ],
 )
-def test_wording_that_could_be_a_notice_is_found(note):
-    before = release.correction_wording(RETAINED)
-    # Two spaces of text apart from the last standing phrase, so it stays its own.
-    raw = RETAINED.replace(b"<body", f"<p>{note}{' word' * 20}</p><body".encode(), 1)
-    found = [item for item in release.correction_wording(raw) if item not in before]
-    assert len(found) == 1 and found[0].split()[0].lower() in note.lower()
+def test_wording_that_could_be_a_notice_is_found_whole(note):
+    apart = "word " * 40
+    page = f"<html><p>{apart}</p><p>{note}</p><p>{apart}</p></html>".encode()
+    (found,) = release.correction_wording(page)
+    assert note in found
+
+
+@pytest.mark.parametrize("gap", range(60, 100))
+def test_a_notice_is_never_cut_by_the_phrase_before_it(gap):
+    page = f"<html><p>Revisions {'x' * gap} This page was corrected.</p></html>"
+    found = release.correction_wording(page.encode())
+    assert any("This page was corrected." in phrase for phrase in found)

@@ -140,8 +140,10 @@ def test_report_reads_the_scores_from_the_saved_scorecard(tmp_path):
     saved.write_text(json.dumps(card))
     page = render_outputs(data=tmp_path)["ledger.html"].decode()
     december, january = page.split("Committed real records")[1].split("<tr>")[2:4]
-    assert "<td>Scored</td><td>2027-02-17</td>" in december
-    assert "<td>137.3</td><td>1.5</td><td>0.3</td>" in december
+    assert "<td>Scored</td><td>2027-02-10</td>" in december
+    moved = "<td>2027-02-17</td><td>137.3</td><td>1.5</td><td>0.3</td>"
+    assert moved in december
+    assert "BTS release date" in page and "BTS release date" not in unscored
     assert "<td>Awaiting release</td><td>2027-03-10</td>" in january
     assert january.count("<td>Not scored</td>") == 3
     assert "1 of 2 scored against the first BTS release" in page
@@ -171,7 +173,8 @@ def test_report_shows_a_missed_release_and_a_later_record(tmp_path):
     (tmp_path / "ledger-scores/scorecard.json").write_text(json.dumps(card))
     page = render_outputs(data=tmp_path)["ledger.html"].decode()
     assert "<td>No first release captured</td><td>2027-02-10</td>" in page
-    assert "<td>2027-02</td><td>Awaiting release</td><td>2027-04-08</td>" in page
+    assert "<td>2027-02</td><td>Awaiting release</td><td>Not yet declared</td>" in page
+    assert "<td>2027-04-08</td>" in page and "<td>Not retained</td>" in page
     assert "None has an outcome" in page
 
 

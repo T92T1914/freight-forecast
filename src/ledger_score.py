@@ -51,6 +51,7 @@ class Record(NamedTuple):
     database: Path
     event: dict
     outcome: dict | None
+    candidate: dict | None
     excluded: str | None
     state: str | None
 
@@ -116,15 +117,15 @@ def _eastern_day(instant):
 
 def _saved_events(folder):
     """The events of one ledger, once its database and its export agree."""
-    events = Ledger.open_readonly(folder / "ledger.sqlite").events()
+    view = Ledger.open_readonly(folder / "ledger.sqlite").view()
     exported = json.loads((folder / "ledger.json").read_bytes())
-    if exported["events"] != events:
+    if any(exported[name] != view[name] for name in ("events", "rows")):
         raise ValueError("the export differs from the database")
-    return events
+    return view["events"]
 
 
-def _scored_event(folder, events):
-    """The one observation a scored copy adds to its record."""
+def _scored_copy(folder, events):
+    """The one observation a scored copy adds to its record, and its candidate."""
     try:
         *record, observed = _saved_events(folder)
         candidate = json.loads((folder / "candidate.json").read_bytes())
@@ -137,7 +138,7 @@ def _scored_event(folder, events):
             raise ValueError("it has to hold its record and one observation")
     except (OSError, sqlite3.Error, ValueError, KeyError, TypeError) as error:
         raise Refusal("score-changed", f"{folder.name}: {error}") from error
-    return observed
+    return observed, candidate
 
 
 def _records(data, scores, kind, now):
@@ -156,12 +157,16 @@ def _records(data, scores, kind, now):
         except (OSError, sqlite3.Error, ValueError, KeyError) as error:
             raise Refusal("record-changed", f"{folder.name}: {error}") from error
         copy = scores / folder.name
+        outcome, candidate = (
+            _scored_copy(copy, events) if copy.exists() else (None, None)
+        )
         found.append(
             Record(
                 folder.name,
                 folder / "ledger.sqlite",
                 issued[0],
-                _scored_event(copy, events) if copy.exists() else None,
+                outcome,
+                candidate,
                 next(
                     (
                         event["payload"]["reason"]
@@ -173,6 +178,10 @@ def _records(data, scores, kind, now):
                 None,
             )
         )
+    names = {record.folder for record in found}
+    for copy in sorted(scores.iterdir()) if scores.exists() else ():
+        if copy.is_dir() and copy.name not in names:
+            raise Refusal("record-changed", f"{copy.name} has a score and no record")
     selected, seen = [], set()
     for record in sorted(found, key=lambda item: _time(item.issuance["issued_at"])):
         group = tuple(
@@ -291,14 +300,26 @@ def _linked(release):
 
 
 def _stated_times(release):
-    """Publication instants in the page's own metadata, on the date it shows."""
+    """Publication instants in the page's meta tags, on the date it shows.
+
+    Midnight is what a date alone turns into, so it does not count as a time.
+    """
     instants = set()
     for lead in release.facts["metadata_leads"]:
         attributes = lead["attributes"]
-        if "publish" in (attributes.get("property") or attributes.get("name") or ""):
+        name = attributes.get("property") or attributes.get("name") or ""
+        if "publish" in name.lower():
             with suppress(ValueError):
                 instants.add(_time(attributes.get("content")))
-    return {item for item in instants if _eastern_day(item) == release.displayed}
+    return {
+        item
+        for item in instants
+        if _eastern_day(item) == release.displayed and item != _midnight(release)
+    }
+
+
+def _midnight(release):
+    return datetime.combine(release.displayed, time(), EASTERN)
 
 
 def _check_publication(release, publication, issued):
@@ -316,17 +337,17 @@ def _check_publication(release, publication, issued):
     except ValueError as error:
         raise Refusal("publication-time", str(error)) from error
     stated = _stated_times(release)
-    bound = datetime.combine(release.displayed, time(), EASTERN)
+    bound = _midnight(release)
     if stated and published not in stated:
         raise Refusal(
             "publication-time",
-            "the page metadata states "
+            "the page's meta tags state "
             + " or ".join(item.isoformat() for item in sorted(stated)),
         )
     if not stated and published != bound:
         raise Refusal(
             "publication-time",
-            "the page metadata states no time on the release date, so the instant "
+            "the page's meta tags state no time on the release date, so the instant "
             f"has to be {bound.isoformat()}",
         )
     if not stated and "lower bound" not in str(publication.get("basis")):
@@ -343,7 +364,13 @@ def _check_publication(release, publication, issued):
 
 
 def _check_wording(release, declaration):
-    """Require the reviewer to quote every phrase that could be a correction notice."""
+    """Require a person to have read the page and quoted each suspicious phrase."""
+    if declaration["first_release"].get("whole_page_read") is not True:
+        raise Refusal(
+            "corrected-release",
+            "first_release has to state whole_page_read as true, once a person has "
+            "read the page and found nothing that says it was changed",
+        )
     read = declaration["first_release"].get("wording_read")
     unread = [
         phrase
@@ -418,7 +445,11 @@ def _admit(record, releases, schedules, now):
 
 
 def _same_score(record, admission):
-    if record.outcome["payload"] != admission.payload:
+    prepared = {"prepared_at": record.candidate.get("prepared_at")}
+    if record.outcome["payload"] != admission.payload or record.candidate != {
+        **admission.candidate,
+        **prepared,
+    }:
         raise Refusal(
             "score-changed",
             f"the observation in {record.folder} is not the one its capture produces",

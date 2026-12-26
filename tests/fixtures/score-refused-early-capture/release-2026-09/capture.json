@@ -22,8 +22,8 @@
   },
   "retrieved_at": "2026-08-17T11:00:00+00:00",
   "status": "captured_for_review",
-  "bytes": 590,
-  "sha256": "362d66577d306a7bd9fec7e54b394ab2bcb8d7b95a4eb8f3a1d0523be21291db",
+  "bytes": 736,
+  "sha256": "19cd185f12ed253be5be6cc4e932530acfba46d0d389b5a399113e9429f61d0a",
   "decoded_charset": "utf-8",
-  "capture_id": "5432c14887a7acb303af6d6dd779e553759e88c96a65bf8f8590bec5f0e9282e"
+  "capture_id": "fffa21b4a122575ea1b9cb0a19e079fd184142220888e284724336adf8bae4f4"
 }

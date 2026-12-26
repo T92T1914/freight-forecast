@@ -43,9 +43,9 @@ def _scored(records):
     return sum(row is not None and row["state"] == "scored" for _, row in records)
 
 
-def _first_score(issued, row):
-    planned = row["window"]["opens"] if row and row["window"] else None
-    return planned or FIRST_SCORABLE.get(issued["target_month"]) or "Not yet declared"
+def _release_day(row):
+    """The date the scorecard gives: shown by the release, or planned for it."""
+    return (row and row["window"] and row["window"]["opens"]) or "Not retained"
 
 
 def _committed_table(records, escape):
@@ -58,6 +58,9 @@ def _committed_table(records, escape):
         "Same month last year",
         "Issued",
     ]
+    carded = any(row is not None for _, row in records)
+    if carded:
+        headers.append("BTS release date")
     outcome = "None has an outcome, so no prospective accuracy is established."
     if scored:
         headers += ["First release", "Prediction error", "Same month last year error"]
@@ -71,11 +74,13 @@ def _committed_table(records, escape):
         cells = [
             issued["target_month"],
             STATES[row["state"]] if row else STATES["pending"],
-            _first_score(issued, row),
+            FIRST_SCORABLE.get(issued["target_month"], "Not yet declared"),
             issued["prediction"],
             issued["seasonal_naive"],
             issued["issued_at"],
         ]
+        if carded:
+            cells.append(_release_day(row))
         if scored:
             score = row["score"] if row else None
             cells += [

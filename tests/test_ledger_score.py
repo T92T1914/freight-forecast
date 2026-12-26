@@ -271,6 +271,36 @@ def test_altered_scored_copy_is_refused(data, name):
     refused("score-changed", card, data)
 
 
+@pytest.mark.parametrize("name", ["ledger", "ledger-scores"])
+def test_altered_rows_of_an_export_are_refused(data, name):
+    capture(data)
+    score(data)
+    edit(
+        data / name / RECORD / "ledger.json",
+        lambda saved: saved["rows"][0]["issuance"].update(prediction=135.8),
+    )
+    rule = "record-changed" if name == "ledger" else "score-changed"
+    refused(rule, card, data)
+
+
+@pytest.mark.parametrize("field", ["capture_id", "status", "review_sha256"])
+def test_altered_candidate_is_refused(data, field):
+    capture(data)
+    score(data)
+    edit(
+        data / "ledger-scores" / RECORD / "candidate.json",
+        lambda saved: saved.update({field: "changed"}),
+    )
+    refused("score-changed", card, data)
+
+
+def test_score_without_its_record_is_refused(data):
+    capture(data)
+    score(data)
+    shutil.move(data / "ledger" / RECORD, data / "aside")
+    assert "no record" in refused("record-changed", card, data)
+
+
 def test_scored_copy_of_another_record_is_refused(data):
     capture(data)
     score(data)
@@ -476,6 +506,17 @@ def test_quoted_wording_lets_an_ordinary_page_through(data):
     score(data)
 
 
+@pytest.mark.parametrize("read", [None, False, "yes"])
+def test_a_person_has_to_state_that_the_whole_page_was_read(data, read):
+    note = b"<p>The September figure on this page is new.</p><table>"
+    folder = capture(data, page=PAGE.replace(b"<table>", note))
+    edit(
+        folder / "review.json",
+        lambda saved: saved["first_release"].update(whole_page_read=read),
+    )
+    assert "whole_page_read" in refused("corrected-release", score, data)
+
+
 @pytest.mark.parametrize("read", [None, [], "Revisions"])
 def test_every_phrase_has_to_be_quoted(data, read):
     folder = capture(data)
@@ -508,9 +549,10 @@ def test_publication_has_to_follow_the_protocol(data, change, rule):
     assert row(data)["state"] == "pending"
 
 
-def test_time_the_release_states_is_recorded(data):
+@pytest.mark.parametrize("name", ["article:published_time", "DatePublished"])
+def test_time_the_release_states_is_recorded(data, name):
     stated = "2026-11-12T09:00:00-05:00"
-    meta = f'<meta property="article:published_time" content="{stated}"></head>'
+    meta = f'<meta property="{name}" content="{stated}"></head>'
     capture(data, page=PAGE.replace(b"</head>", meta.encode()), published=stated)
     score(data)
     result = row(data)["score"]
@@ -524,9 +566,10 @@ def test_lower_bound_is_refused_when_the_release_states_a_time(data):
     assert "T09:00:00-05:00" in refused("publication-time", score, data)
 
 
-def test_metadata_time_on_another_day_is_not_the_release_time(data):
-    meta = b'<meta name="publish_date" content="2026-11-10T09:00:00-05:00"></head>'
-    capture(data, page=PAGE.replace(b"</head>", meta))
+@pytest.mark.parametrize("stated", ["2026-11-10T09:00:00", "2026-11-12T00:00:00"])
+def test_another_day_or_midnight_is_not_a_release_time(data, stated):
+    meta = f'<meta name="publish_date" content="{stated}-05:00"></head>'
+    capture(data, page=PAGE.replace(b"</head>", meta.encode()))
     score(data)
     assert row(data)["score"]["published_at_is_lower_bound"] is True
 

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source_sha256": "b0619dbe059d6e8441add6463988bfa57286835ae956dce4754742b2ebb51716",
+  "source_sha256": "57e544b047fd358099f2fb51ad23a2174579b97e365fe60d4f07bfb1bf30713d",
   "target_month": "2026-09",
   "series": "bts_freight_tsi",
   "value": 135.8,

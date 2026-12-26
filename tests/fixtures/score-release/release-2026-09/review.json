@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "evidence_scope": "synthetic_rehearsal",
-  "source_sha256": "362d66577d306a7bd9fec7e54b394ab2bcb8d7b95a4eb8f3a1d0523be21291db",
+  "source_sha256": "19cd185f12ed253be5be6cc4e932530acfba46d0d389b5a399113e9429f61d0a",
   "source_url": "https://www.bts.gov/newsroom/september-2026-freight-transportation-services-index-tsi-synthetic-fixture",
   "target_month": "2026-09",
   "value": 135.8,
   "publication": {
     "file": "body.bin",
     "role": "actual_publication",
-    "sha256": "362d66577d306a7bd9fec7e54b394ab2bcb8d7b95a4eb8f3a1d0523be21291db",
+    "sha256": "19cd185f12ed253be5be6cc4e932530acfba46d0d389b5a399113e9429f61d0a",
     "url": "https://www.bts.gov/newsroom/september-2026-freight-transportation-services-index-tsi-synthetic-fixture",
     "basis": "Synthetic. The page shows a date and no time, so 00:00 US Eastern is a lower bound and not the release time",
     "published_at": "2026-11-12T00:00:00-05:00",
@@ -18,11 +18,12 @@
   "first_release": {
     "file": "body.bin",
     "role": "original_unrevised_release",
-    "sha256": "362d66577d306a7bd9fec7e54b394ab2bcb8d7b95a4eb8f3a1d0523be21291db",
+    "sha256": "19cd185f12ed253be5be6cc4e932530acfba46d0d389b5a399113e9429f61d0a",
     "url": "https://www.bts.gov/newsroom/september-2026-freight-transportation-services-index-tsi-synthetic-fixture",
     "basis": "Synthetic. The bulletin for the target month itself. The phrases below describe earlier months and do not say that this page was changed",
+    "whole_page_read": true,
     "wording_read": [
-      "Revisions: Earlier months in this invented release changed because the synthetic seas"
+      "months before its own, and it says nothing about the page itself. Revisions: Earlier months in this invented release changed because the synthetic seasonal"
     ]
   },
   "unit_evidence": {

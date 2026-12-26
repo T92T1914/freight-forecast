@@ -666,17 +666,28 @@ def linked_releases(raw):
 def correction_wording(raw):
     """Every phrase on a bulletin that could say the page itself was changed.
 
-    Words alone cannot tell a correction of this page from the revisions of earlier
-    months that each bulletin describes, so a person has to read what is found. One
-    standing sentence, the same on every bulletin, is left out.
+    A bulletin also describes the revisions of earlier months, so words alone cannot
+    tell the two apart, and no list of words is complete. The phrases point a person
+    at the likely places on a page that has to be read in full. BTS's standing
+    sentence about revisions is left out.
     """
     text = " ".join(_parsed(raw, "bulletin").root.text().split())
+    text = text.replace(STANDING_SENTENCE, "")
     words = (
-        r"\b(?:correct|errat|revis|updat|replac|supersed|amend|withdr|retract"
-        r"|re-?(?:issu|releas|publish)).{0,80}"
+        r"\b(?:correct|errat|errors?\b|revis|restat|misstat|modif|updat|replac"
+        r"|supersed|amend|withdr|retract|(?:earlier|previous|original) version"
+        r"|re-?(?:issu|releas|publish))"
     )
-    found = re.findall(words, text.replace(STANDING_SENTENCE, ""), re.IGNORECASE)
-    return list(dict.fromkeys(found))
+    spans = []
+    for match in re.finditer(words, text, re.IGNORECASE):
+        start = text.rfind(" ", 0, max(match.start() - 60, 0)) + 1
+        end = text.find(" ", match.end() + 80)
+        end = len(text) if end < 0 else end
+        if spans and start <= spans[-1][1]:
+            spans[-1][1] = end
+        else:
+            spans.append([start, end])
+    return list(dict.fromkeys(text[start:end] for start, end in spans))
 
 
 def _parsed(raw, name):
