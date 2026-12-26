@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "source_sha256": "9f04c3863b0c83944b1dcb6627bcf26bfea858bb21cb1da5e423027b3fd3a2f2",
+  "headline": "Transportation Services Index 2026 Release Schedule",
+  "releases": [
+    {
+      "data_period": "2026-08",
+      "release_date": "2026-10-14",
+      "planned_time": "9:00 AM"
+    },
+    {
+      "data_period": "2026-09",
+      "release_date": "2026-11-12",
+      "planned_time": "9:00 AM"
+    },
+    {
+      "data_period": "2026-10",
+      "release_date": "2026-12-09",
+      "planned_time": "9:00 AM"
+    }
+  ],
+  "limitation": "A planned date and time do not prove that a release occurred. The page states no time zone."
+}

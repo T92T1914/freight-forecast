@@ -53,8 +53,10 @@ due with the March 2027 release.
 ## Scoring protocol
 
 This protocol was written on December 24, 2026, before either issued record had
-an outcome and before any scoring code existed. No scoring command exists yet.
-It applies to every real record committed under `data/ledger/`.
+an outcome and before any scoring code existed. The command that applies it was
+added on December 25, 2026, also before any outcome, and is described under
+[Score a record](#score-a-record). The protocol applies to every real record
+committed under `data/ledger/`.
 
 ### First release
 
@@ -99,9 +101,10 @@ When the sources show only a date, the record takes 00:00 US Eastern on that
 date and its publication basis says that this is a lower bound and not the
 release time. A lower bound later than the issue time still establishes the
 order. It never admits an outcome that the true instant would refuse. This is a
-declared exception to the `review-observation` help text, which keeps date only
-evidence outside the ledger. In such a record `publication_verified` covers the
-date and not the time. The help text changes with the scoring command.
+declared exception to the rule that date only evidence stays outside the ledger,
+and the `review-observation` help text states it. In such a record
+`publication_verified` covers the date and not the time. The scorecard marks the
+instant with `published_at_is_lower_bound`.
 
 ### Refusals
 
@@ -271,6 +274,116 @@ retrieval clock is a different capture. See the command's `--help` for the
 capture and preparation arguments. None of these release tool commands appends
 an observation.
 
+## Score a record
+
+`python -m src.ledger_score` applies the scoring protocol. It reads the records
+under `data/ledger/` and the completed captures under `data/bts-captures/`. An
+attempt that failed is kept there and is never read as a release. No command
+polls BTS, so each capture is run by hand.
+
+Four steps score the December 2026 record once BTS has published its release.
+
+1. Capture the bulletin for the target month into a new folder.
+2. Capture the BTS schedule for the year on the same day or later. It gives the
+   day the window closes, and a copy older than the bulletin could miss a move.
+3. Write `review.json` beside the captured bulletin, with the retained proof
+   files it names. The publication proof has to be the captured bulletin itself.
+   The unit proof has to be a retained copy of a source that gives the index
+   base. `whole_page_read` states that a person read the whole page and found
+   nothing that says it was changed, and `wording_read` quotes each phrase the
+   command finds suspicious. Once the rest of `review.json` is written, a
+   rehearsal prints the phrases that are not quoted yet. The
+   [synthetic declaration](../tests/fixtures/score-release/release-2026-09/review.json)
+   shows every field. A real one uses `reviewed_source_declaration` as its
+   `evidence_scope`.
+4. Rehearse the score with `--check`, which writes nothing, and then run it.
+
+```sh
+python tools/capture_bts_release.py capture --url BULLETIN_ADDRESS --output data/bts-captures/2026-12
+python tools/capture_bts_release.py capture-schedule --url https://www.bts.gov/newsroom/transportation-services-index-2027-release-schedule --output data/bts-captures/2027-schedule
+python -m src.ledger_score --target 2026-12 --check
+python -m src.ledger_score --target 2026-12
+```
+
+The command copies the record's database to `data/ledger-scores/`, appends the
+observation there and rebuilds `data/ledger-scores/scorecard.json`. The whole run
+is first done in a temporary copy, so a refused run leaves no score behind. When
+captures for two unscored months are retained, both months are given in one run,
+each with its own `--target`. Without `--target` the command only rebuilds the
+scorecard, which is needed after a new record is committed. With `--check` alone
+it compares the saved scorecard with every record and capture retained now, and
+exits 1 if they differ.
+
+A bulletin can describe the revisions of earlier months, as the one for October
+2026 does, so words such as revised or updated do not show that the page itself
+was changed. The command finds each phrase that uses one, four on that bulletin,
+and prints those the declaration does not quote yet. No list of words is
+complete, so finding none proves nothing, and the declaration rests on a person
+reading the whole page.
+
+The command takes a release time only from the `meta` tags that the capture keeps
+in `release.json`, from one with publish in its `name` or `property`. The capture
+keeps a tag when its `name` contains date, time, publish or modified, and goes by
+`property` only when the tag has no `name`. The time has to be in ISO 8601 form
+with a UTC offset and fall on the release date. 00:00 US Eastern does not count,
+because a date alone can turn into it. A time found this way has to be the one
+recorded.
+
+The protocol records the release time wherever a retained BTS source states it,
+and the command is narrower than that. It does not read a time in a tag the
+capture left out or in another form, such as a `time` element or embedded JSON.
+It requires the lower bound for such a release, and the scorecard marks the
+instant as one.
+
+When the server's own clock puts a capture on a later day than the local clock,
+the later day decides whether the window was open.
+
+A record stays pending until something retained shows that its window closed. That
+is a capture of a later release, or a schedule copy retrieved on or after the day
+planned for the next release. A planned day alone is not enough, because BTS can
+move it.
+
+A scored copy holds its record and one observation, and a copy with anything else
+is refused. If a declaration was wrong, only the scored folder is removed in a
+commit and the month is scored again. The captures stay, which keeps the value the
+same. A removed capture shows only in the history of the repository. A record
+excluded after it was scored is counted as excluded, and the scorecard says that
+it had a score. Its copy still has to hold the record and one observation, and is
+no longer compared with the capture.
+
+A refusal exits 2 and prints its rule.
+
+| Rule | What stopped the score |
+| --- | --- |
+| `capture-before-issue` | The capture is older than the record. |
+| `capture-outside-window` | The capture was retrieved before the release date, or on or after the day of the next release, by the local clock or the server's. |
+| `target-ended-at-issue` | The target month had ended when the record was issued. Other records for that month are still scored. |
+| `publication-not-after-issue` | The publication instant is not later than the issue time. |
+| `no-first-release` | No completed capture of the release for the target month is retained. |
+| `schedule-not-retained` | No schedule copy retrieved on the day of the capture or later gives the date of the next release. |
+| `corrected-release` | The declaration does not state that the whole page was read, or does not quote a phrase that could be a correction notice. |
+| `publication-receipt` | The publication proof is not the captured bulletin. |
+| `publication-time` | The instant differs from the time the command reads on the page. Without such a time, it is not 00:00 US Eastern labeled as a lower bound. |
+| `observation-review` | The declaration is missing or an existing observation check rejected it. |
+| `damaged-capture` | Retained bytes differ from their receipt, an attempt has neither a receipt nor a failure record, or its clock is in the future. |
+| `record-changed` | The events or rows of a record and its export disagree, a folder holds anything but one real record, or a score has no record. |
+| `score-changed` | A scored copy was edited, or it differs from what its capture and declaration produce. `prepared_at`, `limitation` and `retry` have to be present in `candidate.json`, and their contents are not compared. |
+| `unscored-capture` | Another record has an admissible capture and no score. |
+| `no-selected-record` | No selected record has that target month. |
+
+Synthetic fixtures under `tests/fixtures/` cover a release scored on time and
+each refusal the protocol lists. `tools/score_fixtures.py` writes them into a new
+folder and never replaces one.
+
+```sh
+python -m src.ledger_score --fixture tests/fixtures/score-release --check
+python -m src.ledger_score --fixture tests/fixtures/score-refused-revision --check
+```
+
+The first exits 0. In the second only the October 2026 release is retained,
+which shows September 2026 revised from 135.8 to 138.1, so the command refuses
+with `no-first-release`.
+
 ## Local workflow
 
 Use the existing development environment from the repository root. These
@@ -385,7 +498,7 @@ excluded records and repeat counts. A correction can change evaluation, so
 inspect the retained correction history alongside any new metric.
 
 ```sh
-python -m pytest -q tests/test_ledger.py tests/test_ledger_bts.py tests/test_ledger_report.py
+python -m pytest -q tests/test_ledger.py tests/test_ledger_bts.py tests/test_ledger_report.py tests/test_ledger_score.py
 python tools/build_site.py
 ```
 

@@ -1,0 +1,17 @@
+{
+  "description": "Synthetic. The release shows a date a week before the record was issued",
+  "now": "2026-11-13T15:00:00+00:00",
+  "target_month": "2026-09",
+  "records": {
+    "2026-09-outlook": "../score-release/2026-09-outlook.json"
+  },
+  "captures": {
+    "release-2026-09": "release-2026-09",
+    "schedule-2026": "../score-release/schedule-2026"
+  },
+  "lost": [
+    "2026-05",
+    "2026-06"
+  ],
+  "refused_by": "publication-not-after-issue"
+}

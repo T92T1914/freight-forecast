@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "source_url": "https://www.bts.gov/newsroom/transportation-services-index-2026-release-schedule",
+  "body_complete": true,
+  "representation": "HTTP entity body bytes after transfer framing, no decompression",
+  "timeout_seconds": 15,
+  "maximum_body_bytes": 2097152,
+  "maximum_redirects": 2,
+  "started_at": "2026-11-13T15:00:00+00:00",
+  "http_status": 200,
+  "resolved_url": "https://www.bts.gov/newsroom/transportation-services-index-2026-release-schedule",
+  "redirects": [],
+  "response_headers": {
+    "Content-Type": "text/html; charset=utf-8",
+    "Content-Encoding": "",
+    "Content-Length": "",
+    "Date": "",
+    "Last-Modified": "",
+    "ETag": "",
+    "Content-Language": "",
+    "Location": ""
+  },
+  "retrieved_at": "2026-11-13T15:00:00+00:00",
+  "status": "captured_for_review",
+  "bytes": 568,
+  "sha256": "9f04c3863b0c83944b1dcb6627bcf26bfea858bb21cb1da5e423027b3fd3a2f2",
+  "decoded_charset": "utf-8",
+  "capture_id": "5a99f90fa7d6ed45a6adbf9c3d24d8e9f5fc2fd0773d7c6ccd342e2fc518c589"
+}

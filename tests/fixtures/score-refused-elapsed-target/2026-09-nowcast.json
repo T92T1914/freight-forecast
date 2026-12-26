@@ -1,0 +1,49 @@
+{
+  "key": "synthetic-2026-09-2026-10-20",
+  "payload": {
+    "schema_version": 1,
+    "evidence_kind": "synthetic_fixture",
+    "classification": "elapsed_period_nowcast",
+    "series": "bts_freight_tsi",
+    "units": "index_points_2000_average_100",
+    "target_month": "2026-09",
+    "issued_at": "2026-10-20T12:00:00+00:00",
+    "issue_timezone": "UTC",
+    "horizon": 1,
+    "prediction": 130.0,
+    "last_observation": 130.0,
+    "seasonal_naive": 125.0,
+    "uncertainty": null,
+    "source": {
+      "url": "https://example.invalid/synthetic-fixture",
+      "published_at": null,
+      "retrieved_at": "2026-10-20T12:00:00+00:00",
+      "publication_verified": false,
+      "publication_basis": "Invented values and clocks"
+    },
+    "vintage": {
+      "sha256": "a26e26fac487e6c991678f270f4ad6428b2a6d97e7f54f3ad8a00190e2a67da0",
+      "history_id": "90f2fca5187346314ebd16aca62bc5e2ef004b36749654559c6d97050685f20e",
+      "kind": "synthetic_fixture",
+      "available_through": "2026-08"
+    },
+    "artifact": {
+      "family": "last_observation",
+      "series": "bts_freight_tsi",
+      "units": "index_points_2000_average_100",
+      "horizon": 1,
+      "feature_schema": "bts-last-observation-v1",
+      "model_id": "9e00e990559882e7710de82074e4179cec3665b5d169b3f97ee8b0a12c4eb592",
+      "policy": {
+        "family": "last_observation",
+        "series": "bts_freight_tsi",
+        "units": "index_points_2000_average_100",
+        "horizon": 1,
+        "feature_schema": "bts-last-observation-v1",
+        "model_id": "9e00e990559882e7710de82074e4179cec3665b5d169b3f97ee8b0a12c4eb592"
+      },
+      "policy_id": "73b2366d0e1c801e6a2ac0513aed66273f82e5ee9f4718685ebe73824f405b2a",
+      "training_cutoff": "2026-08"
+    }
+  }
+}

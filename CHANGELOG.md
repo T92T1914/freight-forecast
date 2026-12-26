@@ -7,6 +7,24 @@ and its release run stopped at the consumer check. The entry of December 19 has 
 
 ## [Unreleased]
 
+### 2026-12-25, a command scores the ledger records
+
+* `python -m src.ledger_score` applies the scoring protocol of December 24. It
+  scores a record only against a retained capture of the BTS release for its
+  target month, retrieved before the next release, and names the rule when it
+  refuses. The observation goes into a copy under `data/ledger-scores/`, and the
+  scorecard counts committed, excluded, repeat, scored, pending, missing and lost
+  records. Neither real record has an outcome yet, so none is scored.
+* `tools/capture_bts_release.py capture-schedule` keeps a copy of the yearly BTS
+  release schedule, which gives the day a scoring window closes.
+* `tools/score_fixtures.py` writes the synthetic scoring fixtures, one release
+  scored on time and eight refusals.
+* The public ledger page reads the saved scorecard once one exists. A real record
+  that a correction excludes now stays in its table, marked as excluded. The page
+  is unchanged today.
+* The `review-observation` help text states the one case in which a release that
+  shows only a date is recorded, at a labeled lower bound.
+
 ### 2026-12-25, ledger months and dates stay on one line
 
 * On the public ledger page a target month broke after its year, and on a
