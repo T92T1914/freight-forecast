@@ -7,6 +7,12 @@ and its release run stopped at the consumer check. The entry of December 19 has 
 
 ## [Unreleased]
 
+### 2026-12-26, the README file list matches the repository
+
+* The list under What's in the box in `README.md` had fallen behind. It now
+  names every module in `src`, all three workflows and each folder under
+  `data`. A test fails when one is added without a line there.
+
 ### 2026-12-26, a note on the key in the retained FRED page
 
 * `docs/prospective-ledger.md` says that the `key=` value a scanner may flag in

@@ -298,22 +298,43 @@ rather than shipping.
 
 ```
 src/
-  generate_data.py   synthetic monthly volumes, fixed seed, shaped like PCS data
-  features.py        lags, rolling mean, month dummies + the contiguity guard
-  train.py           trains, evaluates against the naive, saves the artifact
-  backtest.py        refits each month and records matched errors and provenance
-  serve.py           FastAPI app: /health, /predict, /metrics
-tests/               checks for features, data, training, API, metrics,
-                     manifests and workflows, with conftest.py serving the artifact
-Makefile             the common commands, and CI calls the same targets
-Dockerfile           trains during the build, so a broken model fails the image
-.github/workflows/   ci.yml: lint, tests on 3.11 to 3.13, image build, every push
-                     release.yml: a v* tag publishes the image to GHCR
-k8s/                 deployment with liveness + readiness probes, service
-monitoring/          Prometheus config, provisioned Grafana, dashboard JSON
-data/shipments.csv   96 months (2017 to 2024), regenerable from seed 2017
-VERIFICATION.md      what was actually run and observed, with output
-CHANGELOG.md         what changed, by milestone
+  generate_data.py        synthetic monthly volumes, fixed seed, shaped like PCS data
+  features.py             lags, rolling mean, month dummies + the contiguity guard
+  train.py                trains, evaluates against the naive, saves the artifact
+  backtest.py             refits each month and records matched errors and provenance
+  provenance.py           ties a saved model to its observations and evaluation
+  serve.py                FastAPI app: /health, /predict, /metrics
+  export_evidence.py      exports demonstration values from a saved model
+  intervals.py            ranges around forecasts, built from earlier misses
+  real_backtest.py        the same estimator on a frozen BTS freight index
+  vintages.py             reads retained vintages so an origin sees only what it could
+  real_time_backtest.py   the BTS study replayed on the values known at each origin
+  real_time_panel.py      the same replay on the component series of the index
+  horizon_backtest.py     one and three step replay with ranges, on first releases
+  forecast_comparison.py  tests whether the gaps between methods stand out from noise
+  bts_capture.py          retains BTS snapshot bytes and an availability bound
+  bts_release.py          captures one BTS page and prepares an outcome for review
+  ledger.py               keeps issued forecasts and outcome vintages
+  ledger_bts.py           builds BTS point records from a validated snapshot
+  ledger_score.py         scores committed records against first releases
+tools/                    scripts for captures, reports, the site build and checks
+tests/                    checks for the code, documents, manifests and workflows
+Makefile                  the common commands, and CI calls the same targets
+Dockerfile                trains during the build, so a broken model fails the image
+.github/workflows/
+  ci.yml                  lint, tests on 3.11 to 3.13, image build, every push
+  access.yml              checks the dev container, builds the site, deploys it from main
+  release.yml             a v* tag publishes the image to GHCR, a manual run is a dry run
+k8s/                      deployment with liveness + readiness probes, service
+monitoring/               Prometheus config, provisioned Grafana, dashboard JSON
+data/
+  shipments.csv           96 months (2017 to 2024), regenerable from seed 2017
+  public/                 BTS freight index snapshot and ALFRED vintages or their hashes
+  ledger/                 issued forecast records, one folder for each target month
+  bts-captures/           a retained BTS page and the refusal it got
+  units/                  the retained FRED page that states the index base
+VERIFICATION.md           what was actually run and observed, with output
+CHANGELOG.md              what changed, by milestone
 ```
 
 The data is synthetic and says so. The shape is modelled on the JPPSO cycle, peak months carry factors summing to 7.45 against a 5,200/month base, which
