@@ -7,6 +7,12 @@ and its release run stopped at the consumer check. The entry of December 19 has 
 
 ## [Unreleased]
 
+### 2026-12-26, `fastapi` 0.168.5
+
+* `fastapi` moves from 0.165.0 to 0.168.5. The release notes from 0.165.1 to
+  0.168.5 were read. They list no breaking change or removal. The `starlette`
+  and `pydantic` versions stay as they were.
+
 ### 2026-12-26, newer development and figure tools
 
 * `ruff` moves from 0.17.6 to 0.17.8, `pyyaml` from 6.0.4 to 6.0.5, `httpx2` from
