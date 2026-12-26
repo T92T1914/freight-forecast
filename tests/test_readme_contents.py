@@ -4,6 +4,8 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+# Files an operating system drops into a folder. They are not part of the repository.
+LOCAL_FILES = {".DS_Store", "Thumbs.db", "desktop.ini"}
 
 
 def _box():
@@ -31,13 +33,16 @@ def test_every_source_module_is_listed():
 
 
 def test_every_workflow_is_listed():
-    workflows = sorted(path.name for path in (ROOT / ".github/workflows").glob("*.yml"))
+    workflows = sorted(
+        path.name for path in (ROOT / ".github/workflows").glob("*.y*ml")
+    )
     assert sorted(_named(".github/workflows/", _box())) == workflows
 
 
 def test_every_data_folder_is_listed():
-    folders = sorted(
-        path.name + "/" for path in (ROOT / "data").iterdir() if path.is_dir()
+    entries = sorted(
+        path.name + "/" if path.is_dir() else path.name
+        for path in (ROOT / "data").iterdir()
+        if path.name not in LOCAL_FILES
     )
-    files = sorted(path.name for path in (ROOT / "data").iterdir() if path.is_file())
-    assert sorted(_named("data/", _box())) == sorted(folders + files)
+    assert sorted(_named("data/", _box())) == entries

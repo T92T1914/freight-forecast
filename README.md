@@ -307,10 +307,10 @@ src/
   export_evidence.py      exports demonstration values from a saved model
   intervals.py            ranges around forecasts, built from earlier misses
   real_backtest.py        the same estimator on a frozen BTS freight index
-  vintages.py             reads retained vintages so an origin sees only what it could
+  vintages.py             keeps each origin to the vintages it could have seen
   real_time_backtest.py   the BTS study replayed on the values known at each origin
   real_time_panel.py      the same replay on the component series of the index
-  horizon_backtest.py     one and three step replay with ranges, on first releases
+  horizon_backtest.py     one and three step replay, ranges calibrated on first releases
   forecast_comparison.py  tests whether the gaps between methods stand out from noise
   bts_capture.py          retains BTS snapshot bytes and an availability bound
   bts_release.py          captures one BTS page and prepares an outcome for review
