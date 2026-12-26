@@ -25,6 +25,19 @@ and its release run stopped at the consumer check. The entry of December 19 has 
 * The `review-observation` help text states the one case in which a release that
   shows only a date is recorded, at a labeled lower bound.
 
+### 2026-12-25, ledger months and dates stay on one line
+
+* On the public ledger page a target month broke after its year, and on a
+  phone the dates did too. The body cells of both ledger tables no longer wrap. A
+  wide table scrolls inside its own frame, as before. A build test fails
+  without the rule.
+
+### 2026-12-25, the project site has its own icon
+
+* The four built pages named no icon, so a browser asked for `/favicon.ico`
+  and logged a 404. Each page now carries the same inline black and white
+  icon. A build test fails on a page without it.
+
 ### 2026-12-25, the project site keeps one personal line
 
 * The engineering section of the project site still spoke in first person. It
