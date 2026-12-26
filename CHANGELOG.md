@@ -7,6 +7,13 @@ and its release run stopped at the consumer check. The entry of December 19 has 
 
 ## [Unreleased]
 
+### 2026-12-26, `prometheus-client` 0.27.0
+
+* `prometheus-client` moves from 0.26.0 to 0.27.0. The release notes were read.
+  0.27.0 drops Python 3.9 and rejects some metric definitions it accepted
+  before, such as repeated label names and repeated histogram bounds. The three
+  metrics of the service load and record as before.
+
 ### 2026-12-26, `uvicorn` 0.58.0
 
 * `uvicorn` moves from 0.54.0 to 0.58.0. The release notes of 0.55.0 to 0.58.0
