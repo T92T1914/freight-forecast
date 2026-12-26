@@ -1,4 +1,4 @@
 # Optional authoring tools. Site builds validate and copy the committed outputs.
 matplotlib==3.11.2
 fonttools==4.69.1
-pillow==12.3.0
+pillow==13.0.0

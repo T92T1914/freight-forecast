@@ -7,6 +7,15 @@ and its release run stopped at the consumer check. The entry of December 19 has 
 
 ## [Unreleased]
 
+### 2026-12-26, `pillow` 13.0.0 for the figure tools
+
+* `pillow` moves from 12.3.0 to 13.0.0. The release notes were read. 13.0.0
+  removes some older interfaces, none of which the figure tools call, and fixes
+  security problems. Both renderers were run with it, `matplotlib` 3.11.2 and
+  `fonttools` 4.69.1. The pixels of the four figure PNGs match the committed
+  ones, and the sharing image came out byte for byte the same. The committed
+  files stay as they were.
+
 ### 2026-12-26, `pandas` 3.1.2
 
 * `pandas` moves from 3.1.1 to 3.1.2. The release notes were read. They list
