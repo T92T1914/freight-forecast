@@ -7,6 +7,14 @@ and its release run stopped at the consumer check. The entry of December 19 has 
 
 ## [Unreleased]
 
+### 2026-12-26, a retained page gives the index base
+
+* A score needs proof of the units. A copy of the FRED page of `TSIFRGHT`, taken
+  on December 26, is kept under `data/units/` with its hash. It states
+  Index 2000=100, Seasonally Adjusted, and names BTS as the source of the series.
+  The statement is FRED's. A test checks the copy and that the twelve months of
+  2000 in the retained vintage of November 1, 2026 average 100 to within 0.05.
+
 ### 2026-12-25, a command scores the ledger records
 
 * `python -m src.ledger_score` applies the scoring protocol of December 24. It

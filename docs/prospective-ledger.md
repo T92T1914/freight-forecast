@@ -298,6 +298,15 @@ Four steps score the December 2026 record once BTS has published its release.
    `evidence_scope`.
 4. Rehearse the score with `--check`, which writes nothing, and then run it.
 
+The retained unit proof is a copy of the
+[FRED page of the series](../data/units/fred-tsifrght-2026-12-26/page.html),
+taken on December 26, 2026, with its
+[receipt](../data/units/fred-tsifrght-2026-12-26/receipt.json). The source of the
+statement is FRED, which names BTS as the source of the series and gives its
+units as Index 2000=100, Seasonally Adjusted. It is not a BTS page. A declaration
+copies it into the capture folder, names its FRED address as the `url` of
+`unit_evidence` and says in `basis` that the statement is from FRED.
+
 ```sh
 python tools/capture_bts_release.py capture --url BULLETIN_ADDRESS --output data/bts-captures/2026-12
 python tools/capture_bts_release.py capture-schedule --url https://www.bts.gov/newsroom/transportation-services-index-2027-release-schedule --output data/bts-captures/2027-schedule

@@ -1,0 +1,9 @@
+{
+  "url": "https://fred.stlouisfed.org/series/TSIFRGHT",
+  "retrieved_at": "2026-12-26T06:55:27Z",
+  "status": 200,
+  "bytes": 75327,
+  "sha256": "7e8179ddf466e4b1e825f72b8f545c1f685f565ebf1f090dff28aab15ff4b6da",
+  "publisher": "FRED, Federal Reserve Bank of St. Louis",
+  "series": "TSIFRGHT"
+}
