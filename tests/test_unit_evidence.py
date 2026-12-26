@@ -29,7 +29,8 @@ def test_retained_vintage_has_the_2000_average_at_100():
         values = [
             float(row["value"])
             for row in csv.DictReader(handle)
-            if row["vintage_date"] == "2026-11-01" and row["obs_date"].startswith("2000-")
+            if row["vintage_date"] == "2026-11-01"
+            and row["obs_date"].startswith("2000-")
         ]
 
     assert len(values) == 12
