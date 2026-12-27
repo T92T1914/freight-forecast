@@ -58,6 +58,23 @@ def appearance_css(tokens):
     )
 
 
+def project_header():
+    """The main page's name and sentence, for the top of each report page."""
+    return (
+        '<header class="intro"><p class="name">Freight Forecast</p>'
+        "<p>A seasonal freight demand forecast, tested against simply using the "
+        "same month last year, on synthetic shipment counts and on a public "
+        "freight index.</p></header>"
+    )
+
+
+def project_links():
+    return (
+        '<a href="https://github.com/T92T1914/freight-forecast">Source on GitHub</a>'
+        '<a href="https://github.com/T92T1914">More projects</a>'
+    )
+
+
 def appearance_control():
     return (
         '<div class="appearance-control"><label for="appearance">Appearance</label>'

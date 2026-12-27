@@ -17,12 +17,22 @@ try:
         appearance_control,
         font_css,
         load_tokens,
+        project_header,
+        project_links,
     )
     from .render_real_report import marker, text_hash
 except ImportError:
     from render_real_report import marker, text_hash
 
-    from presentation import FONT_STACK, ROOT, appearance_control, font_css, load_tokens
+    from presentation import (
+        FONT_STACK,
+        ROOT,
+        appearance_control,
+        font_css,
+        load_tokens,
+        project_header,
+        project_links,
+    )
 
 DATA = "docs/interval-results.json"
 POINTS = ("model", "last_observation", "seasonal_naive")
@@ -455,6 +465,8 @@ def render_outputs():
     template = (ROOT / "presentation/intervals.template.html").read_text()
     document = template.format(
         control=appearance_control(),
+        header=project_header(),
+        links=project_links(),
         overall=table(result),
         yearly=table(result, True),
         chart=chart(result, tokens, record=record),

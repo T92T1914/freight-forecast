@@ -7,6 +7,12 @@ and its release run stopped at the consumer check. The entry of December 19 has 
 
 ## [Unreleased]
 
+### 2026-12-27, the report pages open like the main page
+
+* The BTS evaluation, interval and ledger pages now start with the project
+  name and the main page's opening sentence, link to the source and to more
+  projects, and end their titles with my name. No number or claim changes.
+
 ### 2026-12-26, the README file list matches the repository
 
 * The list under What's in the box in `README.md` had fallen behind. It now

@@ -5,9 +5,19 @@ import json
 from pathlib import Path
 
 try:
-    from .presentation import ROOT, appearance_control
+    from .presentation import (
+        ROOT,
+        appearance_control,
+        project_header,
+        project_links,
+    )
 except ImportError:
-    from presentation import ROOT, appearance_control
+    from presentation import (
+        ROOT,
+        appearance_control,
+        project_header,
+        project_links,
+    )
 
 # BTS 2027 release dates declared in docs/prospective-ledger.md, by target month.
 FIRST_SCORABLE = {"2026-12": "2027-02-10", "2027-01": "2027-03-10"}
@@ -256,7 +266,7 @@ def render_outputs(path: Path | None = None, data: Path = ROOT / "data"):
     page = (
         "<!doctype html><html lang='en'><head><meta charset='utf-8'>"
         "<meta name='viewport' content='width=device-width, initial-scale=1'>"
-        "<title>Freight Forecast | Issuance ledger</title>"
+        "<title>Freight Forecast | Issuance ledger | Trinidy Farris</title>"
         "<link rel='icon' href=\"data:image/svg+xml,"
         "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E"
         "%3Crect width='32' height='32' rx='6' fill='%23000000'/%3E"
@@ -266,8 +276,11 @@ def render_outputs(path: Path | None = None, data: Path = ROOT / "data"):
         "<link rel='stylesheet' href='appearance.css'>"
         "<link rel='stylesheet' href='style.css'></head>"
         "<body data-project='freight-forecast'>"
-        "<a class='skip' href='#main'>Skip to ledger</a><div class='wrap'><nav>"
-        "<a href='index.html'>Forecast project</a>"
+        "<a class='skip' href='#main'>Skip to ledger</a><div class='wrap'>"
+        + project_header()
+        + "<nav>"
+        + project_links()
+        + "<a href='index.html'>Forecast project</a>"
         "<a href='real-data.html'>Retained BTS evaluation</a>"
         + appearance_control()
         + "</nav><main id='main'><h1>Prospective issuance ledger</h1>"

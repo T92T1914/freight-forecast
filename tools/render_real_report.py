@@ -16,6 +16,8 @@ try:
         appearance_css,
         font_css,
         load_tokens,
+        project_header,
+        project_links,
     )
 except ImportError:  # Direct command-line invocation from the source checkout.
     from presentation import (
@@ -25,6 +27,8 @@ except ImportError:  # Direct command-line invocation from the source checkout.
         appearance_css,
         font_css,
         load_tokens,
+        project_header,
+        project_links,
     )
 
 SERIES = ("actual", "model", "last_observation", "seasonal_naive")
@@ -258,6 +262,8 @@ def document(result, tokens, record):
         appearance_styles=appearance_css(tokens),
         stylesheet=(ROOT / "site/style.css").read_text(encoding="utf-8"),
         control=appearance_control(),
+        header=project_header(),
+        links=project_links(),
         chart_svg=chart(result, tokens, record=record),
         retrieved=esc(source["retrieved_utc"]),
         catalog=esc(source["catalog_url"], quote=True),
