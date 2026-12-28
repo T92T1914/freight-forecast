@@ -32,7 +32,7 @@ Does the model help compared with using last year's number? Does that hold in th
 busy months? Can someone reproduce the comparison? Does the deployed API use the
 same features as training?
 
-Those questions matter more than adding a more complicated model. The synthetic
+The synthetic
 results demonstrate the pipeline. They do not establish performance on a real
 shipment network. Contribution setup and verification rules live in
 [CONTRIBUTING.md](../CONTRIBUTING.md).

@@ -155,8 +155,9 @@ estimator did not change and nothing was tuned.
 
 The [comparison tests](docs/forecast-comparison.md) ask which gaps in those two
 replays can be told apart from noise. Their protocol was declared before any
-test statistic was computed, after the average errors were known. Many gaps cannot be
-told apart. The [planner walkthrough](docs/planner-walkthrough.md) explains what
+test statistic was computed, after the average errors were known. Across the index and seven related series, 20 of
+32 readings of the refit model against last observation are not told apart, 7
+are unsettled and 5 are told apart. The [planner walkthrough](docs/planner-walkthrough.md) explains what
 the service returns and how far to trust it, for a freight planner, with a first
 page for a reader who is not an engineer.
 
@@ -170,10 +171,9 @@ depend on each other and each non overlapping offset holds only 24 origins, so
 the report shows little about how the ranges behave in a bad stretch. The ledger
 records and the service still carry no range.
 
-Using the same month last year gives this synthetic experiment a simple baseline.
-The comparison asks whether the learned model adds value on the declared series.
-The separate BTS study also includes last observation, which beat the learned
-model there.
+In July 2023 the model missed by 1,322 moves and copying July 2022 missed by
+1,212. In July 2024 the model missed by 368 and copying July 2023 missed by
+1,095. The averages of 226 and 327 cover 24 such months.
 
 The first twelve months are spent filling the `lag_12` warm up, so the model
 trains on 2018-01 → 2022-12 (60 months) and is evaluated on 2023-01 →
@@ -289,7 +289,7 @@ prediction histogram after a traffic burst.
 [Monitoring](#monitoring). `k8s/` runs the same image behind liveness and readiness
 probes.
 
-The gate is the part worth noticing: the model has to beat "same month last
+The model has to beat "same month last
 year" or `train.py` exits non zero, and because the Docker image trains
 during its own build, a model that stops clearing the baseline fails the image
 rather than shipping.
@@ -366,8 +366,8 @@ GET  /docs     -> interactive OpenAPI documentation
 
 `/health` reports the metrics the artifact was accepted on, so a deployed
 instance can be asked what it actually is instead of what it was supposed to
-be. `/predict` returns the naive number alongside its own, because a forecast
-is only meaningful next to the thing it claims to beat.
+be. For January 2025 `/predict` returns 3,297
+beside 3,477, the volume of January 2024.
 
 ### Monitoring
 
@@ -484,13 +484,11 @@ To report a problem or a useful comparison, [open an issue](https://github.com/T
 
 ## Engineering skills in this project
 
-This project connects operational questions from logistics with the work of building and checking software. The forecast is one part. The rest is keeping its data boundary, failure cases and serving behavior visible.
-
 - Model evaluation. Compare the forecast with a seasonal baseline on the same chronological test months. [Inspect the work](docs/backtesting.md).
 - API design. Inspect the forecast window, input validation and monitoring in the serving layer. [Inspect the work](src/serve.py).
 - Operating evidence. Follow the recorded container and monitoring checks, including their limits. [Inspect the work](VERIFICATION.md).
 
-These are transferable skills for backend and MLOps work. The data is synthetic, so this is not evidence of savings or accuracy in a live logistics operation.
+The data is synthetic, so this is not evidence of savings or accuracy in a live logistics operation.
 
 See [sharing previews](docs/sharing-preview.md) for the maintained link image and its source.
 

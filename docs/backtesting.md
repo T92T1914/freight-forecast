@@ -28,7 +28,7 @@ Lower is better. Values are rounded here, with full precision in
 Refitting reduces average error by about 25% against the seasonal baseline in
 this experiment. It loses to that baseline in 2023. It also does worse overall
 than the original fixed model's roughly 226 MAE on the same target months.
-More frequent training is not automatically an improvement, so this evaluation
+This evaluation
 does not change the serving policy or replace its artifact.
 
 ## Reproduce it

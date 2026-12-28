@@ -1,10 +1,9 @@
 # Testing the model on only what was known at the time
 
 The [earlier BTS study](real-data-evaluation.md) used one latest vintage of the
-Freight Transportation Services Index. Its README admits that revised values may
-carry information a forecaster did not have. This report replays the same model
+Freight Transportation Services Index. This report replays the same model
 on the values as they stood at each origin and scores it two ways. The model
-still loses to last observation. That stays on record.
+still loses to last observation.
 
 The [protocol](real-time-protocol.json) was merged before any vintage was fetched
 or any error on it was computed. The estimator, its features and the build gate
@@ -27,9 +26,9 @@ or a value from the target month is planted. Three forecasters are scored:
 the existing `StandardScaler` and `Ridge(alpha=1.0)` model refit at every origin,
 last observation, and the same month last year.
 
-Two outcomes score each forecast. First release is the value of the target month
-on the first vintage that holds it. Latest values are the value on the November 1,
-2026 vintage. Mean absolute revision from first release to latest value was 1.49
+Each forecast is scored on the first release of its target month and on its latest value, from the November 1, 2026 vintage. For January 2020, last observation carried 135.5 from
+the vintage of February 12, 2020. The first release, on March 11, was 137.4, and
+the later vintage says 135.6. Mean absolute revision from first release to latest value was 1.49
 index points, with a largest revision of 4.60. That is the same size as the errors
 being compared.
 

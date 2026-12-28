@@ -2,8 +2,7 @@
 
 The existing model beats a seasonal baseline on the synthetic shipment series.
 On this separate public data test, it also beats that baseline, but loses to the
-simpler prediction that next month's index will equal this month's. That is the
-result worth keeping. A seasonal baseline alone would have made the model look
+simpler prediction that next month's index will equal this month's. A seasonal baseline alone would have made the model look
 more useful than this comparison supports.
 
 This is the Bureau of Transportation Statistics' Freight Transportation Services
@@ -58,8 +57,7 @@ There is no May to August peak grouping because that label belongs to the synthe
 shipment example, not this seasonally adjusted index.
 
 This does not justify replacing the serving model or making a new operational
-forecast claim. It demonstrates why the baseline needs to fit the target.
-The final period is now inspected. Further selection against these same results
+forecast claim. The final period is now inspected. Further selection against these same results
 would be development work, not another untouched test.
 
 ## Source and timing limits

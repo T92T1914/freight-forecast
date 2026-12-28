@@ -75,8 +75,7 @@ nothing until the service is restarted.
 
 On the synthetic data the model's average miss over 24 test months was 226 moves a
 month, against 327 for the same month last year
-([README results](../README.md#results-beat-same-month-last-year)). An average
-hides where the misses fall. In the May to August peak it was 418, and in the
+([README results](../README.md#results-beat-same-month-last-year)). In the May to August peak it was 418, and in the
 other months 130 ([limits](../README.md#what-this-does-not-do)). As a share of
 volume the two are close, 3.83% and 3.11%. Capacity is booked in moves, so the miss
 is largest in the months that matter most to the plan.
@@ -119,8 +118,9 @@ right, and it chooses no method. The ledger records and the service still carry 
 range.
 
 Read a range as "this is how often ranges built this way held the outcome in that
-period", not as a promise about next month. A range can be made to cover more by
-making it wider, so look at both. The months depend on one another, and the report
+period", not as a promise about next month. At one step on first releases, fixed
+ranges around last year's month held 65 of 72 months at 16.20 points wide, around
+the latest month 66 at 7.00. The months depend on one another, and the report
 claims no guarantee for its ranges.
 
 ## Why the latest value is the better input today
@@ -135,7 +135,7 @@ index points, for the 72 months from 2020 to 2025.
 | [Values as published at the time, scored on latest values](real-time-evaluation.md) | 2.494 | 1.850 | 2.828 |
 
 The rule "same as the latest month" had the lowest average miss all three ways, and
-it needs no model to run or maintain. Keep these points beside it.
+it needs no model to run or maintain.
 
 * Every comparison in this section is one step, from the latest published month to the
   next one. The three step distance the ledger uses is covered under the ledger below.
