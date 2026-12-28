@@ -42,7 +42,8 @@ The mean and median of the scaled error against last observation are 1.183 and
 
 This agrees with the single series result. Last observation is the baseline to
 beat on these monthly series, and the fitted model beats the same month last year
-on most of them. It does not show that the model is better, and it loses to last observation on six of seven series.
+on most of them. It does not show that the model is better. Against first releases it loses
+to last observation on six of seven series.
 
 ## Which values are committed
 

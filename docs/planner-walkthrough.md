@@ -8,8 +8,7 @@ beside it.
 ## The one page version
 
 **What it is.** A small program that estimates monthly freight volume one step past
-the data it holds. It is a project built to be inspected. It is not running anyone's
-operation.
+the data it holds. It is not running anyone's operation.
 
 **What data it uses.** The service you can run uses made up monthly shipment
 counts with a summer peak that I designed. They are not service records or anyone's
@@ -23,8 +22,7 @@ count of your loads.
 rule, "expect the same as this month last year" ([README](../README.md#results-beat-same-month-last-year)).
 On the real index, with the model refitted every month, it also does better than that
 rule on average over six years, though not in every year. It does worse than an even
-simpler rule, "expect the same as the latest month". That second result is the one a
-planner should remember ([real data study](real-data-evaluation.md),
+simpler rule, "expect the same as the latest month". A planner should remember the second result ([real data study](real-data-evaluation.md),
 [replay on the values published at the time](real-time-evaluation.md)). The program
 you can run was not itself tested on the real index.
 
@@ -119,8 +117,8 @@ range.
 
 Read a range as "this is how often ranges built this way held the outcome in that
 period", not as a promise about next month. At one step on first releases, fixed
-ranges around last year's month held 65 of 72 months at 16.20 points wide, around
-the latest month 66 at 7.00. The months depend on one another, and the report
+ranges around last year's month were 16.20 points wide and held 65 of 72 months.
+Around the latest month they were 7.00 wide and held 66. The months depend on one another, and the report
 claims no guarantee for its ranges.
 
 ## Why the latest value is the better input today

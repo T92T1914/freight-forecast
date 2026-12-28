@@ -9,7 +9,7 @@ and its release run stopped at the consumer check. The entry of December 19 has 
 
 ### 2026-12-28, explanations follow recorded cases
 
-* General sentences in the README, the project page and seven documents under
+* General sentences in the README, the project page and six documents under
   `docs` are gone or replaced by a case from a saved result, such as July 2023
   and July 2024 in the README. No result changes.
 

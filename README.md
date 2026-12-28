@@ -157,7 +157,9 @@ The [comparison tests](docs/forecast-comparison.md) ask which gaps in those two
 replays can be told apart from noise. Their protocol was declared before any
 test statistic was computed, after the average errors were known. Across the index and seven related series, 20 of
 32 readings of the refit model against last observation are not told apart, 7
-are unsettled and 5 are told apart. The [planner walkthrough](docs/planner-walkthrough.md) explains what
+are unsettled and 5 are told apart. A reading is one series, outcome and way of
+scoring a miss, and it is unsettled when only one of two tests puts the gap
+below p 0.05. The [planner walkthrough](docs/planner-walkthrough.md) explains what
 the service returns and how far to trust it, for a freight planner, with a first
 page for a reader who is not an engineer.
 
@@ -171,9 +173,9 @@ depend on each other and each non overlapping offset holds only 24 origins, so
 the report shows little about how the ranges behave in a bad stretch. The ledger
 records and the service still carry no range.
 
-In July 2023 the model missed by 1,322 moves and copying July 2022 missed by
-1,212. In July 2024 the model missed by 368 and copying July 2023 missed by
-1,095. The averages of 226 and 327 cover 24 such months.
+On the synthetic shipments, the model missed July 2023 by 1,322 moves and
+copying July 2022 missed by 1,212. In July 2024 the misses were 368 and 1,095.
+Over all 24 test months they averaged 226 and 327.
 
 The first twelve months are spent filling the `lag_12` warm up, so the model
 trains on 2018-01 → 2022-12 (60 months) and is evaluated on 2023-01 →

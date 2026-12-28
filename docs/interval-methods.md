@@ -12,7 +12,8 @@ atomic artifact contains training history, features, implementation hashes and
 evaluation evidence. Startup rejects revised overlapping observations and
 incompatible feature schemas. Existing regressions also cover model replacement
 during loading and a restart after supported history changes. That contract is
-documented in [model provenance](model-provenance.md). These identifiers are distinct from a release, container
+documented in [model provenance](model-provenance.md). No second registry is needed
+for this experiment. These identifiers are distinct from a release, container
 digest and the BTS study's evaluated revision.
 
 ## Method decision before the interval comparison
@@ -48,8 +49,7 @@ distribution free finite sample guarantee.
 
 ## What is measured
 
-Rolling seasonal ranges covered 69 of 72 months at
-18.03 points wide, fixed last observation ranges 62 at 4.20. The report retains
+Coverage alone can reward uselessly wide intervals. The report therefore retains
 width, every uncovered target and the nominal 90 percent interval score. The
 [Winkler score](https://otexts.com/fpp3/distaccuracy.html) adds width to a penalty
 of `2 / alpha` times the distance outside the interval. Lower is better. Scores
@@ -70,7 +70,7 @@ remain unchanged. Covered finite intervals retain their width as the score.
 
 The evaluation is one observation step, not a release date simulation. No new
 model, baseline selection, significance test or operational forecast claim is
-introduced.
+introduced. The original result that last observation beat the model remains.
 
 ## Reproduce without refitting
 

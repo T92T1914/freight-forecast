@@ -1,7 +1,8 @@
 # Testing the model on only what was known at the time
 
 The [earlier BTS study](real-data-evaluation.md) used one latest vintage of the
-Freight Transportation Services Index. This report replays the same model
+Freight Transportation Services Index. Revised values may carry information a
+forecaster did not have. This report replays the same model
 on the values as they stood at each origin and scores it two ways. The model
 still loses to last observation.
 
@@ -15,8 +16,8 @@ The series is `TSIFRGHT` from ALFRED, the vintage archive of the St. Louis Fed.
 The [retained table](../data/public/tsifrght-alfred-vintages.json) holds all 136
 vintages from October 8, 2014 to November 1, 2026. It was fetched once by hand
 with [a script](../tools/fetch_alfred_vintages.py), with no account and no key, and
-its hash is in the manifest. The [code](../src/real_time_backtest.py) and the
-[saved report](real-time-example.json) are in the repository.
+its hash is in the manifest. See the [code](../src/real_time_backtest.py) and
+[saved report](real-time-example.json).
 
 For each target month from January 2020 to December 2025, the origin is the first
 vintage that holds the month before the target. The forecaster sees every month
@@ -26,9 +27,9 @@ or a value from the target month is planted. Three forecasters are scored:
 the existing `StandardScaler` and `Ridge(alpha=1.0)` model refit at every origin,
 last observation, and the same month last year.
 
-Each forecast is scored on the first release of its target month and on its latest value, from the November 1, 2026 vintage. For January 2020, last observation carried 135.5 from
-the vintage of February 12, 2020. The first release, on March 11, was 137.4, and
-the later vintage says 135.6. Mean absolute revision from first release to latest value was 1.49
+First release is the value of the target month on the first vintage that holds
+it. For January 2020 that was 137.4, on March 11, 2020. The November 1, 2026
+vintage, the latest value, says 135.6. Last observation had carried 135.5. Mean absolute revision from first release to latest value was 1.49
 index points, with a largest revision of 4.60. That is the same size as the errors
 being compared.
 
