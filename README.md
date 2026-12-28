@@ -155,11 +155,8 @@ estimator did not change and nothing was tuned.
 
 The [comparison tests](docs/forecast-comparison.md) ask which gaps in those two
 replays can be told apart from noise. Their protocol was declared before any
-test statistic was computed, after the average errors were known. Across the index and seven related series, 20 of
-32 readings of the refit model against last observation are not told apart, 7
-are unsettled and 5 are told apart. A reading is one series, outcome and way of
-scoring a miss, and it is unsettled when only one of two tests puts the gap
-below p 0.05. The [planner walkthrough](docs/planner-walkthrough.md) explains what
+test statistic was computed, after the average errors were known. On the index, last observation's lead over the model
+is told apart from noise against latest values and not against first releases. The [planner walkthrough](docs/planner-walkthrough.md) explains what
 the service returns and how far to trust it, for a freight planner, with a first
 page for a reader who is not an engineer.
 
@@ -485,6 +482,8 @@ for that month and refuses one taken after the next release.
 To report a problem or a useful comparison, [open an issue](https://github.com/T92T1914/freight-forecast/issues) with a small runnable example. The [contribution guide](CONTRIBUTING.md) covers setup, checks and the evidence to include with a change.
 
 ## Engineering skills in this project
+
+This project connects operational questions from logistics with the work of building and checking software. The forecast is one part. The rest is keeping its data boundary, failure cases and serving behavior visible.
 
 - Model evaluation. Compare the forecast with a seasonal baseline on the same chronological test months. [Inspect the work](docs/backtesting.md).
 - API design. Inspect the forecast window, input validation and monitoring in the serving layer. [Inspect the work](src/serve.py).
