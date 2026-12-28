@@ -8,8 +8,7 @@ beside it.
 ## The one page version
 
 **What it is.** A small program that estimates monthly freight volume one step past
-the data it holds. It is a project built to be inspected. It is not running anyone's
-operation.
+the data it holds. It is not running anyone's operation.
 
 **What data it uses.** The service you can run uses made up monthly shipment
 counts with a summer peak that I designed. They are not service records or anyone's
@@ -23,8 +22,7 @@ count of your loads.
 rule, "expect the same as this month last year" ([README](../README.md#results-beat-same-month-last-year)).
 On the real index, with the model refitted every month, it also does better than that
 rule on average over six years, though not in every year. It does worse than an even
-simpler rule, "expect the same as the latest month". That second result is the one a
-planner should remember ([real data study](real-data-evaluation.md),
+simpler rule, "expect the same as the latest month". A planner should remember the second result ([real data study](real-data-evaluation.md),
 [replay on the values published at the time](real-time-evaluation.md)). The program
 you can run was not itself tested on the real index.
 
@@ -75,8 +73,7 @@ nothing until the service is restarted.
 
 On the synthetic data the model's average miss over 24 test months was 226 moves a
 month, against 327 for the same month last year
-([README results](../README.md#results-beat-same-month-last-year)). An average
-hides where the misses fall. In the May to August peak it was 418, and in the
+([README results](../README.md#results-beat-same-month-last-year)). In the May to August peak it was 418, and in the
 other months 130 ([limits](../README.md#what-this-does-not-do)). As a share of
 volume the two are close, 3.83% and 3.11%. Capacity is booked in moves, so the miss
 is largest in the months that matter most to the plan.
@@ -119,8 +116,9 @@ right, and it chooses no method. The ledger records and the service still carry 
 range.
 
 Read a range as "this is how often ranges built this way held the outcome in that
-period", not as a promise about next month. A range can be made to cover more by
-making it wider, so look at both. The months depend on one another, and the report
+period", not as a promise about next month. At one step on first releases, fixed
+ranges around last year's month were 16.20 points wide and held 65 of 72 months.
+Around the latest month they were 7.00 wide and held 66. The months depend on one another, and the report
 claims no guarantee for its ranges.
 
 ## Why the latest value is the better input today
@@ -135,7 +133,7 @@ index points, for the 72 months from 2020 to 2025.
 | [Values as published at the time, scored on latest values](real-time-evaluation.md) | 2.494 | 1.850 | 2.828 |
 
 The rule "same as the latest month" had the lowest average miss all three ways, and
-it needs no model to run or maintain. Keep these points beside it.
+it needs no model to run or maintain.
 
 * Every comparison in this section is one step, from the latest published month to the
   next one. The three step distance the ledger uses is covered under the ledger below.

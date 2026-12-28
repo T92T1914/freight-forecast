@@ -7,6 +7,12 @@ and its release run stopped at the consumer check. The entry of December 19 has 
 
 ## [Unreleased]
 
+### 2026-12-28, explanations follow recorded cases
+
+* General sentences in the README, the project page and six documents under
+  `docs` are gone or replaced by a case from a saved result, such as July 2023
+  and July 2024 in the README. No result changes.
+
 ### 2026-12-27, the report pages open like the main page
 
 * The BTS evaluation, interval and ledger pages now start with the project
